@@ -1,2317 +1,1491 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  
-  <!-- Meta Tags PWA para iOS (Safari) e Android (Chrome) -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="CAVA Mensalidades">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#F8D300">
-  <meta name="description" content="Controle de Mensalidades do Clube de Aeromodelismo de Volta Redonda - CAVA">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CAVA Mensalidades" />
+  <meta name="theme-color" content="#111111" />
+  <title>CAVA - Controle de Mensalidades | Aeromodelismo Volta Redonda</title>
 
-  <!-- Ícone SVG Oficial CAVA (Avião, Automodelo, Lancha e CAVA) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23F8D300'/%3E%3Cg transform='translate(8,12)'%3E%3Cpath d='M10 34 L58 20 L88 18 L94 9 L98 18 L96 26 L86 28 L54 38 L24 49 L16 39 Z' fill='%23111111'/%3E%3Cpath d='M36 29 L62 21 L78 20 L56 32 Z' fill='%23FFFFFF'/%3E%3Cpath d='M22 60 C32 52 52 52 64 59 L68 64 L18 65 Z' fill='%23111111'/%3E%3Ccircle cx='28' cy='65' r='4' fill='%23FFFFFF' stroke='%23111111' stroke-width='2'/%3E%3Ccircle cx='56' cy='65' r='4' fill='%23FFFFFF' stroke='%23111111' stroke-width='2'/%3E%3Cpath d='M64 49 L98 44 L92 52 L60 54 Z' fill='%23111111'/%3E%3Ctext x='52' y='88' font-family='Arial Black, sans-serif' font-weight='900' font-size='21' text-anchor='middle' fill='%23111111' transform='rotate(-6 52 84)'%3ECAVA%3C/text%3E%3C/g%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23F8D300'/%3E%3Cg transform='translate(14,20) scale(1.45)'%3E%3Cpath d='M10 34 L58 20 L88 18 L94 9 L98 18 L96 26 L86 28 L54 38 L24 49 L16 39 Z' fill='%23111111'/%3E%3Cpath d='M36 29 L62 21 L78 20 L56 32 Z' fill='%23FFFFFF'/%3E%3Cpath d='M22 60 C32 52 52 52 64 59 L68 64 L18 65 Z' fill='%23111111'/%3E%3Ccircle cx='28' cy='65' r='4' fill='%23FFFFFF' stroke='%23111111' stroke-width='2'/%3E%3Ccircle cx='56' cy='65' r='4' fill='%23FFFFFF' stroke='%23111111' stroke-width='2'/%3E%3Cpath d='M64 49 L98 44 L92 52 L60 54 Z' fill='%23111111'/%3E%3Ctext x='52' y='88' font-family='Arial Black, sans-serif' font-weight='900' font-size='21' text-anchor='middle' fill='%23111111' transform='rotate(-6 52 84)'%3ECAVA%3C/text%3E%3C/g%3E%3C/svg%3E">
+  <!-- Favicon & Apple Touch Icon (Logo Oficial CAVA) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='36' fill='%23F8D300'/%3E%3Cpath d='M35 92 L155 68 L175 64 L165 78 L95 95 L55 110 Z' fill='%23111111'/%3E%3Cpath d='M85 82 C102 68 122 68 135 76 C118 78 100 81 85 82 Z' fill='%23FFFFFF'/%3E%3Cpath d='M172 48 L178 65 L172 82 L168 65 Z' fill='%23111111'/%3E%3Ctext x='100' y='142' font-family='Arial Black, sans-serif' font-weight='900' font-size='26' fill='%23111111' text-anchor='middle' transform='rotate(-8 100 142)'%3ECAVA%3C/text%3E%3Ctext x='100' y='162' font-family='Arial, sans-serif' font-weight='800' font-size='11' fill='%23FFFFFF' stroke='%23111111' stroke-width='0.8' text-anchor='middle' transform='rotate(-8 100 162)'%3EVOLTA REDONDA%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23F8D300'/%3E%3Cpath d='M35 92 L155 68 L175 64 L165 78 L95 95 L55 110 Z' fill='%23111111'/%3E%3Cpath d='M85 82 C102 68 122 68 135 76 C118 78 100 81 85 82 Z' fill='%23FFFFFF'/%3E%3Cpath d='M172 48 L178 65 L172 82 L168 65 Z' fill='%23111111'/%3E%3Ctext x='100' y='142' font-family='Arial Black, sans-serif' font-weight='900' font-size='26' fill='%23111111' text-anchor='middle' transform='rotate(-8 100 142)'%3ECAVA%3C/text%3E%3Ctext x='100' y='162' font-family='Arial, sans-serif' font-weight='800' font-size='11' fill='%23FFFFFF' stroke='%23111111' stroke-width='0.8' text-anchor='middle' transform='rotate(-8 100 162)'%3EVOLTA REDONDA%3C/text%3E%3C/svg%3E" />
 
-  <title>CAVA - Controle de Mensalidades | Clube de Aeromodelismo de Volta Redonda</title>
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Archivo Black -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            logo: ['"Archivo Black"', 'sans-serif'],
-          },
-          colors: {
-            cava: {
-              gold: '#F8D300',
-              goldDark: '#E0BD00',
-              goldLight: '#FEF9C3',
-              black: '#111111',
-              charcoal: '#18181B',
-              zinc: '#27272A'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
-    /* Safe Area para iOS (Notch / Dynamic Island) e Android */
+    :root {
+      --cava-yellow: #F8D300;
+      --cava-yellow-dark: #E2BE00;
+      --cava-black: #111111;
+      --cava-white: #FFFFFF;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
     body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F4F4F5;
+      color: #111111;
+      margin: 0;
+      padding: 0;
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
-      padding-left: env(safe-area-inset-left);
-      padding-right: env(safe-area-inset-right);
-      -webkit-tap-highlight-color: transparent;
-      overscroll-behavior-y: none;
+      overflow-x: hidden;
     }
-
-    .safe-header {
-      padding-top: max(0.75rem, env(safe-area-inset-top));
-    }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in {
-      animation: fadeIn 0.22s ease-out forwards;
-    }
+    .cava-bg-yellow { background-color: #F8D300; }
+    .cava-bg-black { background-color: #111111; }
+    .cava-text-yellow { color: #F8D300; }
+    .cava-border-black { border-color: #111111; }
+    .cava-shadow { box-shadow: 0 4px 0 #111111; }
+    .cava-shadow-sm { box-shadow: 0 2px 0 #111111; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-neutral-100 text-cava-black font-sans antialiased min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
 
-  <!-- Container de Notificações Flutuantes (Toasts) -->
-  <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col items-end gap-2 pointer-events-none"></div>
+  <!-- TOAST DE NOTIFICAÇÃO -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-[#111111] text-[#F8D300] border-2 border-[#F8D300] px-5 py-3 rounded-xl font-bold text-sm shadow-2xl transition-all duration-200 text-center max-w-[90vw]"></div>
 
-  <!-- ===================================================================== -->
-  <!-- TELA DE ACESSO / LOGIN (ABRE INSTANTANEAMENTE SEM LOADING TRAVADO)    -->
-  <!-- ===================================================================== -->
-  <div id="auth-screen" class="min-h-screen bg-gradient-to-br from-cava-black via-cava-charcoal to-neutral-900 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border-2 border-cava-gold animate-fade-in">
-      
-      <!-- Cabeçalho Oficial com Logo Completa CAVA -->
-      <div class="bg-cava-gold p-5 sm:p-6 text-center text-cava-black relative overflow-hidden border-b-4 border-cava-black">
-        <div class="max-w-[320px] mx-auto">
-          <svg viewBox="0 0 440 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Oficial Aeromodelismo Volta Redonda - CAVA">
-            <rect width="440" height="245" rx="14" fill="#F8D300"/>
-            
-            <!-- 1. AVIÃO ACROBÁTICO -->
-            <g transform="translate(8, 6)">
-              <path d="M58 106 L46 69 L60 69 L76 97 Z" fill="#111111"/>
-              <path d="M53 74 L59 74 L70 95 L61 96 Z" fill="#FFFFFF"/>
-              <path d="M54 109 C112 89, 212 67, 338 53 L348 58 C252 83, 147 105, 60 119 Z" fill="#111111"/>
-              <path d="M127 90 C197 74, 272 62, 336 55 L332 61 C262 73, 187 88, 130 97 Z" fill="#FFFFFF"/>
-              <path d="M170 66 C197 44, 250 41, 276 56 C244 63, 200 68, 170 66 Z" fill="#111111"/>
-              <path d="M180 63 C204 48, 244 46, 265 55 C240 60, 204 64, 180 63 Z" fill="#FFFFFF"/>
-              <path d="M16 69 C80 64, 154 68, 220 79 C230 82, 226 90, 208 91 C147 87, 78 81, 16 74 Z" fill="#111111"/>
-              <path d="M38 71 C94 68, 154 72, 207 81 C198 84, 147 80, 38 73 Z" fill="#FFFFFF"/>
-              <path d="M188 90 L170 118 L177 119 L197 89 Z" fill="#111111"/>
-              <path d="M338 48 L356 54 L339 62 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
-              <path d="M336 46 C327 27, 325 15, 334 11 C341 19, 343 33, 340 46 Z" fill="#111111"/>
-              <path d="M344 62 C354 77, 357 89, 348 93 C341 85, 339 73, 341 62 Z" fill="#111111"/>
-              <path d="M348 48 C360 35, 370 29, 374 35 C366 43, 356 49, 348 52 Z" fill="#111111"/>
-              <path d="M350 57 C362 67, 370 77, 365 83 C357 76, 350 67, 346 60 Z" fill="#111111"/>
+  <!-- ================= TELA DE LOGIN / ACESSO ================= -->
+  <div id="authScreen" class="min-h-screen cava-bg-yellow flex flex-col justify-between p-4 sm:p-6">
+    <!-- Barra Superior da Tela Inicial -->
+    <div class="w-full max-w-md mx-auto flex items-center justify-between gap-2">
+      <div id="cloudBadgeLogin" class="inline-flex items-center gap-1.5 bg-[#111111] text-white text-xs font-bold px-3 py-1.5 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Nuvem CAVA Conectada</span>
+      </div>
+      <button onclick="openInstallModal()" class="inline-flex items-center gap-1.5 bg-white text-[#111111] border-2 border-[#111111] text-xs font-extrabold px-3 py-1.5 rounded-full cava-shadow-sm active:translate-y-0.5">
+        <span>📱 Instalar App</span>
+      </button>
+    </div>
+
+    <!-- Card Central -->
+    <div class="w-full max-w-md mx-auto my-auto py-4">
+      <!-- Logo Oficial CAVA -->
+      <div class="flex flex-col items-center mb-5">
+        <div class="w-full max-w-[320px] bg-[#F8D300] rounded-2xl p-2">
+          <svg viewBox="0 0 420 250" class="w-full h-auto drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
+            <!-- Rastro de movimento -->
+            <path d="M22 152 C14 142, 32 128, 74 122 C44 132, 32 142, 46 150 C62 158, 108 158, 165 152 C102 165, 34 166, 22 152 Z" fill="#111111"/>
+            <!-- Avião Acrobático -->
+            <g>
+              <!-- Asa direita/traseira -->
+              <path d="M180 78 L252 60 L264 63 L198 83 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+              <!-- Leme / Cauda -->
+              <path d="M68 118 L56 88 L66 88 L86 113 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+              <path d="M58 90 L65 90 L80 113 L71 115 Z" fill="#111111"/>
+              <!-- Fuselagem -->
+              <path d="M52 121 L160 88 C195 72, 240 66, 285 68 L342 64 L344 74 L276 92 C215 106, 130 118, 52 121 Z" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+              <!-- Faixa preta fuselagem -->
+              <path d="M74 118 L278 82 L336 70 L272 90 L94 119 Z" fill="#111111"/>
+              <!-- Canopy / Cabine -->
+              <path d="M174 79 C198 52, 242 48, 266 64 C242 60, 206 64, 174 79 Z" fill="#111111"/>
+              <path d="M182 77 C202 57, 238 54, 258 64 C236 62, 206 66, 182 77 Z" fill="#FFFFFF"/>
+              <!-- Asa principal -->
+              <path d="M24 72 C75 66, 155 78, 226 96 C234 99, 228 106, 214 104 C142 93, 72 84, 24 72 Z" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+              <path d="M28 73 C84 73, 154 84, 220 99 C156 91, 86 82, 28 73 Z" fill="#111111"/>
+              <!-- Trem de pouso -->
+              <path d="M196 102 L182 126 L191 126 L206 102 Z" fill="#111111"/>
+              <!-- Hélice em movimento -->
+              <ellipse cx="345" cy="68" rx="6" ry="5" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+              <path d="M342 62 L328 32 C334 29, 340 31, 343 38 Z" fill="#111111"/>
+              <path d="M348 62 L362 40 C367 44, 368 50, 362 55 Z" fill="#111111"/>
+              <path d="M348 73 L368 92 C364 98, 358 99, 353 93 Z" fill="#111111"/>
+              <path d="M343 74 L338 104 C331 103, 328 98, 331 91 Z" fill="#111111"/>
+              <path d="M339 70 L318 82 C315 77, 316 71, 323 69 Z" fill="#111111"/>
             </g>
 
-            <!-- 2. LANCHA -->
-            <g transform="translate(8, 6)">
-              <path d="M236 118 C288 106, 354 98, 412 97 C382 109, 322 121, 240 129 Z" fill="#111111"/>
-              <path d="M266 105 C286 96, 316 95, 334 100 C312 103, 286 106, 266 105 Z" fill="#111111"/>
-              <path d="M273 103 C289 98, 311 98, 324 100 C308 102, 288 104, 273 103 Z" fill="#FFFFFF"/>
-              <path d="M248 121 C302 111, 358 104, 404 100 C362 108, 304 117, 250 125 Z" fill="#FFFFFF"/>
-              <path d="M226 135 C282 127, 342 118, 386 112" stroke="#111111" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-              <path d="M254 139 C302 132, 348 125, 378 120" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <!-- Lancha (Nautimodelismo) -->
+            <g>
+              <path d="M225 128 L398 108 L368 117 L240 137 Z" fill="#111111"/>
+              <path d="M258 119 C276 108, 304 106, 324 111 L262 121 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+              <path d="M236 141 L378 119 L345 128 L252 144 Z" fill="#111111"/>
             </g>
 
-            <!-- 3. AUTOMODELO + RASTRO -->
-            <g transform="translate(8, 6)">
-              <path d="M74 128 C28 134, 14 152, 66 157 C82 158, 96 158, 108 157" stroke="#111111" stroke-width="4" stroke-linecap="round" fill="none"/>
-              <path d="M78 134 C40 139, 30 150, 74 153" stroke="#111111" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-              <path d="M78 144 C82 130, 108 117, 144 116 C176 116, 206 123, 232 133 C242 137, 244 143, 236 146 L196 148 C196 137, 174 137, 174 148 L112 149 C112 138, 90 138, 90 149 L78 148 Z" fill="#111111"/>
-              <path d="M114 126 C132 119, 158 119, 174 125 C154 127, 132 128, 114 126 Z" fill="#FFFFFF"/>
-              <path d="M184 129 C200 131, 216 134, 226 138 C212 137, 196 135, 184 129 Z" fill="#FFFFFF"/>
-              <circle cx="101" cy="148" r="10.5" fill="#111111" stroke="#F8D300" stroke-width="2"/>
-              <circle cx="101" cy="148" r="5" fill="#FFFFFF"/>
-              <circle cx="101" cy="148" r="2" fill="#111111"/>
-              <circle cx="185" cy="147" r="11" fill="#111111" stroke="#F8D300" stroke-width="2"/>
-              <circle cx="185" cy="147" r="5.5" fill="#FFFFFF"/>
-              <circle cx="185" cy="147" r="2" fill="#111111"/>
+            <!-- Carro (Automodelismo) -->
+            <g>
+              <path d="M78 148 C82 132, 108 122, 146 121 C166 121, 180 128, 194 128 C216 127, 236 131, 242 141 L234 147 L84 152 Z" fill="#111111"/>
+              <path d="M116 133 C128 125, 148 124, 162 129 L136 134 Z" fill="#FFFFFF"/>
+              <!-- Rodas -->
+              <circle cx="102" cy="150" r="12" fill="#F8D300" stroke="#111111" stroke-width="3.5"/>
+              <circle cx="102" cy="150" r="5" fill="#111111"/>
+              <circle cx="194" cy="145" r="12" fill="#F8D300" stroke="#111111" stroke-width="3.5"/>
+              <circle cx="194" cy="145" r="5" fill="#111111"/>
             </g>
 
-            <!-- 4. TIPOGRAFIA OFICIAL INCLINADA -->
-            <g transform="rotate(-7 220 198)">
-              <text x="220" y="195" text-anchor="middle" font-family="'Archivo Black', 'Arial Black', sans-serif" font-weight="900" font-size="34" letter-spacing="1" fill="#111111">
-                AEROMODELISMO
-              </text>
-              <text x="220" y="222" text-anchor="middle" font-family="'Archivo Black', 'Arial Black', sans-serif" font-weight="900" font-size="19" letter-spacing="5.5" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" paint-order="stroke">
-                VOLTA REDONDA
-              </text>
+            <!-- Tipografia Oficial Inclinada -->
+            <g transform="rotate(-9.5 210 198)">
+              <text x="210" y="196" font-family="'Arial Black', 'Inter', sans-serif" font-weight="900" font-size="34" fill="#111111" text-anchor="middle" letter-spacing="0.5">AEROMODELISMO</text>
+              <text x="210" y="223" font-family="'Arial Black', 'Inter', sans-serif" font-weight="900" font-size="21" fill="#FFFFFF" stroke="#111111" stroke-width="1.6" paint-order="stroke" text-anchor="middle" letter-spacing="4">VOLTA REDONDA</text>
             </g>
           </svg>
         </div>
-        <p class="text-cava-black font-black text-xs uppercase tracking-widest mt-1">
-          CAVA • Controle de Mensalidades
+        <p class="text-xs font-extrabold uppercase tracking-widest text-[#111111] bg-white/80 px-3 py-1 rounded-full border border-[#111111]">
+          Clube de Aeromodelismo de Volta Redonda • CAVA
         </p>
       </div>
 
-      <div class="p-6">
-        <!-- Banner de Primeiro Acesso (Quando ainda não há nenhum administrador cadastrado) -->
-        <div id="first-admin-banner" class="hidden mb-5 bg-cava-goldLight border-2 border-cava-gold rounded-2xl p-4 text-cava-black text-sm">
-          <div class="flex items-start gap-3">
-            <i class="fa-solid fa-shield-halved text-cava-black text-lg mt-0.5"></i>
-            <div>
-              <p class="font-extrabold">Configuração Inicial do Clube</p>
-              <p class="text-xs mt-1 text-neutral-800">Ainda não existem administradores cadastrados neste aparelho. Preencha seu nome e e-mail para criar o <strong>Administrador Inicial</strong> do CAVA.</p>
-            </div>
-          </div>
+      <!-- Box de Login ou Primeiro Acesso -->
+      <div class="bg-white border-2 border-[#111111] rounded-2xl p-5 sm:p-6 cava-shadow">
+        <div id="loadingCloudBox" class="text-center py-6">
+          <div class="w-8 h-8 border-4 border-[#111111] border-t-[#F8D300] rounded-full animate-spin mx-auto mb-3"></div>
+          <p class="text-sm font-bold text-[#111111]">Sincronizando base de dados do CAVA...</p>
         </div>
 
-        <!-- Formulário de Entrada / Primeiro Cadastro -->
-        <form id="form-login" onsubmit="handleLoginSubmit(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold text-neutral-700 uppercase tracking-wider mb-1">Seu Nome Completo</label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-400"><i class="fa-solid fa-user"></i></span>
-              <input type="text" id="login-name" required placeholder="Ex: Carlos Eduardo Silva" class="w-full pl-10 pr-3 py-3 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold focus:border-cava-black outline-none transition">
-            </div>
+        <!-- Formulário de Login Padrão -->
+        <form id="loginForm" onsubmit="handleLogin(event)" class="hidden space-y-4">
+          <div class="text-center mb-2">
+            <h1 class="text-xl font-black text-[#111111]">Acesso ao Sistema</h1>
+            <p class="text-xs text-zinc-600 font-medium">Entre com seu usuário cadastrado (Administrador ou Visualizador)</p>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-neutral-700 uppercase tracking-wider mb-1">Seu E-mail</label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-400"><i class="fa-solid fa-envelope"></i></span>
-              <input type="email" id="login-email" required placeholder="piloto@cava.com.br" class="w-full pl-10 pr-3 py-3 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold focus:border-cava-black outline-none transition">
-            </div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-[#111111] mb-1">E-mail ou Usuário</label>
+            <input type="text" id="loginEmail" required placeholder="seuemail@exemplo.com"
+              class="w-full px-3.5 py-3 rounded-xl border-2 border-[#111111] font-semibold text-sm focus:outline-none focus:bg-[#FFFDF0]" />
           </div>
 
-          <button type="submit" id="btn-login-submit" class="w-full bg-cava-black hover:bg-cava-zinc text-cava-gold font-extrabold py-3.5 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-sm">
-            <span>Entrar no Sistema</span>
-            <i class="fa-solid fa-arrow-right"></i>
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-[#111111] mb-1">Senha</label>
+            <input type="password" id="loginPassword" required placeholder="••••••••"
+              class="w-full px-3.5 py-3 rounded-xl border-2 border-[#111111] font-semibold text-sm focus:outline-none focus:bg-[#FFFDF0]" />
+          </div>
+
+          <div id="loginError" class="hidden bg-red-50 border border-red-400 text-red-700 text-xs font-bold p-3 rounded-xl"></div>
+
+          <button type="submit"
+            class="w-full cava-bg-black text-[#F8D300] font-black text-sm uppercase tracking-wider py-3.5 rounded-xl hover:opacity-95 active:translate-y-0.5 transition">
+            Entrar no Painel CAVA
           </button>
         </form>
 
-        <!-- Botões Auxiliares na Tela de Login: Sincronizar Nuvem e Instalar no Celular -->
-        <div class="mt-5 pt-4 border-t border-neutral-100 grid grid-cols-2 gap-2">
-          <button type="button" onclick="openCloudSyncModal()" class="text-xs font-extrabold text-cava-black hover:bg-neutral-200 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-neutral-100 border border-neutral-300 transition">
-            <i class="fa-solid fa-cloud-arrow-up text-sky-600"></i>
-            <span>Sincronizar Nuvem</span>
-          </button>
-          <button type="button" onclick="openInstallModal()" class="text-xs font-extrabold text-cava-black hover:bg-cava-gold flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-cava-goldLight border border-cava-gold transition">
-            <i class="fa-solid fa-mobile-screen-button"></i>
-            <span>Instalar no Celular</span>
-          </button>
-        </div>
+        <!-- Formulário de Primeiro Administrador (só aparece se não houver nenhum usuário na base) -->
+        <form id="setupAdminForm" onsubmit="handleInitialAdmin(event)" class="hidden space-y-4">
+          <div class="bg-[#FFF9D2] border-2 border-[#111111] rounded-xl p-3 text-center">
+            <span class="text-xs font-black uppercase text-[#111111]">Primeiro Acesso • Configuração Inicial</span>
+            <p class="text-xs text-zinc-700 mt-1">Nenhum administrador encontrado na base. Cadastre o <strong>Administrador Principal</strong> do CAVA:</p>
+          </div>
 
-        <!-- Acesso Rápido (Perfis já cadastrados) -->
-        <div id="quick-profiles-box" class="hidden mt-4 pt-4 border-t border-neutral-200">
-          <p class="text-[11px] font-bold text-neutral-500 uppercase tracking-wider mb-2">Acesso Rápido (Usuários Cadastrados)</p>
-          <div id="quick-profiles-list" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
-        </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-[#111111] mb-1">Nome Completo</label>
+            <input type="text" id="initName" required placeholder="Ex: Carlos Silva"
+              class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-[#111111] mb-1">E-mail de Acesso</label>
+            <input type="email" id="initEmail" required placeholder="admin@cava.com.br"
+              class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-[#111111] mb-1">Senha de Acesso</label>
+            <input type="password" id="initPassword" required minlength="4" placeholder="Crie uma senha"
+              class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
+          </div>
+
+          <button type="submit"
+            class="w-full cava-bg-black text-[#F8D300] font-black text-sm uppercase tracking-wider py-3.5 rounded-xl active:translate-y-0.5 transition">
+            Criar Administrador e Entrar
+          </button>
+        </form>
       </div>
+    </div>
+
+    <div class="text-center text-[11px] font-bold text-[#111111]/80 pb-2">
+      CAVA • Volta Redonda - RJ • Sincronizado em Tempo Real
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- APLICAÇÃO PRINCIPAL                                                   -->
-  <!-- ===================================================================== -->
-  <div id="main-app" class="hidden flex-1 flex flex-col">
-    
-    <!-- Cabeçalho Superior Oficial CAVA -->
-    <header class="bg-cava-gold text-cava-black shadow-md sticky top-0 z-30 safe-header border-b-2 border-cava-black">
-      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pb-3">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
-          
-          <!-- Logo Compacta + Nome do Clube -->
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-3 min-w-0">
-              <!-- Emblema Compacto Oficial -->
-              <div class="w-16 h-12 sm:w-20 sm:h-14 rounded-xl bg-cava-gold border-2 border-cava-black flex items-center justify-center shadow-2xs shrink-0 overflow-hidden p-0.5">
-                <svg viewBox="0 0 240 140" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <g transform="translate(6, 2)">
-                    <path d="M26 56 L20 35 L28 35 L38 51 Z" fill="#111111"/>
-                    <path d="M24 58 C57 46, 112 33, 180 25 L186 28 C132 42, 74 54, 27 63 Z" fill="#111111"/>
-                    <path d="M64 47 C104 38, 144 31, 178 27 L176 31 C138 38, 98 46, 66 51 Z" fill="#FFFFFF"/>
-                    <path d="M88 33 C104 20, 132 18, 146 27 C128 31, 104 34, 88 33 Z" fill="#111111"/>
-                    <path d="M6 35 C40 32, 80 34, 116 40 C121 42, 119 47, 109 47 C76 45, 40 42, 6 38 Z" fill="#111111"/>
-                    <path d="M180 22 L191 26 L181 31 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
-                    <path d="M179 21 C174 10, 173 3, 178 1 C182 6, 183 14, 181 21 Z" fill="#111111"/>
-                    <path d="M183 31 C189 40, 190 47, 185 49 C181 44, 180 37, 182 31 Z" fill="#111111"/>
-                    <path d="M132 63 C162 56, 196 51, 224 50 C208 58, 176 65, 134 70 Z" fill="#111111"/>
-                    <path d="M148 55 C160 50, 176 50, 186 53 Z" fill="#111111"/>
-                    <path d="M36 72 C14 75, 10 85, 36 88" stroke="#111111" stroke-width="2.5" fill="none"/>
-                    <path d="M42 82 C45 73, 60 66, 80 66 C98 66, 116 70, 130 76 L132 83 L42 84 Z" fill="#111111"/>
-                    <circle cx="56" cy="84" r="6" fill="#111111" stroke="#F8D300" stroke-width="1.5"/>
-                    <circle cx="56" cy="84" r="2.5" fill="#FFFFFF"/>
-                    <circle cx="104" cy="83" r="6.5" fill="#111111" stroke="#F8D300" stroke-width="1.5"/>
-                    <circle cx="104" cy="83" r="2.5" fill="#FFFFFF"/>
-                  </g>
-                  <text x="120" y="124" text-anchor="middle" font-family="'Archivo Black', 'Arial Black', sans-serif" font-weight="900" font-size="30" letter-spacing="2" fill="#111111" transform="rotate(-6 120 118)">
-                    CAVA
-                  </text>
-                </svg>
-              </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <h1 class="text-sm sm:text-base lg:text-lg font-black tracking-tight leading-tight truncate text-cava-black">
-                    Clube de Aeromodelismo de Volta Redonda
-                  </h1>
-                  <span class="bg-cava-black text-cava-gold text-[10px] sm:text-xs font-black px-2 py-0.5 rounded">
-                    CAVA
-                  </span>
-                </div>
-                <div class="flex items-center gap-2 mt-0.5 flex-wrap">
-                  <span id="sync-status-badge" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-neutral-800">
-                    <span class="w-2 h-2 rounded-full bg-amber-600"></span>
-                    <span>Modo Local (Dispositivo)</span>
-                  </span>
-                </div>
-              </div>
+  <!-- ================= APLICATIVO PRINCIPAL ================= -->
+  <div id="appScreen" class="hidden flex-1 flex flex-col">
+
+    <!-- CABEÇALHO SUPERIOR -->
+    <header class="cava-bg-black text-white sticky top-0 z-30 border-b-4 border-[#F8D300]">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
+        <!-- Marca e Emblema -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-11 h-11 rounded-xl cava-bg-yellow flex items-center justify-center shrink-0 border-2 border-white">
+            <svg viewBox="0 0 120 90" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 46 L94 24 L108 22 L100 32 L54 46 L26 56 Z" fill="#111111"/>
+              <path d="M46 37 C58 26 72 26 82 32 C70 33 58 35 46 37 Z" fill="#FFFFFF"/>
+              <path d="M105 12 L110 24 L105 36 L101 24 Z" fill="#111111"/>
+              <text x="60" y="76" font-family="'Arial Black', sans-serif" font-weight="900" font-size="20" fill="#111111" text-anchor="middle">CAVA</text>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="font-black text-base sm:text-lg text-[#F8D300] tracking-tight truncate">CAVA • Mensalidades</h1>
+              <span id="syncIndicator" title="Sincronizado com Supabase" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
             </div>
+            <p class="text-[11px] text-zinc-300 truncate">Clube de Aeromodelismo de Volta Redonda</p>
+          </div>
+        </div>
+
+        <!-- Ações do Usuário -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button onclick="manualSync()" title="Atualizar dados da nuvem"
+            class="bg-zinc-800 hover:bg-zinc-700 text-[#F8D300] border border-zinc-600 px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1">
+            <span>🔄</span>
+            <span class="hidden sm:inline">Atualizar</span>
+          </button>
+
+          <button onclick="openInstallModal()" title="Instalar no iOS ou Android"
+            class="bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-600 px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1">
+            <span>📱</span>
+            <span class="hidden md:inline">App Celular</span>
+          </button>
+
+          <div class="hidden sm:flex flex-col items-end px-2">
+            <span id="headerUserName" class="text-xs font-extrabold text-white leading-tight"></span>
+            <span id="headerUserRole" class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-[#F8D300] text-[#111111]"></span>
           </div>
 
-          <!-- Ações do Cabeçalho: Sincronizar Nuvem, Instalar no Celular, Perfil e Sair -->
-          <div class="flex items-center justify-between lg:justify-end gap-1.5 sm:gap-2 pt-2 lg:pt-0 border-t border-black/15 lg:border-none flex-wrap">
-            <!-- Botão Sincronizar Nuvem -->
-            <button onclick="openCloudSyncModal()" id="btn-cloud-sync" class="flex items-center gap-1.5 bg-white hover:bg-neutral-100 text-cava-black border border-cava-black font-extrabold px-3 py-2 rounded-xl text-xs shadow-2xs transition">
-              <i class="fa-solid fa-cloud-arrow-up text-sky-600"></i>
-              <span>Sincronizar Nuvem</span>
-            </button>
-
-            <!-- Botão Instalar no Celular -->
-            <button onclick="openInstallModal()" class="flex items-center gap-1.5 bg-white hover:bg-neutral-100 text-cava-black border border-cava-black font-extrabold px-3 py-2 rounded-xl text-xs shadow-2xs transition">
-              <i class="fa-solid fa-mobile-screen-button"></i>
-              <span class="hidden sm:inline">Instalar no Celular</span>
-              <span class="sm:hidden">Instalar</span>
-            </button>
-
-            <!-- Perfil Logado -->
-            <div class="flex items-center gap-2 bg-cava-black text-white px-2.5 py-1.5 rounded-xl shadow-2xs min-w-0">
-              <div class="w-7 h-7 rounded-lg bg-cava-gold text-cava-black flex items-center justify-center font-black text-xs uppercase shrink-0" id="header-user-avatar">
-                U
-              </div>
-              <div class="text-left min-w-0">
-                <p id="header-user-name" class="text-xs font-bold text-white leading-tight truncate max-w-[100px] sm:max-w-[140px]">Usuário</p>
-                <span id="header-user-role-badge" class="inline-block text-[9px] font-black uppercase tracking-wider px-1.5 rounded bg-cava-gold text-cava-black">
-                  Admin
-                </span>
-              </div>
-            </div>
-
-            <!-- Sair -->
-            <button onclick="logoutUser()" title="Trocar Perfil" class="px-2.5 py-2 rounded-xl bg-cava-black hover:bg-rose-700 text-white transition flex items-center gap-1 text-xs font-bold shrink-0">
-              <i class="fa-solid fa-right-from-bracket"></i>
-              <span class="hidden sm:inline">Sair</span>
-            </button>
-          </div>
+          <button onclick="logout()"
+            class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-xl text-xs font-extrabold">
+            Sair
+          </button>
         </div>
       </div>
 
-      <!-- Barra de Navegação Secundária -->
-      <div class="bg-cava-black text-white">
-        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2 py-2">
-          <nav class="flex space-x-1.5 overflow-x-auto no-scrollbar">
-            <button onclick="switchMainSection('mensalidades')" id="nav-btn-mensalidades" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-cava-gold text-cava-black shadow-sm flex items-center gap-1.5 transition shrink-0">
-              <i class="fa-solid fa-calendar-check"></i>
-              <span>Mensalidades</span>
+      <!-- Barra de Perfil Mobile + Navegação Principal -->
+      <div class="bg-zinc-900 border-t border-zinc-800">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+          <div class="flex items-center gap-1.5">
+            <button id="navMensalidadesBtn" onclick="switchMainView('mensalidades')"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-black uppercase tracking-wide transition bg-[#F8D300] text-[#111111]">
+              📅 Mensalidades
             </button>
-            <button onclick="switchMainSection('usuarios')" id="nav-btn-usuarios" class="hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-neutral-300 hover:bg-white/10 flex items-center gap-1.5 transition shrink-0">
-              <i class="fa-solid fa-users-gear text-cava-gold"></i>
-              <span>Usuários e Permissões</span>
+            <button id="navUsuariosBtn" onclick="switchMainView('usuarios')"
+              class="hidden px-3.5 py-1.5 rounded-lg text-xs font-black uppercase tracking-wide transition text-zinc-300 hover:text-white">
+              👥 Administradores e Usuários
             </button>
-          </nav>
+          </div>
 
-          <!-- Botão Atalho PIX -->
-          <button onclick="openPixModal()" class="shrink-0 text-xs font-extrabold bg-emerald-500 hover:bg-emerald-600 text-white px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition">
-            <i class="fa-brands fa-pix"></i>
-            <span>Ver PIX</span>
-          </button>
+          <div class="sm:hidden flex items-center gap-1.5 shrink-0">
+            <span id="mobileUserRole" class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-[#F8D300] text-[#111111]"></span>
+          </div>
         </div>
       </div>
     </header>
 
-    <!-- Conteúdo Principal -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5">
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex-1 space-y-5">
 
-      <!-- ========================================================= -->
-      <!-- BANNER PIX EM DESTAQUE                                    -->
-      <!-- ========================================================= -->
-      <section class="bg-gradient-to-r from-cava-black via-cava-charcoal to-neutral-900 rounded-2xl shadow-md border-2 border-cava-gold p-4 sm:p-5 text-white relative overflow-hidden">
-        <div class="absolute right-0 bottom-0 opacity-10 text-8xl sm:text-9xl text-cava-gold pointer-events-none transform translate-x-3 translate-y-3">
-          <i class="fa-brands fa-pix"></i>
+      <!-- BANNER PIX EM DESTAQUE (PARA TODOS OS USUÁRIOS COPIAREM FACILMENTE) -->
+      <section class="cava-bg-yellow border-2 border-[#111111] rounded-2xl p-3.5 sm:p-4 cava-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl cava-bg-black text-[#F8D300] flex items-center justify-center font-black text-base shrink-0">
+            PIX
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-black uppercase tracking-wider text-[#111111]">Chave PIX para Depósito da Mensalidade</span>
+              <span id="pixValueBadge" class="text-[11px] font-extrabold bg-[#111111] text-[#F8D300] px-2 py-0.5 rounded-md"></span>
+            </div>
+            <p id="pixKeyDisplay" class="font-mono font-black text-sm sm:text-base text-[#111111] truncate mt-0.5">
+              Chave PIX ainda não cadastrada
+            </p>
+            <p id="pixBeneficiaryDisplay" class="text-xs font-bold text-[#111111]/80 truncate"></p>
+          </div>
         </div>
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
-          <div class="flex items-start sm:items-center gap-3">
-            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-cava-gold text-cava-black flex items-center justify-center text-xl sm:text-2xl shrink-0 shadow">
-              <i class="fa-brands fa-pix"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-cava-gold">Depósito Mensalidade via PIX</span>
-                <span id="pix-banner-type" class="text-[11px] bg-white/15 px-2 py-0.5 rounded-full text-neutral-100 font-semibold">Chave não configurada</span>
-              </div>
-              <p id="pix-banner-key" class="text-sm sm:text-lg font-extrabold font-mono tracking-tight text-white break-all mt-1">
-                Aguardando cadastro da chave PIX...
-              </p>
-              <p id="pix-banner-details" class="text-xs text-neutral-300 mt-0.5">
-                Favorecido: Clube de Aeromodelismo de Volta Redonda - CAVA
-              </p>
-            </div>
-          </div>
 
-          <!-- Botões PIX -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
-            <button onclick="copyPixKey()" id="btn-copy-pix-main" class="bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-extrabold px-5 py-3 rounded-xl shadow-lg flex items-center justify-center gap-2 transition text-xs sm:text-sm">
-              <i class="fa-regular fa-copy text-base"></i>
-              <span id="btn-copy-pix-text">Copiar Chave PIX</span>
-            </button>
-
-            <!-- Exclusivo Administrador -->
-            <button onclick="openPixConfigModal()" id="btn-config-pix" class="hidden bg-cava-gold hover:bg-cava-goldDark text-cava-black font-extrabold px-4 py-3 rounded-xl shadow flex items-center justify-center gap-2 transition text-xs sm:text-sm">
-              <i class="fa-solid fa-gear"></i>
-              <span>Configurar PIX</span>
-            </button>
-          </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="copyPixKey()"
+            class="flex-1 sm:flex-initial cava-bg-black text-[#F8D300] font-black text-xs uppercase tracking-wider px-4 py-3 rounded-xl flex items-center justify-center gap-2 active:translate-y-0.5 transition">
+            <span>📋 Copiar Chave PIX</span>
+          </button>
+          <button id="btnConfigPix" onclick="openPixModal()"
+            class="hidden bg-white text-[#111111] border-2 border-[#111111] font-extrabold text-xs px-3 py-3 rounded-xl hover:bg-zinc-100">
+            ⚙️ Editar PIX
+          </button>
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SEÇÃO 1: MENSALIDADES (ABAS MENSAIS + DASHBOARD + SÓCIOS)  -->
-      <!-- ========================================================= -->
-      <div id="section-mensalidades" class="space-y-5 animate-fade-in">
+      <!-- ================= ABA 1: CONTROLE DE MENSALIDADES ================= -->
+      <div id="viewMensalidades" class="space-y-5">
 
-        <!-- Barra de Abas Mensais -->
-        <div class="bg-white rounded-2xl shadow-sm border border-neutral-200 p-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div id="month-tabs-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-              <div class="text-xs text-neutral-400 italic px-2">Nenhuma aba mensal aberta</div>
-            </div>
-
-            <!-- Botão "+ Abrir Novo Mês" (Somente Admin) -->
-            <button onclick="openNewMonthModal()" id="btn-open-new-month" class="hidden shrink-0 bg-cava-black hover:bg-cava-zinc text-cava-gold font-extrabold px-4 py-2.5 rounded-xl shadow-sm flex items-center justify-center gap-2 text-xs sm:text-sm transition">
-              <i class="fa-solid fa-calendar-plus"></i>
-              <span>+ Abrir Novo Mês</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Estado Vazio (Quando ainda não há meses abertos) -->
-        <div id="empty-months-state" class="hidden bg-white rounded-2xl shadow-sm border border-neutral-200 p-8 sm:p-10 text-center">
-          <div class="w-16 h-16 bg-cava-goldLight text-cava-black rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl border-2 border-cava-gold">
-            <i class="fa-solid fa-calendar-days"></i>
-          </div>
-          <h2 class="text-base sm:text-lg font-extrabold text-cava-black">Nenhum mês de cobrança aberto ainda</h2>
-          <p class="text-xs sm:text-sm text-neutral-500 max-w-md mx-auto mt-1.5">
-            Abra o primeiro mês de competência (ex: Dez/2026) para iniciar o controle. Todos os sócios ativos cadastrados serão importados automaticamente como Pendentes.
-          </p>
-          <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-            <button onclick="openNewMonthModal()" id="btn-empty-new-month" class="hidden bg-cava-black hover:bg-cava-zinc text-cava-gold font-extrabold px-6 py-3 rounded-xl shadow inline-flex items-center gap-2 text-xs sm:text-sm transition">
-              <i class="fa-solid fa-plus"></i>
-              <span>+ Abrir Novo Mês</span>
-            </button>
-            <button onclick="openNewMemberModal()" id="btn-empty-new-member" class="hidden bg-cava-gold hover:bg-cava-goldDark text-cava-black font-extrabold px-6 py-3 rounded-xl shadow inline-flex items-center gap-2 text-xs sm:text-sm transition">
-              <i class="fa-solid fa-user-plus"></i>
-              <span>+ Cadastrar Sócios Primeiro</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Conteúdo do Mês Selecionado -->
-        <div id="active-month-content" class="hidden space-y-5">
-          
-          <!-- Painel Resumo do Mês -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-            <!-- Total de Sócios -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-neutral-200 flex items-center justify-between">
-              <div>
-                <p class="text-[11px] font-bold text-neutral-500 uppercase tracking-wider">Total de Sócios</p>
-                <p id="stat-total-members" class="text-2xl font-extrabold text-cava-black mt-1">0</p>
-                <p id="stat-month-fee" class="text-xs text-neutral-500 mt-1">Mensalidade base: R$ 0,00</p>
-              </div>
-              <div class="w-11 h-11 rounded-2xl bg-cava-gold text-cava-black flex items-center justify-center text-lg shadow-2xs">
-                <i class="fa-solid fa-users"></i>
-              </div>
-            </div>
-
-            <!-- Pagos / Arrecadado -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-emerald-200 flex items-center justify-between">
-              <div>
-                <p class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">Pagos (Arrecadado)</p>
-                <p id="stat-paid-amount" class="text-2xl font-extrabold text-emerald-600 mt-1">R$ 0,00</p>
-                <p id="stat-paid-count" class="text-xs font-medium text-emerald-700 mt-1">0 sócios quitaram</p>
-              </div>
-              <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-circle-check"></i>
-              </div>
-            </div>
-
-            <!-- Pendentes / A Receber -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-rose-200 flex items-center justify-between">
-              <div>
-                <p class="text-[11px] font-bold text-rose-700 uppercase tracking-wider">Pendentes (A Receber)</p>
-                <p id="stat-pending-amount" class="text-2xl font-extrabold text-rose-600 mt-1">R$ 0,00</p>
-                <p id="stat-pending-count" class="text-xs font-medium text-rose-700 mt-1">0 sócios pendentes</p>
-              </div>
-              <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-clock"></i>
-              </div>
-            </div>
-
-            <!-- Barra de Progresso de Adimplência -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-neutral-200 flex flex-col justify-between">
-              <div class="flex items-center justify-between">
-                <p class="text-[11px] font-bold text-neutral-500 uppercase tracking-wider">Adimplência</p>
-                <span id="stat-adimplencia-pct" class="text-lg font-extrabold text-cava-black">0%</span>
-              </div>
-              <div class="w-full bg-neutral-100 rounded-full h-3 my-2.5 overflow-hidden border border-neutral-200">
-                <div id="stat-adimplencia-bar" class="bg-gradient-to-r from-cava-gold to-emerald-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
-              </div>
-              <div class="flex items-center justify-between text-[11px] text-neutral-500">
-                <span id="stat-month-title-label" class="font-bold text-cava-black">Competência</span>
-                <button onclick="deleteCurrentMonth()" id="btn-delete-month" class="hidden text-rose-600 hover:text-rose-800 font-bold hover:underline">
-                  Excluir Mês
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Lista de Sócios e Pagamentos -->
-          <div class="bg-white rounded-2xl shadow-sm border border-neutral-200 p-4">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <!-- Busca Rápida -->
-              <div class="relative flex-1 max-w-md">
-                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-400">
-                  <i class="fa-solid fa-magnifying-glass"></i>
-                </span>
-                <input type="text" id="search-member-input" oninput="renderPaymentsList()" placeholder="Buscar sócio por nome ou Nº BRA..." class="w-full pl-10 pr-4 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-cava-gold focus:border-cava-black outline-none transition">
-              </div>
-
-              <!-- Filtros + Novo Sócio -->
-              <div class="flex flex-wrap items-center gap-2">
-                <div class="inline-flex bg-neutral-100 p-1 rounded-xl border border-neutral-200">
-                  <button onclick="setStatusFilter('all')" id="filter-btn-all" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-cava-gold text-cava-black shadow-2xs transition">
-                    Todos
-                  </button>
-                  <button onclick="setStatusFilter('paid')" id="filter-btn-paid" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-neutral-600 hover:text-emerald-700 transition">
-                    Pagos
-                  </button>
-                  <button onclick="setStatusFilter('pending')" id="filter-btn-pending" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-neutral-600 hover:text-rose-700 transition">
-                    Pendentes
-                  </button>
-                </div>
-
-                <!-- Botão "+ Novo Sócio" (Exclusivo Admin) -->
-                <button onclick="openNewMemberModal()" id="btn-add-member" class="hidden bg-cava-black hover:bg-cava-zinc text-cava-gold font-extrabold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-2 text-xs sm:text-sm transition">
-                  <i class="fa-solid fa-user-plus"></i>
-                  <span>+ Novo Sócio</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Visão em Cards para Mobile (< md) -->
-            <div id="payments-mobile-cards" class="md:hidden mt-4 space-y-3"></div>
-
-            <!-- Tabela Responsiva para Tablet/Desktop (>= md) -->
-            <div class="hidden md:block mt-4 overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="border-b border-neutral-200 text-[11px] font-extrabold uppercase tracking-wider text-neutral-600 bg-neutral-50">
-                    <th class="py-3 px-4 rounded-tl-xl">Sócio / Nº BRA</th>
-                    <th class="py-3 px-4">Status</th>
-                    <th class="py-3 px-4">Valor</th>
-                    <th class="py-3 px-4">Data Pagamento</th>
-                    <th class="py-3 px-4">Observações</th>
-                    <th id="th-admin-actions" class="py-3 px-4 text-right rounded-tr-xl hidden">Ações (Admin)</th>
-                  </tr>
-                </thead>
-                <tbody id="payments-table-body" class="divide-y divide-neutral-100 text-sm"></tbody>
-              </table>
-            </div>
-
-            <!-- Estado Vazio de Filtro ou Sem Sócios no Mês -->
-            <div id="empty-filter-state" class="hidden py-10 text-center text-neutral-500">
-              <i class="fa-solid fa-users-slash text-3xl text-neutral-300 mb-2"></i>
-              <p class="text-sm font-medium">Nenhum sócio encontrado neste filtro ou mês.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ========================================================= -->
-      <!-- SEÇÃO 2: USUÁRIOS E PERMISSÕES (EXCLUSIVO ADMINISTRADOR)  -->
-      <!-- ========================================================= -->
-      <div id="section-usuarios" class="hidden space-y-5 animate-fade-in">
-        <div class="bg-white rounded-2xl shadow-sm border border-neutral-200 p-4 sm:p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-neutral-200">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-cava-black flex items-center gap-2">
-                <i class="fa-solid fa-shield-halved text-cava-gold bg-cava-black p-1.5 rounded-lg"></i>
-                <span>Usuários e Permissões do Sistema</span>
-              </h2>
-              <p class="text-xs sm:text-sm text-neutral-500 mt-1">
-                Gerencie quem possui papel de <strong>Administrador</strong> (edição total) ou <strong>Visualizador</strong> (somente leitura).
-              </p>
-            </div>
-            <button onclick="openAddUserModal()" class="bg-cava-black hover:bg-cava-zinc text-cava-gold font-extrabold px-4 py-2.5 rounded-xl shadow-sm flex items-center justify-center gap-2 text-xs sm:text-sm transition shrink-0">
-              <i class="fa-solid fa-user-plus"></i>
-              <span>+ Cadastrar Usuário</span>
+        <!-- BARRA DE ABAS DOS MESES -->
+        <section class="bg-white border-2 border-[#111111] rounded-2xl p-3 cava-shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="text-xs font-black uppercase tracking-wider text-zinc-600">Competência Mensal (Abas)</span>
+            <button id="btnNewMonth" onclick="openNewMonthModal()"
+              class="hidden cava-bg-black text-[#F8D300] text-xs font-black uppercase px-3 py-1.5 rounded-xl hover:opacity-90 active:translate-y-0.5">
+              + Abrir Novo Mês
             </button>
           </div>
 
-          <!-- Cards explicativos -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 my-5">
-            <div class="bg-cava-goldLight border border-cava-gold rounded-xl p-4 flex items-start gap-3">
-              <div class="w-9 h-9 rounded-lg bg-cava-black text-cava-gold flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-user-tie"></i>
-              </div>
-              <div>
-                <h3 class="text-sm font-extrabold text-cava-black">Administrador</h3>
-                <p class="text-xs text-neutral-700 mt-0.5">Edição total: abre novos meses, dá baixa/estorna pagamentos, cadastra/edita sócios, configura a chave PIX e gerencia usuários.</p>
-              </div>
+          <div id="monthTabsList" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+            <!-- Renderizado via JS -->
+          </div>
+        </section>
+
+        <!-- RESUMO FINANCEIRO DO MÊS SELECIONADO -->
+        <section id="monthSummarySection" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-white border-2 border-[#111111] rounded-2xl p-3.5 cava-shadow-sm">
+            <span class="text-[11px] font-extrabold uppercase text-zinc-500">Total de Sócios</span>
+            <p id="statTotal" class="text-2xl font-black text-[#111111] mt-1">0</p>
+            <span id="statMonthLabel" class="text-[11px] font-bold text-zinc-600">—</span>
+          </div>
+
+          <div class="bg-emerald-50 border-2 border-[#111111] rounded-2xl p-3.5 cava-shadow-sm">
+            <span class="text-[11px] font-extrabold uppercase text-emerald-800">Pagos / Arrecadado</span>
+            <p id="statPaidCount" class="text-2xl font-black text-emerald-700 mt-1">0</p>
+            <span id="statPaidAmount" class="text-xs font-extrabold text-emerald-800">R$ 0,00</span>
+          </div>
+
+          <div class="bg-amber-50 border-2 border-[#111111] rounded-2xl p-3.5 cava-shadow-sm">
+            <span class="text-[11px] font-extrabold uppercase text-amber-800">Pendentes / A Receber</span>
+            <p id="statPendingCount" class="text-2xl font-black text-amber-700 mt-1">0</p>
+            <span id="statPendingAmount" class="text-xs font-extrabold text-amber-800">R$ 0,00</span>
+          </div>
+
+          <div class="bg-white border-2 border-[#111111] rounded-2xl p-3.5 cava-shadow-sm flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold uppercase text-zinc-500">Adimplência</span>
+              <span id="statPercent" class="text-sm font-black text-[#111111]">0%</span>
             </div>
-            <div class="bg-neutral-50 border border-neutral-200 rounded-xl p-4 flex items-start gap-3">
-              <div class="w-9 h-9 rounded-lg bg-neutral-700 text-white flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-eye"></i>
-              </div>
-              <div>
-                <h3 class="text-sm font-extrabold text-neutral-800">Visualizador</h3>
-                <p class="text-xs text-neutral-600 mt-0.5">Somente leitura: acompanha as abas mensais, verifica quem está pago ou pendente e copia a chave PIX com 1 clique.</p>
-              </div>
+            <div class="w-full h-3.5 bg-zinc-200 rounded-full overflow-hidden border border-[#111111] my-2">
+              <div id="statProgressBar" class="h-full cava-bg-yellow transition-all duration-300" style="width: 0%"></div>
             </div>
-          </div>
-
-          <!-- Tabela de Usuários -->
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="border-b border-neutral-200 text-[11px] font-extrabold uppercase tracking-wider text-neutral-600 bg-neutral-50">
-                  <th class="py-3 px-4 rounded-tl-xl">Nome</th>
-                  <th class="py-3 px-4">E-mail</th>
-                  <th class="py-3 px-4">Permissão</th>
-                  <th class="py-3 px-4 text-right rounded-tr-xl">Ações</th>
-                </tr>
-              </thead>
-              <tbody id="users-table-body" class="divide-y divide-neutral-100 text-sm"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-    </main>
-
-    <!-- Rodapé -->
-    <footer class="bg-cava-black text-neutral-300 border-t-2 border-cava-gold py-4 mt-6">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs gap-2 text-center sm:text-left">
-        <p class="font-bold text-cava-gold">
-          <i class="fa-solid fa-plane mr-1"></i>
-          Clube de Aeromodelismo de Volta Redonda - CAVA
-        </p>
-        <p class="text-neutral-400">Aplicativo PWA Multiplataforma (iOS & Android) • Volta Redonda - RJ</p>
-      </div>
-    </footer>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAIS DO SISTEMA                                                     -->
-  <!-- ===================================================================== -->
-
-  <!-- Modal: Sincronizar Nuvem (Supabase REST API) -->
-  <div id="modal-cloud-sync" class="hidden fixed inset-0 bg-black/75 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden animate-fade-in my-auto border-2 border-cava-gold">
-      <div class="bg-cava-black px-5 py-4 text-white flex items-center justify-between border-b-2 border-cava-gold">
-        <h3 class="font-extrabold text-base flex items-center gap-2">
-          <i class="fa-solid fa-cloud-arrow-up text-cava-gold"></i>
-          <span>Sincronizar Nuvem (iOS & Android)</span>
-        </h3>
-        <button onclick="closeModal('modal-cloud-sync')" class="text-neutral-300 hover:text-white p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
-      </div>
-
-      <div class="p-5 sm:p-6 space-y-4">
-        <div class="bg-cava-goldLight/70 border border-cava-gold rounded-xl p-3.5 text-xs text-cava-black space-y-1.5">
-          <p class="font-extrabold flex items-center gap-1.5">
-            <i class="fa-solid fa-circle-info"></i>
-            <span>Como conectar vários celulares em tempo real (Grátis):</span>
-          </p>
-          <ol class="list-decimal pl-4 space-y-1 text-neutral-800">
-            <li>Crie um projeto gratuito em <strong>supabase.com</strong> e crie uma tabela chamada <code class="bg-black/10 px-1 rounded font-mono font-bold">cava_kv</code> com colunas <code class="bg-black/10 px-1 rounded font-mono">id</code> (text, Primary Key) e <code class="bg-black/10 px-1 rounded font-mono">payload</code> (jsonb) e desative o RLS (ou libere acesso).</li>
-            <li>No painel do Supabase, vá em <strong>Project Settings → API</strong>.</li>
-            <li>Cole abaixo a <strong>Project URL</strong> e a <strong>anon public key</strong> e clique em <strong>Testar e Salvar Conexão</strong>.</li>
-          </ol>
-        </div>
-
-        <form onsubmit="handleSaveCloudConfig(event)" class="space-y-3.5">
-          <div>
-            <label class="block text-xs font-bold text-neutral-700 uppercase mb-1">Project URL (Supabase)</label>
-            <input type="url" id="cloud-supabase-url" placeholder="https://seu-projeto.supabase.co" class="w-full px-3.5 py-2.5 border border-neutral-300 rounded-xl text-sm font-mono focus:ring-2 focus:ring-cava-gold outline-none">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-neutral-700 uppercase mb-1">Anon Public Key</label>
-            <input type="text" id="cloud-supabase-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full px-3.5 py-2.5 border border-neutral-300 rounded-xl text-xs font-mono focus:ring-2 focus:ring-cava-gold outline-none">
-          </div>
-
-          <div id="cloud-test-feedback" class="hidden text-xs font-bold p-3 rounded-xl"></div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-            <button type="button" onclick="disconnectCloudSync()" id="btn-cloud-disconnect" class="hidden px-3.5 py-2.5 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 border border-rose-200">
-              Desconectar Nuvem
+            <button id="btnDeleteMonth" onclick="deleteCurrentMonth()"
+              class="hidden text-[11px] font-bold text-red-600 hover:underline text-left">
+              🗑️ Excluir aba deste mês
             </button>
-            <div class="flex items-center gap-2 ml-auto">
-              <button type="button" onclick="closeModal('modal-cloud-sync')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-neutral-600 hover:bg-neutral-100">Fechar</button>
-              <button type="submit" id="btn-cloud-save" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-cava-black hover:bg-cava-zinc text-cava-gold shadow flex items-center gap-1.5">
-                <i class="fa-solid fa-plug-circle-check"></i>
-                <span>Testar e Salvar Conexão</span>
+          </div>
+        </section>
+
+        <!-- FILTROS, BUSCA E ADICIONAR SÓCIO -->
+        <section class="bg-white border-2 border-[#111111] rounded-2xl p-4 cava-shadow-sm space-y-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <!-- Busca -->
+            <div class="relative flex-1">
+              <input type="text" id="searchInput" oninput="renderMembersList()"
+                placeholder="Buscar sócio por nome, apelido ou BRA..."
+                class="w-full pl-9 pr-4 py-2.5 rounded-xl border-2 border-[#111111] text-sm font-semibold focus:outline-none focus:bg-[#FFFDF0]" />
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 text-sm">🔍</span>
+            </div>
+
+            <!-- Botões de Filtro -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button onclick="setFilter('all')" id="filterAll"
+                class="px-3 py-2 rounded-xl text-xs font-black border-2 border-[#111111] cava-bg-black text-[#F8D300]">
+                Todos
+              </button>
+              <button onclick="setFilter('paid')" id="filterPaid"
+                class="px-3 py-2 rounded-xl text-xs font-black border-2 border-[#111111] bg-white text-[#111111]">
+                ✅ Pagos
+              </button>
+              <button onclick="setFilter('pending')" id="filterPending"
+                class="px-3 py-2 rounded-xl text-xs font-black border-2 border-[#111111] bg-white text-[#111111]">
+                ⏳ Pendentes
+              </button>
+
+              <button id="btnAddMember" onclick="openMemberModal()"
+                class="hidden cava-bg-yellow text-[#111111] border-2 border-[#111111] px-3.5 py-2 rounded-xl text-xs font-black uppercase cava-shadow-sm active:translate-y-0.5 ml-auto sm:ml-2">
+                + Novo Sócio
               </button>
             </div>
           </div>
-        </form>
+
+          <!-- Aviso de Modo Visualização -->
+          <div id="viewerNotice" class="hidden bg-zinc-100 border border-zinc-300 rounded-xl px-3 py-2 text-xs font-semibold text-zinc-700 flex items-center gap-2">
+            <span>👁️</span>
+            <span>Você está conectado como <strong>Visualizador (Somente Leitura)</strong>. Apenas Administradores podem dar baixa ou cadastrar sócios.</span>
+          </div>
+
+          <!-- Lista Mobile (Cards) -->
+          <div id="membersMobileList" class="grid grid-cols-1 gap-3 md:hidden"></div>
+
+          <!-- Tabela Desktop -->
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b-2 border-[#111111] text-[11px] font-black uppercase text-zinc-600">
+                  <th class="py-3 px-3">Sócio / Piloto</th>
+                  <th class="py-3 px-3">BRA / Registro</th>
+                  <th class="py-3 px-3">Valor</th>
+                  <th class="py-3 px-3">Status</th>
+                  <th class="py-3 px-3">Data / Obs.</th>
+                  <th id="thActions" class="py-3 px-3 text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="membersDesktopTable" class="divide-y divide-zinc-200 text-sm"></tbody>
+            </table>
+          </div>
+
+          <div id="emptyMembersState" class="hidden text-center py-10">
+            <p class="text-sm font-bold text-zinc-500">Nenhum sócio encontrado neste filtro ou competência.</p>
+          </div>
+        </section>
       </div>
+
+      <!-- ================= ABA 2: ADMINISTRADORES E USUÁRIOS (SOMENTE ADMIN) ================= -->
+      <div id="viewUsuarios" class="hidden space-y-5">
+        <section class="bg-white border-2 border-[#111111] rounded-2xl p-4 sm:p-6 cava-shadow">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b-2 border-[#111111]">
+            <div>
+              <h2 class="text-lg font-black text-[#111111]">Controle de Acesso ao Sistema</h2>
+              <p class="text-xs text-zinc-600 font-medium">Cadastre Administradores (edição total) e Visualizadores (sócios que apenas acompanham os pagamentos).</p>
+            </div>
+            <button onclick="openUserModal()"
+              class="cava-bg-black text-[#F8D300] font-black text-xs uppercase tracking-wider px-4 py-3 rounded-xl active:translate-y-0.5 shrink-0">
+              + Cadastrar Usuário / Admin
+            </button>
+          </div>
+
+          <div id="usersListContainer" class="divide-y divide-zinc-200 mt-2">
+            <!-- Lista de usuários renderizada via JS -->
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= MODAL: ABRIR NOVO MÊS ================= -->
+  <div id="newMonthModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white border-2 border-[#111111] rounded-2xl max-w-md w-full p-5 cava-shadow space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="font-black text-base text-[#111111]">Abrir Nova Aba Mensal</h3>
+        <button onclick="closeModal('newMonthModal')" class="text-zinc-500 font-black text-lg">✕</button>
+      </div>
+      <form onsubmit="handleCreateMonth(event)" class="space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold uppercase mb-1">Mês</label>
+            <select id="newMonthSelect" class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-bold text-sm">
+              <option value="01">Janeiro</option>
+              <option value="02">Fevereiro</option>
+              <option value="03">Março</option>
+              <option value="04">Abril</option>
+              <option value="05">Maio</option>
+              <option value="06">Junho</option>
+              <option value="07">Julho</option>
+              <option value="08">Agosto</option>
+              <option value="09">Setembro</option>
+              <option value="10">Outubro</option>
+              <option value="11">Novembro</option>
+              <option value="12">Dezembro</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase mb-1">Ano</label>
+            <input type="number" id="newYearInput" min="2024" max="2035" required
+              class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-bold text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase mb-1">Valor Padrão da Mensalidade (R$)</label>
+          <input type="number" step="0.01" id="newMonthDefaultFee" required
+            class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-bold text-sm" />
+        </div>
+        <p class="text-xs text-zinc-600 bg-zinc-100 p-2.5 rounded-xl">
+          Todos os sócios já cadastrados no clube serão importados automaticamente para este novo mês com status <strong>Pendente</strong>.
+        </p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('newMonthModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-600">Cancelar</button>
+          <button type="submit" class="cava-bg-black text-[#F8D300] px-5 py-2.5 rounded-xl text-xs font-black uppercase">Criar Aba do Mês</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- Modal: Instalar no Celular (Passo a Passo iOS & Android) -->
-  <div id="modal-install-app" class="hidden fixed inset-0 bg-black/75 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden animate-fade-in my-auto border-2 border-cava-gold">
-      <div class="bg-cava-gold px-5 py-4 text-cava-black flex items-center justify-between border-b border-black/15">
-        <h3 class="font-black text-base flex items-center gap-2">
-          <i class="fa-solid fa-mobile-screen-button"></i>
-          <span>Instalar App CAVA no Celular</span>
-        </h3>
-        <button onclick="closeModal('modal-install-app')" class="text-cava-black hover:opacity-70 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+  <!-- ================= MODAL: CADASTRAR / EDITAR SÓCIO E PAGAMENTO ================= -->
+  <div id="memberModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white border-2 border-[#111111] rounded-2xl max-w-md w-full p-5 cava-shadow space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 id="memberModalTitle" class="font-black text-base text-[#111111]">Cadastrar Sócio</h3>
+        <button onclick="closeModal('memberModal')" class="text-zinc-500 font-black text-lg">✕</button>
       </div>
-      <div class="p-5 sm:p-6 space-y-5">
-        <p class="text-xs sm:text-sm text-neutral-600">
-          Adicione este sistema à tela inicial do seu celular para abri-lo em tela cheia como um aplicativo nativo, com o ícone oficial do CAVA:
-        </p>
-
-        <!-- Instruções iOS -->
-        <div class="bg-neutral-50 border border-neutral-200 rounded-2xl p-4 space-y-2.5">
-          <div class="flex items-center gap-2 text-cava-black font-extrabold text-sm">
-            <i class="fa-brands fa-apple text-xl"></i>
-            <span>No iPhone / iPad (iOS) — Use o Safari</span>
+      <form onsubmit="handleSaveMember(event)" class="space-y-3.5">
+        <input type="hidden" id="editMemberId" />
+        <div>
+          <label class="block text-xs font-extrabold uppercase mb-1">Nome do Sócio / Piloto</label>
+          <input type="text" id="memberName" required placeholder="Nome completo ou apelido"
+            class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold uppercase mb-1">BRA / Telefone</label>
+            <input type="text" id="memberBra" placeholder="Ex: BRA-1234"
+              class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
           </div>
-          <ol class="text-xs text-neutral-700 space-y-2 pl-4 list-decimal">
-            <li>Abra o link do sistema usando o navegador <strong>Safari</strong>.</li>
-            <li>Toque no ícone de <strong>Compartilhar</strong> <span class="inline-flex items-center justify-center px-1.5 py-0.5 bg-cava-gold text-cava-black rounded font-bold"><i class="fa-solid fa-arrow-up-from-bracket"></i></span> na barra inferior.</li>
-            <li>Role para baixo e toque em <strong>"Adicionar à Tela de Início"</strong> <span class="inline-flex items-center justify-center px-1.5 py-0.5 bg-neutral-200 text-neutral-800 rounded font-bold"><i class="fa-regular fa-square-plus"></i></span>.</li>
-            <li>Confirme tocando em <strong>Adicionar</strong> no canto superior direito.</li>
+          <div>
+            <label class="block text-xs font-extrabold uppercase mb-1">Valor (R$)</label>
+            <input type="number" step="0.01" id="memberAmount" required
+              class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-bold text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold uppercase mb-1">Status no Mês</label>
+            <select id="memberStatus" class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-bold text-sm">
+              <option value="pending">⏳ Pendente</option>
+              <option value="paid">✅ Pago</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase mb-1">Data do Pagamento</label>
+            <input type="date" id="memberPaidDate"
+              class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase mb-1">Observação (Opcional)</label>
+          <input type="text" id="memberNote" placeholder="Ex: Pago via PIX, Isento, Acordo..."
+            class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" id="btnDeleteMember" onclick="deleteMemberFromModal()" class="hidden text-xs font-extrabold text-red-600 hover:underline">
+            🗑️ Excluir Sócio
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeModal('memberModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-600">Cancelar</button>
+            <button type="submit" class="cava-bg-black text-[#F8D300] px-5 py-2.5 rounded-xl text-xs font-black uppercase">Salvar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CONFIGURAR CHAVE PIX ================= -->
+  <div id="pixModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white border-2 border-[#111111] rounded-2xl max-w-md w-full p-5 cava-shadow space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="font-black text-base text-[#111111]">Configurar PIX do Clube (CAVA)</h3>
+        <button onclick="closeModal('pixModal')" class="text-zinc-500 font-black text-lg">✕</button>
+      </div>
+      <form onsubmit="handleSavePix(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-extrabold uppercase mb-1">Chave PIX (CNPJ, E-mail, Celular ou Aleatória)</label>
+          <input type="text" id="inputPixKey" required placeholder="Cole aqui a chave PIX do clube"
+            class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-mono font-bold text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase mb-1">Nome do Favorecido / Banco</label>
+          <input type="text" id="inputPixBeneficiary" placeholder="Ex: Clube de Aeromodelismo de Volta Redonda - Banco Cora"
+            class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase mb-1">Valor Mensalidade Padrão (R$)</label>
+          <input type="number" step="0.01" id="inputDefaultFee" required
+            class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-bold text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('pixModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-600">Cancelar</button>
+          <button type="submit" class="cava-bg-black text-[#F8D300] px-5 py-2.5 rounded-xl text-xs font-black uppercase">Salvar PIX</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CADASTRAR USUÁRIO / ADMINISTRADOR ================= -->
+  <div id="userModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white border-2 border-[#111111] rounded-2xl max-w-md w-full p-5 cava-shadow space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="font-black text-base text-[#111111]">Novo Usuário do Sistema</h3>
+        <button onclick="closeModal('userModal')" class="text-zinc-500 font-black text-lg">✕</button>
+      </div>
+      <form onsubmit="handleCreateUser(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-extrabold uppercase mb-1">Nome</label>
+          <input type="text" id="newUserName" required placeholder="Ex: João Mendes"
+            class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase mb-1">E-mail ou Login</label>
+          <input type="text" id="newUserEmail" required placeholder="joao@email.com"
+            class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase mb-1">Senha de Acesso</label>
+          <input type="text" id="newUserPassword" required minlength="4" placeholder="Senha para login"
+            class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase mb-1">Nível de Permissão</label>
+          <select id="newUserRole" class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-bold text-sm">
+            <option value="viewer">👁️ Visualizador (Apenas consulta pagamentos e copia PIX)</option>
+            <option value="admin">🛡️ Administrador (Pode cadastrar, dar baixa e gerenciar)</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('userModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-600">Cancelar</button>
+          <button type="submit" class="cava-bg-black text-[#F8D300] px-5 py-2.5 rounded-xl text-xs font-black uppercase">Cadastrar Acesso</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: INSTALAR NO iOS E ANDROID ================= -->
+  <div id="installModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white border-2 border-[#111111] rounded-2xl max-w-md w-full p-5 cava-shadow space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="font-black text-base text-[#111111]">📱 Instalar App no Celular</h3>
+        <button onclick="closeModal('installModal')" class="text-zinc-500 font-black text-lg">✕</button>
+      </div>
+      <div class="space-y-3 text-xs text-zinc-700">
+        <div class="bg-[#FFF9D2] border-2 border-[#111111] rounded-xl p-3">
+          <p class="font-black text-sm text-[#111111] mb-1">🍎 No iPhone / iPad (iOS):</p>
+          <ol class="list-decimal pl-4 space-y-1 font-medium">
+            <li>Abra este link pelo navegador <strong>Safari</strong>.</li>
+            <li>Toque no botão <strong>Compartilhar</strong> (quadrado com seta para cima na barra inferior).</li>
+            <li>Role e toque em <strong>"Adicionar à Tela de Início"</strong> e confirme em <strong>Adicionar</strong>.</li>
           </ol>
         </div>
-
-        <!-- Instruções Android -->
-        <div class="bg-cava-goldLight/60 border border-cava-gold rounded-2xl p-4 space-y-2.5">
-          <div class="flex items-center gap-2 text-cava-black font-extrabold text-sm">
-            <i class="fa-brands fa-android text-xl text-emerald-600"></i>
-            <span>No Android — Use o Google Chrome</span>
-          </div>
-          <ol class="text-xs text-neutral-800 space-y-2 pl-4 list-decimal">
-            <li>Abra o link do sistema pelo navegador <strong>Google Chrome</strong>.</li>
+        <div class="bg-zinc-100 border-2 border-[#111111] rounded-xl p-3">
+          <p class="font-black text-sm text-[#111111] mb-1">🤖 No Android:</p>
+          <ol class="list-decimal pl-4 space-y-1 font-medium">
+            <li>Abra este link pelo <strong>Google Chrome</strong>.</li>
             <li>Toque nos <strong>três pontinhos (⋮)</strong> no canto superior direito.</li>
             <li>Toque em <strong>"Adicionar à tela inicial"</strong> ou <strong>"Instalar aplicativo"</strong>.</li>
-            <li>Confirme tocando em <strong>Instalar / Adicionar</strong>.</li>
           </ol>
         </div>
-
-        <button onclick="closeModal('modal-install-app')" class="w-full bg-cava-black hover:bg-cava-zinc text-cava-gold font-extrabold py-3 rounded-xl text-xs sm:text-sm transition">
-          Entendi!
-        </button>
       </div>
+      <button onclick="closeModal('installModal')" class="w-full cava-bg-black text-[#F8D300] py-3 rounded-xl text-xs font-black uppercase">
+        Entendi
+      </button>
     </div>
   </div>
 
-  <!-- Modal: Abrir Novo Mês -->
-  <div id="modal-new-month" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-fade-in border border-cava-black">
-      <div class="bg-cava-black px-6 py-4 text-white flex items-center justify-between border-b-2 border-cava-gold">
-        <h3 class="font-bold text-base flex items-center gap-2">
-          <i class="fa-solid fa-calendar-plus text-cava-gold"></i>
-          <span>Abrir Nova Aba Mensal</span>
-        </h3>
-        <button onclick="closeModal('modal-new-month')" class="text-neutral-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-      </div>
-      <form onsubmit="handleCreateNewMonth(event)" class="p-6 space-y-4">
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Mês</label>
-            <select id="new-month-number" required class="w-full px-3 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-              <option value="01">Janeiro (Jan)</option>
-              <option value="02">Fevereiro (Fev)</option>
-              <option value="03">Março (Mar)</option>
-              <option value="04">Abril (Abr)</option>
-              <option value="05">Maio (Mai)</option>
-              <option value="06">Junho (Jun)</option>
-              <option value="07">Julho (Jul)</option>
-              <option value="08">Agosto (Ago)</option>
-              <option value="09">Setembro (Set)</option>
-              <option value="10">Outubro (Out)</option>
-              <option value="11">Novembro (Nov)</option>
-              <option value="12">Dezembro (Dez)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Ano</label>
-            <input type="number" id="new-month-year" required min="2020" max="2099" value="2026" class="w-full px-3 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Valor Padrão da Mensalidade (R$)</label>
-          <input type="number" step="0.01" min="0" id="new-month-fee" required value="100.00" class="w-full px-3.5 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-          <p class="text-[11px] text-neutral-500 mt-1">Todos os sócios ativos cadastrados serão importados automaticamente como <strong>Pendentes</strong>.</p>
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('modal-new-month')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-neutral-600 hover:bg-neutral-100">Cancelar</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-cava-black hover:bg-cava-zinc text-cava-gold shadow">Criar Aba Mensal</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: Cadastrar / Editar Sócio -->
-  <div id="modal-new-member" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-fade-in border border-cava-black">
-      <div class="bg-cava-black px-6 py-4 text-white flex items-center justify-between border-b-2 border-cava-gold">
-        <h3 id="modal-member-title" class="font-bold text-base flex items-center gap-2">
-          <i class="fa-solid fa-user-plus text-cava-gold"></i>
-          <span>Cadastrar Sócio</span>
-        </h3>
-        <button onclick="closeModal('modal-new-member')" class="text-neutral-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-      </div>
-      <form onsubmit="handleSaveMember(event)" class="p-6 space-y-4">
-        <input type="hidden" id="member-edit-id">
-        <div>
-          <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Nome Completo do Sócio *</label>
-          <input type="text" id="member-name" required placeholder="Ex: João Batista de Oliveira" class="w-full px-3.5 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Nº BRA / Matrícula</label>
-            <input type="text" id="member-bra" placeholder="Ex: 12345" class="w-full px-3 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Telefone / WhatsApp</label>
-            <input type="tel" id="member-phone" placeholder="(24) 99999-9999" class="w-full px-3 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Valor Mensalidade (R$)</label>
-            <input type="number" step="0.01" min="0" id="member-fee" required value="100.00" class="w-full px-3 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Status Cadastro</label>
-            <select id="member-active" class="w-full px-3 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-              <option value="true">Ativo</option>
-              <option value="false">Inativo</option>
-            </select>
-          </div>
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('modal-new-member')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-neutral-600 hover:bg-neutral-100">Cancelar</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-cava-black hover:bg-cava-zinc text-cava-gold shadow">Salvar Sócio</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: Editar Detalhes do Pagamento no Mês -->
-  <div id="modal-edit-payment" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-fade-in border border-cava-black">
-      <div class="bg-cava-black px-6 py-4 text-white flex items-center justify-between border-b-2 border-cava-gold">
-        <h3 class="font-bold text-base flex items-center gap-2">
-          <i class="fa-solid fa-receipt text-cava-gold"></i>
-          <span>Detalhes do Pagamento</span>
-        </h3>
-        <button onclick="closeModal('modal-edit-payment')" class="text-neutral-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-      </div>
-      <form onsubmit="handleSavePaymentDetails(event)" class="p-6 space-y-4">
-        <input type="hidden" id="edit-pay-member-id">
-        <div class="flex items-center justify-between bg-cava-goldLight/60 p-3 rounded-xl border border-cava-gold">
-          <div>
-            <p class="text-[11px] text-neutral-600 uppercase font-bold">Sócio</p>
-            <p id="edit-pay-member-name" class="text-sm font-extrabold text-cava-black"></p>
-          </div>
-          <button type="button" onclick="editMemberFromPaymentModal()" class="text-xs font-extrabold text-cava-black bg-cava-gold px-2.5 py-1 rounded-lg hover:bg-cava-goldDark transition">
-            <i class="fa-solid fa-user-pen mr-1"></i>Cadastro
-          </button>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Status</label>
-            <select id="edit-pay-status" class="w-full px-3 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-              <option value="paid">Pago</option>
-              <option value="pending">Pendente</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Valor Pago (R$)</label>
-            <input type="number" step="0.01" id="edit-pay-amount" required class="w-full px-3 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Data do Pagamento</label>
-          <input type="date" id="edit-pay-date" class="w-full px-3.5 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Observações</label>
-          <input type="text" id="edit-pay-obs" placeholder="Ex: PIX enviado, Dinheiro na pista..." class="w-full px-3.5 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('modal-edit-payment')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-neutral-600 hover:bg-neutral-100">Cancelar</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow">Salvar Registro</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: Configurar Chave PIX (Exclusivo Admin) -->
-  <div id="modal-config-pix" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-fade-in border border-cava-black">
-      <div class="bg-cava-black px-6 py-4 text-white flex items-center justify-between border-b-2 border-cava-gold">
-        <h3 class="font-bold text-base flex items-center gap-2">
-          <i class="fa-brands fa-pix text-cava-gold"></i>
-          <span>Configurar PIX do CAVA</span>
-        </h3>
-        <button onclick="closeModal('modal-config-pix')" class="text-neutral-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-      </div>
-      <form onsubmit="handleSavePixConfig(event)" class="p-6 space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Tipo de Chave PIX</label>
-          <select id="pix-cfg-type" required class="w-full px-3.5 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-            <option value="CNPJ">CNPJ</option>
-            <option value="E-mail">E-mail</option>
-            <option value="Telefone">Telefone / Celular</option>
-            <option value="Chave Aleatória">Chave Aleatória (EVP)</option>
-            <option value="PIX Copia e Cola">PIX Copia e Cola</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Chave PIX *</label>
-          <input type="text" id="pix-cfg-key" required placeholder="Digite ou cole a chave PIX..." class="w-full px-3.5 py-2.5 border border-neutral-300 rounded-xl text-sm font-mono focus:ring-2 focus:ring-cava-gold outline-none">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Nome do Favorecido *</label>
-          <input type="text" id="pix-cfg-holder" required value="Clube de Aeromodelismo de Volta Redonda - CAVA" class="w-full px-3.5 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Banco / Instituição</label>
-          <input type="text" id="pix-cfg-bank" placeholder="Ex: Banco do Brasil • Agência 0000" class="w-full px-3.5 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('modal-config-pix')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-neutral-600 hover:bg-neutral-100">Cancelar</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow">Salvar Dados PIX</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: Visualizar PIX Detalhado -->
-  <div id="modal-view-pix" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-fade-in border-2 border-cava-gold">
-      <div class="bg-cava-black px-6 py-4 text-white flex items-center justify-between border-b-2 border-cava-gold">
-        <h3 class="font-bold text-base flex items-center gap-2">
-          <i class="fa-brands fa-pix text-cava-gold"></i>
-          <span>Dados PIX para Depósito</span>
-        </h3>
-        <button onclick="closeModal('modal-view-pix')" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-      </div>
-      <div class="p-6 space-y-4">
-        <div class="bg-neutral-50 border border-neutral-200 rounded-xl p-4 space-y-2.5">
-          <div>
-            <span class="text-[11px] font-bold uppercase text-neutral-400 block">Favorecido</span>
-            <span id="modal-pix-holder" class="text-sm font-bold text-neutral-800">Clube de Aeromodelismo de Volta Redonda - CAVA</span>
-          </div>
-          <div>
-            <span class="text-[11px] font-bold uppercase text-neutral-400 block">Tipo de Chave</span>
-            <span id="modal-pix-type" class="text-xs font-extrabold text-cava-black bg-cava-gold px-2 py-0.5 rounded inline-block mt-0.5">-</span>
-          </div>
-          <div>
-            <span class="text-[11px] font-bold uppercase text-neutral-400 block">Chave PIX</span>
-            <div class="mt-1 p-2.5 bg-white border border-neutral-300 rounded-lg font-mono text-sm font-bold text-cava-black break-all select-all" id="modal-pix-key">
-              Não configurada
-            </div>
-          </div>
-          <div>
-            <span class="text-[11px] font-bold uppercase text-neutral-400 block">Banco</span>
-            <span id="modal-pix-bank" class="text-xs text-neutral-600">-</span>
-          </div>
-        </div>
-
-        <button onclick="copyPixKey()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-xl shadow-md flex items-center justify-center gap-2 transition text-sm">
-          <i class="fa-regular fa-copy text-lg"></i>
-          <span>Copiar Chave PIX Agora</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Cadastrar / Editar Usuário e Permissão -->
-  <div id="modal-add-user" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-fade-in border border-cava-black">
-      <div class="bg-cava-black px-6 py-4 text-white flex items-center justify-between border-b-2 border-cava-gold">
-        <h3 id="modal-user-title" class="font-bold text-base flex items-center gap-2">
-          <i class="fa-solid fa-user-shield text-cava-gold"></i>
-          <span>Cadastrar Usuário</span>
-        </h3>
-        <button onclick="closeModal('modal-add-user')" class="text-neutral-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-      </div>
-      <form onsubmit="handleSaveAuthorizedUser(event)" class="p-6 space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Nome Completo *</label>
-          <input type="text" id="new-user-name" required placeholder="Ex: Roberto Almeida" class="w-full px-3.5 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">E-mail de Acesso *</label>
-          <input type="email" id="new-user-email" required placeholder="roberto@exemplo.com" class="w-full px-3.5 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-neutral-600 uppercase mb-1">Nível de Permissão *</label>
-          <select id="new-user-role" required class="w-full px-3.5 py-2.5 border border-neutral-300 rounded-xl text-sm focus:ring-2 focus:ring-cava-gold outline-none">
-            <option value="viewer">Visualizador (Somente leitura)</option>
-            <option value="admin">Administrador (Edição total)</option>
-          </select>
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('modal-add-user')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-neutral-600 hover:bg-neutral-100">Cancelar</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-cava-black hover:bg-cava-zinc text-cava-gold shadow">Salvar Usuário</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal de Confirmação Personalizado (Substitui confirm()) -->
-  <div id="modal-confirm" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-6 animate-fade-in border border-cava-black">
-      <div class="flex items-center gap-3 text-rose-600 mb-3">
-        <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-        </div>
-        <h3 id="confirm-title" class="font-bold text-base text-neutral-800">Confirmar Ação</h3>
-      </div>
-      <p id="confirm-message" class="text-sm text-neutral-600 mb-5">Tem certeza que deseja continuar?</p>
-      <div class="flex justify-end gap-2">
-        <button id="confirm-btn-cancel" class="px-4 py-2 rounded-xl text-xs font-bold text-neutral-600 hover:bg-neutral-100">Cancelar</button>
-        <button id="confirm-btn-ok" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-rose-600 hover:bg-rose-700 text-white shadow">Confirmar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- SCRIPT BLINDADO (MODO LOCAL PERSISTENTE + SINCRONIZAÇÃO SUPABASE)     -->
-  <!-- ===================================================================== -->
   <script>
-    (function() {
-      'use strict';
+    // ================= CONFIGURAÇÃO SUPABASE EMBUTIDA =================
+    const SUPABASE_URL = 'https://iqduzkiybclgsrqpnlap.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlxZHV6a2l5YmNsZ3NycXBubGFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMDI1ODAsImV4cCI6MjExMTc3ODU4MH0._FZo-QziwtSgy2exol9P6phE7YuG5vB_9k-7oejwDis';
+    const TABLE_NAME = 'cava_kv';
+    const STATE_ROW_ID = 'cava_main_state';
+    const LOCAL_BACKUP_KEY = 'cava_app_state_v2';
+    const SESSION_KEY = 'cava_logged_user_v2';
 
-      // Chaves de armazenamento local (localStorage)
-      const STORAGE_DATA_KEY = 'cava_vr_app_data_v1';
-      const STORAGE_CLOUD_KEY = 'cava_vr_cloud_cfg_v1';
-      const STORAGE_SESSION_KEY = 'cava_vr_active_user_v1';
+    const MONTH_NAMES = {
+      '01': 'Janeiro', '02': 'Fevereiro', '03': 'Março', '04': 'Abril',
+      '05': 'Maio', '06': 'Junho', '07': 'Julho', '08': 'Agosto',
+      '09': 'Setembro', '10': 'Outubro', '11': 'Novembro', '12': 'Dezembro'
+    };
 
-      const MONTH_SHORT = {
-        '01': 'Jan', '02': 'Fev', '03': 'Mar', '04': 'Abr',
-        '05': 'Mai', '06': 'Jun', '07': 'Jul', '08': 'Ago',
-        '09': 'Set', '10': 'Out', '11': 'Nov', '12': 'Dez'
+    // Estado Global da Aplicação
+    let appState = {
+      users: [],
+      members: [], // Cadastro base de sócios { id, name, bra }
+      months: [],  // [{ id: '2026-12', label: 'Dezembro/2026', defaultFee: 100, records: { [memberId]: { status, amount, paidDate, note } } }]
+      pix: {
+        key: '',
+        beneficiary: 'Clube de Aeromodelismo de Volta Redonda - CAVA',
+        defaultFee: 100
+      }
+    };
+
+    let currentUser = null;
+    let activeMonthId = null;
+    let currentFilter = 'all';
+    let pollingInterval = null;
+
+    // ================= CAMADA DE SINCRONIZAÇÃO SUPABASE =================
+    function sbHeaders() {
+      return {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates,return=representation'
       };
+    }
 
-      const MONTH_FULL = {
-        '01': 'Janeiro', '02': 'Fevereiro', '03': 'Março', '04': 'Abril',
-        '05': 'Maio', '06': 'Junho', '07': 'Julho', '08': 'Agosto',
-        '09': 'Setembro', '10': 'Outubro', '11': 'Novembro', '12': 'Dezembro'
-      };
-
-      // Estado Central do Sistema
-      const state = {
-        currentUserProfile: null,
-        selectedMonthId: null,
-        statusFilter: 'all',
-        cloudConfig: {
-          url: '',
-          anonKey: '',
-          connected: false
-        },
-        data: {
-          users: [],      // [{ id, name, email, role: 'admin' | 'viewer' }]
-          members: [],    // [{ id, name, bra, phone, fee, active }]
-          months: [],     // [{ id: '2026-12', label: 'Dez/2026', fullLabel: 'Dezembro 2026', defaultFee, payments: {} }]
-          pixConfig: {
-            type: 'CNPJ',
-            key: '',
-            holder: 'Clube de Aeromodelismo de Volta Redonda - CAVA',
-            bank: ''
-          },
-          updatedAt: null
-        }
-      };
-
-      let cloudPollTimer = null;
-
-      // =======================================================================
-      // INICIALIZAÇÃO BLINDADA (ABRE IMEDIATAMENTE SEM TRAVAMENTOS)
-      // =======================================================================
-      function init() {
-        try {
-          loadLocalData();
-          loadCloudConfig();
-          restoreUserSession();
-
-          // Se houver configuração de nuvem salva, sincroniza em segundo plano sem travar a tela
-          if (state.cloudConfig.url && state.cloudConfig.anonKey) {
-            syncFromCloud(true);
-            startCloudPolling();
-          }
-        } catch (err) {
-          console.error('Erro na inicialização:', err);
-          // Garante que a tela de login sempre seja exibida mesmo em caso de erro inesperado
-          document.getElementById('auth-screen').classList.remove('hidden');
-        }
-      }
-
-      function loadLocalData() {
-        try {
-          const raw = localStorage.getItem(STORAGE_DATA_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') {
-              state.data.users = Array.isArray(parsed.users) ? parsed.users : [];
-              state.data.members = Array.isArray(parsed.members) ? parsed.members : [];
-              state.data.months = Array.isArray(parsed.months) ? parsed.months : [];
-              if (parsed.pixConfig) {
-                state.data.pixConfig = { ...state.data.pixConfig, ...parsed.pixConfig };
-              }
-              state.data.updatedAt = parsed.updatedAt || null;
-            }
-          }
-        } catch (e) {
-          console.warn('Falha ao ler localStorage:', e);
-        }
-
-        state.data.months.sort((a, b) => a.id.localeCompare(b.id));
-        if (state.data.months.length > 0 && !state.selectedMonthId) {
-          state.selectedMonthId = state.data.months[state.data.months.length - 1].id;
-        }
-      }
-
-      function saveLocalData(pushToCloud = true) {
-        try {
-          state.data.updatedAt = new Date().toISOString();
-          localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(state.data));
-        } catch (e) {
-          console.warn('Falha ao salvar no localStorage:', e);
-        }
-
-        if (pushToCloud && state.cloudConfig.connected) {
-          syncToCloud().catch(err => console.warn('Erro ao enviar para nuvem:', err));
-        }
-      }
-
-      function loadCloudConfig() {
-        try {
-          const raw = localStorage.getItem(STORAGE_CLOUD_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && parsed.url && parsed.anonKey) {
-              state.cloudConfig = {
-                url: parsed.url.replace(/\/+$/, ''),
-                anonKey: parsed.anonKey.trim(),
-                connected: true
-              };
-            }
-          }
-        } catch (e) {
-          console.warn('Erro ao ler config de nuvem:', e);
-        }
-        updateSyncBadgeUI();
-      }
-
-      function restoreUserSession() {
-        try {
-          const savedEmail = sessionStorage.getItem(STORAGE_SESSION_KEY);
-          if (savedEmail) {
-            const found = state.data.users.find(u => u.email.toLowerCase() === savedEmail.toLowerCase());
-            if (found) {
-              state.currentUserProfile = found;
-              showMainApp();
-              return;
-            }
-          }
-        } catch (e) {
-          console.warn('Erro ao restaurar sessão:', e);
-        }
-
-        showAuthScreen();
-      }
-
-      // =======================================================================
-      // SINCRONIZAÇÃO NUVEM VIA SUPABASE REST API (FETCH DIRETO SEM TRAVAMENTOS)
-      // =======================================================================
-      function updateSyncBadgeUI() {
-        const badge = document.getElementById('sync-status-badge');
-        if (!badge) return;
-
-        if (state.cloudConfig.connected) {
-          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span><span>Nuvem Conectada (iOS & Android)</span>`;
-        } else {
-          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-600"></span><span>Modo Local (Dispositivo)</span>`;
-        }
-      }
-
-      function startCloudPolling() {
-        if (cloudPollTimer) clearInterval(cloudPollTimer);
-        cloudPollTimer = setInterval(() => {
-          if (state.cloudConfig.connected && !document.hidden) {
-            syncFromCloud(true);
-          }
-        }, 12000); // Atualiza a cada 12 segundos quando conectado na nuvem
-      }
-
-      async function syncFromCloud(silent = false) {
-        if (!state.cloudConfig.url || !state.cloudConfig.anonKey) return false;
-        const endpoint = `${state.cloudConfig.url}/rest/v1/cava_kv?id=eq.main_state&select=payload`;
-
-        try {
-          const res = await fetch(endpoint, {
-            method: 'GET',
-            headers: {
-              'apikey': state.cloudConfig.anonKey,
-              'Authorization': `Bearer ${state.cloudConfig.anonKey}`,
-              'Content-Type': 'application/json'
-            }
-          });
-
-          if (!res.ok) {
-            throw new Error(`HTTP ${res.status}`);
-          }
-
-          const rows = await res.json();
-          if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
-            const remote = rows[0].payload;
-            // Só sobrescreve localmente se o dado remoto for mais recente ou se o local estiver vazio
-            const localEmpty = state.data.users.length === 0 && state.data.months.length === 0;
-            const remoteNewer = remote.updatedAt && (!state.data.updatedAt || remote.updatedAt > state.data.updatedAt);
-
-            if (localEmpty || remoteNewer) {
-              state.data.users = Array.isArray(remote.users) ? remote.users : [];
-              state.data.members = Array.isArray(remote.members) ? remote.members : [];
-              state.data.months = Array.isArray(remote.months) ? remote.months : [];
-              if (remote.pixConfig) {
-                state.data.pixConfig = { ...state.data.pixConfig, ...remote.pixConfig };
-              }
-              state.data.updatedAt = remote.updatedAt || new Date().toISOString();
-              localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(state.data));
-
-              state.data.months.sort((a, b) => a.id.localeCompare(b.id));
-              if (state.data.months.length > 0 && !state.data.months.some(m => m.id === state.selectedMonthId)) {
-                state.selectedMonthId = state.data.months[state.data.months.length - 1].id;
-              }
-
-              // Atualiza UI
-              updateAuthScreenUI();
-              if (state.currentUserProfile) {
-                const updatedUser = state.data.users.find(u => u.email.toLowerCase() === state.currentUserProfile.email.toLowerCase());
-                if (updatedUser) {
-                  state.currentUserProfile = updatedUser;
-                  applyRolePermissionsUI();
-                }
-                renderPixBanner();
-                renderMonthTabs();
-                renderActiveMonthContent();
-                renderUsersTable();
-              }
-            }
-          } else if (state.data.users.length > 0 || state.data.months.length > 0) {
-            // Se a nuvem ainda está vazia e o dispositivo já tem dados locais, envia os dados locais para a nuvem
-            await syncToCloud();
-          }
-
-          state.cloudConfig.connected = true;
-          updateSyncBadgeUI();
-          if (!silent) showToast('Sincronizado com a nuvem!', 'success');
+    async function fetchStateFromCloud() {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${STATE_ROW_ID}&select=payload`, {
+          method: 'GET',
+          headers: sbHeaders()
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
+          appState = normalizeState(rows[0].payload);
+          localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(appState));
+          setSyncStatus(true);
           return true;
-        } catch (err) {
-          console.warn('Falha ao buscar da nuvem:', err);
-          if (!silent) showToast('Falha na sincronização: ' + err.message, 'error');
-          return false;
         }
+        // Se a linha ainda não existe na tabela, verifica backup local ou inicializa
+        const cached = localStorage.getItem(LOCAL_BACKUP_KEY);
+        if (cached) {
+          appState = normalizeState(JSON.parse(cached));
+          if (appState.users.length > 0) {
+            await pushStateToCloud();
+          }
+        }
+        setSyncStatus(true);
+        return true;
+      } catch (err) {
+        console.error('Erro ao ler Supabase:', err);
+        setSyncStatus(false);
+        const cached = localStorage.getItem(LOCAL_BACKUP_KEY);
+        if (cached) appState = normalizeState(JSON.parse(cached));
+        return false;
       }
+    }
 
-      async function syncToCloud() {
-        if (!state.cloudConfig.url || !state.cloudConfig.anonKey) return false;
-        const endpoint = `${state.cloudConfig.url}/rest/v1/cava_kv?on_conflict=id`;
-
-        const res = await fetch(endpoint, {
+    async function pushStateToCloud() {
+      localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(appState));
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, {
           method: 'POST',
-          headers: {
-            'apikey': state.cloudConfig.anonKey,
-            'Authorization': `Bearer ${state.cloudConfig.anonKey}`,
-            'Content-Type': 'application/json',
-            'Prefer': 'resolution=merge-duplicates,return=minimal'
-          },
+          headers: sbHeaders(),
           body: JSON.stringify({
-            id: 'main_state',
-            payload: state.data
+            id: STATE_ROW_ID,
+            payload: appState
           })
         });
-
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setSyncStatus(true);
         return true;
+      } catch (err) {
+        console.error('Erro ao salvar no Supabase:', err);
+        setSyncStatus(false);
+        showToast('⚠️ Salvo localmente, mas houve falha ao enviar para a nuvem.');
+        return false;
       }
+    }
 
-      window.openCloudSyncModal = function() {
-        document.getElementById('cloud-supabase-url').value = state.cloudConfig.url || '';
-        document.getElementById('cloud-supabase-key').value = state.cloudConfig.anonKey || '';
-        const feedback = document.getElementById('cloud-test-feedback');
-        feedback.classList.add('hidden');
-
-        const btnDisconnect = document.getElementById('btn-cloud-disconnect');
-        btnDisconnect.classList.toggle('hidden', !state.cloudConfig.connected);
-
-        openModal('modal-cloud-sync');
+    function normalizeState(raw) {
+      return {
+        users: Array.isArray(raw.users) ? raw.users : [],
+        members: Array.isArray(raw.members) ? raw.members : [],
+        months: Array.isArray(raw.months) ? raw.months : [],
+        pix: {
+          key: raw.pix?.key || '',
+          beneficiary: raw.pix?.beneficiary || 'Clube de Aeromodelismo de Volta Redonda - CAVA',
+          defaultFee: Number(raw.pix?.defaultFee) || 100
+        }
       };
+    }
 
-      window.handleSaveCloudConfig = async function(e) {
-        e.preventDefault();
-        const url = document.getElementById('cloud-supabase-url').value.trim().replace(/\/+$/, '');
-        const anonKey = document.getElementById('cloud-supabase-key').value.trim();
-        const feedback = document.getElementById('cloud-test-feedback');
-        const btnSave = document.getElementById('btn-cloud-save');
+    function setSyncStatus(online) {
+      const dot = document.getElementById('syncIndicator');
+      if (!dot) return;
+      dot.className = online
+        ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0'
+        : 'w-2.5 h-2.5 rounded-full bg-red-500 shrink-0';
+    }
 
-        if (!url || !anonKey) {
-          showToast('Preencha a Project URL e a Anon Public Key.', 'error');
+    // ================= INICIALIZAÇÃO =================
+    window.addEventListener('DOMContentLoaded', async () => {
+      await fetchStateFromCloud();
+
+      document.getElementById('loadingCloudBox').classList.add('hidden');
+
+      // Verifica sessão salva
+      const savedSession = localStorage.getItem(SESSION_KEY);
+      if (savedSession) {
+        const parsed = JSON.parse(savedSession);
+        const validUser = appState.users.find(u => u.id === parsed.id);
+        if (validUser) {
+          currentUser = validUser;
+          enterApp();
+          startAutoSync();
           return;
         }
-
-        btnSave.disabled = true;
-        btnSave.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Testando...</span>';
-        feedback.classList.add('hidden');
-
-        try {
-          // Testa leitura na tabela cava_kv
-          const testRes = await fetch(`${url}/rest/v1/cava_kv?id=eq.main_state&select=id`, {
-            method: 'GET',
-            headers: {
-              'apikey': anonKey,
-              'Authorization': `Bearer ${anonKey}`,
-              'Content-Type': 'application/json'
-            }
-          });
-
-          if (!testRes.ok) {
-            throw new Error(`Erro HTTP ${testRes.status}. Verifique se a tabela "cava_kv" foi criada e se a URL/Key estão corretas.`);
-          }
-
-          state.cloudConfig = { url, anonKey, connected: true };
-          localStorage.setItem(STORAGE_CLOUD_KEY, JSON.stringify(state.cloudConfig));
-
-          await syncFromCloud(true);
-          startCloudPolling();
-          updateSyncBadgeUI();
-
-          feedback.className = 'text-xs font-bold p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
-          feedback.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> Conexão estabelecida e sincronizada com sucesso!';
-          feedback.classList.remove('hidden');
-          document.getElementById('btn-cloud-disconnect').classList.remove('hidden');
-          showToast('Nuvem conectada com sucesso!', 'success');
-        } catch (err) {
-          feedback.className = 'text-xs font-bold p-3 rounded-xl bg-rose-50 text-rose-800 border border-rose-200';
-          feedback.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> ${escapeHtml(err.message)}`;
-          feedback.classList.remove('hidden');
-        } finally {
-          btnSave.disabled = false;
-          btnSave.innerHTML = '<i class="fa-solid fa-plug-circle-check"></i><span>Testar e Salvar Conexão</span>';
-        }
-      };
-
-      window.disconnectCloudSync = function() {
-        if (cloudPollTimer) clearInterval(cloudPollTimer);
-        state.cloudConfig = { url: '', anonKey: '', connected: false };
-        localStorage.removeItem(STORAGE_CLOUD_KEY);
-        updateSyncBadgeUI();
-        closeModal('modal-cloud-sync');
-        showToast('Sincronização em nuvem desconectada. Operando em Modo Local.', 'info');
-      };
-
-      // =======================================================================
-      // TELA DE LOGIN E CONTROLE DE ACESSO
-      // =======================================================================
-      function showAuthScreen() {
-        document.getElementById('main-app').classList.add('hidden');
-        document.getElementById('auth-screen').classList.remove('hidden');
-        updateAuthScreenUI();
       }
 
-      function updateAuthScreenUI() {
-        const admins = state.data.users.filter(u => u.role === 'admin');
-        const banner = document.getElementById('first-admin-banner');
-        const btnSubmit = document.getElementById('btn-login-submit');
-        const quickBox = document.getElementById('quick-profiles-box');
-        const quickList = document.getElementById('quick-profiles-list');
-
-        if (admins.length === 0) {
-          banner.classList.remove('hidden');
-          btnSubmit.innerHTML = '<i class="fa-solid fa-shield-halved"></i><span>Cadastrar Administrador Inicial</span>';
-        } else {
-          banner.classList.add('hidden');
-          btnSubmit.innerHTML = '<span>Entrar no Sistema</span><i class="fa-solid fa-arrow-right"></i>';
-        }
-
-        if (state.data.users.length > 0) {
-          quickBox.classList.remove('hidden');
-          quickList.innerHTML = state.data.users.map(u => `
-            <button type="button" onclick="quickLoginAs('${u.id}')" class="w-full flex items-center justify-between p-2.5 rounded-xl border border-neutral-200 hover:border-cava-black hover:bg-cava-goldLight/60 transition text-left">
-              <div class="min-w-0 pr-2">
-                <p class="text-xs font-bold text-neutral-800 truncate">${escapeHtml(u.name)}</p>
-                <p class="text-[11px] text-neutral-500 truncate">${escapeHtml(u.email)}</p>
-              </div>
-              <span class="shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md ${u.role === 'admin' ? 'bg-cava-black text-cava-gold' : 'bg-neutral-200 text-neutral-700'}">
-                ${u.role === 'admin' ? 'Admin' : 'Visualizador'}
-              </span>
-            </button>
-          `).join('');
-        } else {
-          quickBox.classList.add('hidden');
-        }
+      if (appState.users.length === 0) {
+        document.getElementById('setupAdminForm').classList.remove('hidden');
+      } else {
+        document.getElementById('loginForm').classList.remove('hidden');
       }
+    });
 
-      window.handleLoginSubmit = function(e) {
-        e.preventDefault();
-        const name = document.getElementById('login-name').value.trim();
-        const email = document.getElementById('login-email').value.trim().toLowerCase();
-        if (!name || !email) return;
-
-        const admins = state.data.users.filter(u => u.role === 'admin');
-
-        // Primeiro acesso sem administradores -> cria o Administrador Inicial imediatamente
-        if (admins.length === 0) {
-          const newAdmin = {
-            id: 'usr_' + Date.now(),
-            name,
-            email,
-            role: 'admin',
-            createdAt: new Date().toISOString()
-          };
-          state.data.users.push(newAdmin);
-          saveLocalData(true);
-          state.currentUserProfile = newAdmin;
-          sessionStorage.setItem(STORAGE_SESSION_KEY, newAdmin.email);
-          showToast('Administrador Inicial cadastrado com sucesso!', 'success');
-          showMainApp();
-          return;
-        }
-
-        // Busca usuário autorizado
-        const existing = state.data.users.find(u => u.email.toLowerCase() === email);
-        if (existing) {
-          if (existing.name !== name) {
-            existing.name = name;
-            saveLocalData(true);
-          }
-          state.currentUserProfile = existing;
-          sessionStorage.setItem(STORAGE_SESSION_KEY, existing.email);
-          showToast(`Bem-vindo(a), ${existing.name}!`, 'success');
-          showMainApp();
-        } else {
-          showToast('E-mail não cadastrado na lista de permissões. Solicite acesso a um Administrador.', 'error');
-        }
-      };
-
-      window.quickLoginAs = function(userId) {
-        const user = state.data.users.find(u => u.id === userId);
-        if (user) {
-          state.currentUserProfile = user;
-          sessionStorage.setItem(STORAGE_SESSION_KEY, user.email);
-          showToast(`Conectado como ${user.name}`, 'success');
-          showMainApp();
-        }
-      };
-
-      window.logoutUser = function() {
-        state.currentUserProfile = null;
-        sessionStorage.removeItem(STORAGE_SESSION_KEY);
-        showAuthScreen();
-      };
-
-      function showMainApp() {
-        document.getElementById('auth-screen').classList.add('hidden');
-        document.getElementById('main-app').classList.remove('hidden');
-        applyRolePermissionsUI();
-        renderPixBanner();
-        renderMonthTabs();
-        renderActiveMonthContent();
-        renderUsersTable();
-      }
-
-      function isAdmin() {
-        return state.currentUserProfile && state.currentUserProfile.role === 'admin';
-      }
-
-      function applyRolePermissionsUI() {
-        const user = state.currentUserProfile;
-        if (!user) return;
-
-        document.getElementById('header-user-name').textContent = user.name;
-        document.getElementById('header-user-avatar').textContent = user.name.charAt(0).toUpperCase();
-
-        const badge = document.getElementById('header-user-role-badge');
-        const admin = isAdmin();
-
-        if (admin) {
-          badge.textContent = 'Administrador';
-          badge.className = 'inline-block text-[9px] font-black uppercase tracking-wider px-1.5 rounded bg-cava-gold text-cava-black';
-        } else {
-          badge.textContent = 'Visualizador';
-          badge.className = 'inline-block text-[9px] font-bold uppercase tracking-wider px-1.5 rounded bg-neutral-700 text-neutral-200';
-        }
-
-        const toggleEl = (id, show) => {
-          const el = document.getElementById(id);
-          if (el) el.classList.toggle('hidden', !show);
-        };
-
-        toggleEl('nav-btn-usuarios', admin);
-        toggleEl('btn-config-pix', admin);
-        toggleEl('btn-open-new-month', admin);
-        toggleEl('btn-empty-new-month', admin);
-        toggleEl('btn-empty-new-member', admin);
-        toggleEl('btn-add-member', admin);
-        toggleEl('btn-delete-month', admin);
-        toggleEl('th-admin-actions', admin);
-
-        if (!admin) {
-          switchMainSection('mensalidades');
-        }
-
-        renderPaymentsList();
-      }
-
-      window.switchMainSection = function(section) {
-        const secMens = document.getElementById('section-mensalidades');
-        const secUsers = document.getElementById('section-usuarios');
-        const btnMens = document.getElementById('nav-btn-mensalidades');
-        const btnUsers = document.getElementById('nav-btn-usuarios');
-
-        if (section === 'usuarios' && isAdmin()) {
-          secMens.classList.add('hidden');
-          secUsers.classList.remove('hidden');
-          btnUsers.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-cava-gold text-cava-black shadow-sm flex items-center gap-1.5 transition shrink-0';
-          btnMens.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-neutral-300 hover:bg-white/10 flex items-center gap-1.5 transition shrink-0';
-        } else {
-          secUsers.classList.add('hidden');
-          secMens.classList.remove('hidden');
-          btnMens.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-cava-gold text-cava-black shadow-sm flex items-center gap-1.5 transition shrink-0';
-          btnUsers.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-neutral-300 hover:bg-white/10 flex items-center gap-1.5 transition shrink-0';
-        }
-      };
-
-      // =======================================================================
-      // GESTÃO DE USUÁRIOS E PERMISSÕES
-      // =======================================================================
-      window.openAddUserModal = function(editUser = null) {
-        if (!isAdmin()) return;
-        document.getElementById('modal-user-title').innerHTML = editUser
-          ? '<i class="fa-solid fa-user-pen text-cava-gold"></i><span>Editar Usuário</span>'
-          : '<i class="fa-solid fa-user-shield text-cava-gold"></i><span>Cadastrar Usuário</span>';
-        document.getElementById('new-user-name').value = editUser ? editUser.name : '';
-        document.getElementById('new-user-email').value = editUser ? editUser.email : '';
-        document.getElementById('new-user-role').value = editUser ? editUser.role : 'viewer';
-        openModal('modal-add-user');
-      };
-
-      window.openEditUserById = function(userId) {
-        const u = state.data.users.find(item => item.id === userId);
-        if (u) openAddUserModal(u);
-      };
-
-      window.handleSaveAuthorizedUser = function(e) {
-        e.preventDefault();
-        if (!isAdmin()) return;
-
-        const name = document.getElementById('new-user-name').value.trim();
-        const email = document.getElementById('new-user-email').value.trim().toLowerCase();
-        const role = document.getElementById('new-user-role').value;
-        if (!name || !email) return;
-
-        const admins = state.data.users.filter(u => u.role === 'admin');
-        const existingIndex = state.data.users.findIndex(u => u.email.toLowerCase() === email);
-
-        if (existingIndex !== -1) {
-          const existing = state.data.users[existingIndex];
-          if (existing.role === 'admin' && role === 'viewer' && admins.length <= 1) {
-            showToast('Não é possível rebaixar o único Administrador do sistema.', 'error');
+    function startAutoSync() {
+      if (pollingInterval) clearInterval(pollingInterval);
+      pollingInterval = setInterval(async () => {
+        if (!currentUser) return;
+        const before = JSON.stringify(appState);
+        await fetchStateFromCloud();
+        if (JSON.stringify(appState) !== before) {
+          // Atualiza usuário logado caso tenha mudado papel
+          const updatedMe = appState.users.find(u => u.id === currentUser.id);
+          if (!updatedMe) {
+            logout();
             return;
           }
-          state.data.users[existingIndex] = { ...existing, name, email, role };
-        } else {
-          state.data.users.push({
-            id: 'usr_' + Date.now(),
-            name,
-            email,
-            role,
-            createdAt: new Date().toISOString()
-          });
+          currentUser = updatedMe;
+          renderAll();
         }
+      }, 15000); // Sincroniza a cada 15s automaticamente
+    }
 
-        saveLocalData(true);
-        renderUsersTable();
-        updateAuthScreenUI();
-        closeModal('modal-add-user');
-        showToast(`Usuário "${name}" salvo como ${role === 'admin' ? 'Administrador' : 'Visualizador'}!`, 'success');
+    async function manualSync() {
+      showToast('🔄 Sincronizando com a nuvem...');
+      await fetchStateFromCloud();
+      renderAll();
+      showToast('✅ Dados atualizados!');
+    }
+
+    // ================= AUTENTICAÇÃO =================
+    async function handleInitialAdmin(e) {
+      e.preventDefault();
+      const name = document.getElementById('initName').value.trim();
+      const email = document.getElementById('initEmail').value.trim().toLowerCase();
+      const password = document.getElementById('initPassword').value;
+
+      const adminUser = {
+        id: 'usr_' + Date.now(),
+        name,
+        email,
+        password,
+        role: 'admin'
       };
 
-      window.deleteAuthorizedUser = function(userId, userName, userRole) {
-        if (!isAdmin()) return;
-        const admins = state.data.users.filter(u => u.role === 'admin');
-        if (userRole === 'admin' && admins.length <= 1) {
-          showToast('Não é possível excluir o único Administrador do sistema.', 'error');
-          return;
-        }
+      appState.users.push(adminUser);
 
-        showConfirm(
-          'Remover Usuário',
-          `Deseja remover "${userName}" da lista de usuários autorizados do CAVA?`,
-          () => {
-            state.data.users = state.data.users.filter(u => u.id !== userId);
-            saveLocalData(true);
-            renderUsersTable();
-            updateAuthScreenUI();
-            showToast('Usuário removido com sucesso.', 'success');
-          }
-        );
-      };
+      // Cria o mês atual automaticamente
+      const now = new Date();
+      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const mLabel = `${MONTH_NAMES[String(now.getMonth() + 1).padStart(2, '0')]}/${now.getFullYear()}`;
+      appState.months.push({
+        id: ym,
+        label: mLabel,
+        defaultFee: appState.pix.defaultFee || 100,
+        records: {}
+      });
 
-      function renderUsersTable() {
-        const tbody = document.getElementById('users-table-body');
-        if (!tbody) return;
+      await pushStateToCloud();
+      currentUser = adminUser;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(adminUser));
+      enterApp();
+      startAutoSync();
+      showToast('🎉 Administrador criado e sincronizado na nuvem!');
+    }
 
-        const sorted = [...state.data.users].sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-        if (sorted.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-neutral-400">Nenhum usuário cadastrado.</td></tr>`;
-          return;
-        }
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      const errBox = document.getElementById('loginError');
 
-        tbody.innerHTML = sorted.map(u => {
-          const isCurrent = state.currentUserProfile && state.currentUserProfile.email === u.email;
-          return `
-            <tr class="hover:bg-neutral-50 transition">
-              <td class="py-3.5 px-4 font-bold text-neutral-800">
-                ${escapeHtml(u.name)}
-                ${isCurrent ? '<span class="ml-2 text-[10px] bg-cava-gold text-cava-black px-2 py-0.5 rounded-full font-extrabold">Você</span>' : ''}
-              </td>
-              <td class="py-3.5 px-4 text-neutral-600 text-xs sm:text-sm">${escapeHtml(u.email)}</td>
-              <td class="py-3.5 px-4">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold ${u.role === 'admin' ? 'bg-cava-black text-cava-gold' : 'bg-neutral-200 text-neutral-700'}">
-                  <i class="fa-solid ${u.role === 'admin' ? 'fa-shield-halved' : 'fa-eye'}"></i>
-                  ${u.role === 'admin' ? 'Administrador' : 'Visualizador'}
-                </span>
-              </td>
-              <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
-                <button onclick="openEditUserById('${u.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-neutral-100 hover:bg-cava-gold text-cava-black transition" title="Editar Usuário">
-                  <i class="fa-solid fa-pen mr-1"></i>Editar
-                </button>
-                <button onclick="deleteAuthorizedUser('${u.id}', '${escapeHtml(u.name)}', '${u.role}')" class="p-2 rounded-lg text-rose-500 hover:bg-rose-50 transition" title="Excluir Usuário">
-                  <i class="fa-solid fa-trash-can"></i>
-                </button>
-              </td>
-            </tr>
-          `;
-        }).join('');
+      // Garante leitura fresca antes de validar
+      await fetchStateFromCloud();
+
+      const found = appState.users.find(u => u.email.toLowerCase() === email && u.password === password);
+      if (!found) {
+        errBox.textContent = 'E-mail/usuário ou senha incorretos.';
+        errBox.classList.remove('hidden');
+        return;
       }
 
-      // =======================================================================
-      // ÁREA PIX (CÓPIA COM 1 CLIQUE E CONFIGURAÇÃO)
-      // =======================================================================
-      function renderPixBanner() {
-        const { type, key, holder, bank } = state.data.pixConfig;
-        const hasKey = key && key.trim().length > 0;
+      errBox.classList.add('hidden');
+      currentUser = found;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(found));
+      enterApp();
+      startAutoSync();
+    }
 
-        document.getElementById('pix-banner-type').textContent = hasKey ? `Tipo: ${type}` : 'Chave não configurada';
-        document.getElementById('pix-banner-key').textContent = hasKey ? key : 'Nenhuma chave PIX registrada ainda';
-        document.getElementById('pix-banner-details').textContent = `Favorecido: ${holder}${bank ? ' • Banco: ' + bank : ''}`;
+    function logout() {
+      currentUser = null;
+      localStorage.removeItem(SESSION_KEY);
+      if (pollingInterval) clearInterval(pollingInterval);
+      document.getElementById('appScreen').classList.add('hidden');
+      document.getElementById('authScreen').classList.remove('hidden');
+      document.getElementById('loginForm').classList.remove('hidden');
+      document.getElementById('setupAdminForm').classList.add('hidden');
+    }
 
-        document.getElementById('modal-pix-holder').textContent = holder;
-        document.getElementById('modal-pix-type').textContent = type;
-        document.getElementById('modal-pix-key').textContent = hasKey ? key : 'Nenhuma chave PIX cadastrada pelo administrador.';
-        document.getElementById('modal-pix-bank').textContent = bank || '-';
+    function enterApp() {
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appScreen').classList.remove('hidden');
+
+      if (!activeMonthId && appState.months.length > 0) {
+        activeMonthId = appState.months[appState.months.length - 1].id;
       }
-
-      window.copyPixKey = function() {
-        const key = state.data.pixConfig.key;
-        if (!key || !key.trim()) {
-          showToast('Nenhuma chave PIX foi cadastrada ainda.', 'error');
-          return;
-        }
-
-        const tempInput = document.createElement('textarea');
-        tempInput.value = key;
-        tempInput.style.position = 'fixed';
-        tempInput.style.opacity = '0';
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        tempInput.setSelectionRange(0, 99999);
-
-        try {
-          document.execCommand('copy');
-          showToast('Chave PIX copiada para a área de transferência!', 'success');
-
-          const btnText = document.getElementById('btn-copy-pix-text');
-          const btnMain = document.getElementById('btn-copy-pix-main');
-          if (btnText && btnMain) {
-            const originalText = btnText.textContent;
-            btnText.textContent = 'Copiado!';
-            btnMain.classList.replace('bg-emerald-500', 'bg-sky-500');
-            setTimeout(() => {
-              btnText.textContent = originalText;
-              btnMain.classList.replace('bg-sky-500', 'bg-emerald-500');
-            }, 2500);
-          }
-        } catch (err) {
-          showToast('Não foi possível copiar. Selecione a chave manualmente.', 'error');
-        } finally {
-          document.body.removeChild(tempInput);
-        }
-      };
-
-      window.openPixModal = function() {
-        openModal('modal-view-pix');
-      };
-
-      window.openPixConfigModal = function() {
-        if (!isAdmin()) return;
-        document.getElementById('pix-cfg-type').value = state.data.pixConfig.type || 'CNPJ';
-        document.getElementById('pix-cfg-key').value = state.data.pixConfig.key || '';
-        document.getElementById('pix-cfg-holder').value = state.data.pixConfig.holder || 'Clube de Aeromodelismo de Volta Redonda - CAVA';
-        document.getElementById('pix-cfg-bank').value = state.data.pixConfig.bank || '';
-        openModal('modal-config-pix');
-      };
-
-      window.handleSavePixConfig = function(e) {
-        e.preventDefault();
-        if (!isAdmin()) return;
-
-        state.data.pixConfig = {
-          type: document.getElementById('pix-cfg-type').value,
-          key: document.getElementById('pix-cfg-key').value.trim(),
-          holder: document.getElementById('pix-cfg-holder').value.trim(),
-          bank: document.getElementById('pix-cfg-bank').value.trim()
-        };
-
-        saveLocalData(true);
-        renderPixBanner();
-        closeModal('modal-config-pix');
-        showToast('Dados PIX do CAVA salvos com sucesso!', 'success');
-      };
-
-      window.openInstallModal = function() {
-        openModal('modal-install-app');
-      };
-
-      // =======================================================================
-      // ABAS MENSAIS DINÂMICAS E RESUMO DO MÊS
-      // =======================================================================
-      window.openNewMonthModal = function() {
-        if (!isAdmin()) return;
-        const now = new Date();
-        const currentMonth = String(now.getMonth() + 1).padStart(2, '0');
-        document.getElementById('new-month-number').value = currentMonth;
-        document.getElementById('new-month-year').value = now.getFullYear();
-        openModal('modal-new-month');
-      };
-
-      window.handleCreateNewMonth = function(e) {
-        e.preventDefault();
-        if (!isAdmin()) return;
-
-        const monthNum = document.getElementById('new-month-number').value;
-        const year = document.getElementById('new-month-year').value;
-        const defaultFee = parseFloat(document.getElementById('new-month-fee').value) || 0;
-        const monthId = `${year}-${monthNum}`;
-        const label = `${MONTH_SHORT[monthNum]}/${year}`;
-        const fullLabel = `${MONTH_FULL[monthNum]} ${year}`;
-
-        if (state.data.months.some(m => m.id === monthId)) {
-          showToast(`A aba ${label} já está aberta!`, 'error');
-          state.selectedMonthId = monthId;
-          closeModal('modal-new-month');
-          renderMonthTabs();
-          renderActiveMonthContent();
-          return;
-        }
-
-        const activeMembers = state.data.members.filter(m => m.active !== false);
-        const paymentsMap = {};
-
-        activeMembers.forEach(member => {
-          const memberFee = member.fee !== undefined && member.fee !== null ? Number(member.fee) : defaultFee;
-          paymentsMap[member.id] = {
-            memberId: member.id,
-            memberName: member.name,
-            bra: member.bra || '',
-            phone: member.phone || '',
-            status: 'pending',
-            amount: memberFee,
-            paidDate: '',
-            obs: ''
-          };
-        });
-
-        state.data.months.push({
-          id: monthId,
-          label,
-          fullLabel,
-          year: Number(year),
-          month: monthNum,
-          defaultFee,
-          payments: paymentsMap,
-          createdAt: new Date().toISOString()
-        });
-
-        state.data.months.sort((a, b) => a.id.localeCompare(b.id));
-        state.selectedMonthId = monthId;
-
-        saveLocalData(true);
-        renderMonthTabs();
-        renderActiveMonthContent();
-        closeModal('modal-new-month');
-        showToast(`Aba "${label}" aberta com ${activeMembers.length} sócio(s) ativo(s)!`, 'success');
-      };
-
-      window.selectMonthTab = function(monthId) {
-        state.selectedMonthId = monthId;
-        renderMonthTabs();
-        renderActiveMonthContent();
-      };
-
-      window.deleteCurrentMonth = function() {
-        if (!isAdmin() || !state.selectedMonthId) return;
-        const monthObj = state.data.months.find(m => m.id === state.selectedMonthId);
-        if (!monthObj) return;
-
-        showConfirm(
-          `Excluir Aba "${monthObj.label}"`,
-          `Deseja excluir permanentemente todos os registros de mensalidade referentes a ${monthObj.fullLabel || monthObj.label}?`,
-          () => {
-            state.data.months = state.data.months.filter(m => m.id !== monthObj.id);
-            state.selectedMonthId = state.data.months.length > 0 ? state.data.months[state.data.months.length - 1].id : null;
-            saveLocalData(true);
-            renderMonthTabs();
-            renderActiveMonthContent();
-            showToast(`Aba ${monthObj.label} excluída.`, 'success');
-          }
-        );
-      };
-
-      function renderMonthTabs() {
-        const container = document.getElementById('month-tabs-container');
-        const emptyState = document.getElementById('empty-months-state');
-        const activeContent = document.getElementById('active-month-content');
-
-        if (state.data.months.length === 0) {
-          container.innerHTML = `<span class="text-xs text-neutral-400 px-2">Nenhuma aba mensal aberta</span>`;
-          emptyState.classList.remove('hidden');
-          activeContent.classList.add('hidden');
-          return;
-        }
-
-        emptyState.classList.add('hidden');
-        activeContent.classList.remove('hidden');
-
-        container.innerHTML = state.data.months.map(m => {
-          const isActive = m.id === state.selectedMonthId;
-          const payments = Object.values(m.payments || {});
-          const paidCount = payments.filter(p => p.status === 'paid').length;
-          const totalCount = payments.length;
-
-          return `
-            <button onclick="selectMonthTab('${m.id}')" class="shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 transition border ${
-              isActive 
-                ? 'bg-cava-gold text-cava-black border-cava-black shadow-2xs' 
-                : 'bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100 hover:text-cava-black'
-            }">
-              <i class="fa-regular fa-calendar ${isActive ? 'text-cava-black' : 'text-neutral-400'}"></i>
-              <span>${escapeHtml(m.label)}</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded-md font-black ${
-                isActive ? 'bg-cava-black text-cava-gold' : 'bg-neutral-200 text-neutral-700'
-              }">
-                ${paidCount}/${totalCount}
-              </span>
-            </button>
-          `;
-        }).join('');
-      }
-
-      function renderActiveMonthContent() {
-        const monthObj = state.data.months.find(m => m.id === state.selectedMonthId);
-        if (!monthObj) return;
-
-        const payments = Object.values(monthObj.payments || {});
-        const totalMembers = payments.length;
-        const paidList = payments.filter(p => p.status === 'paid');
-        const pendingList = payments.filter(p => p.status !== 'paid');
-
-        const paidAmount = paidList.reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
-        const pendingAmount = pendingList.reduce((sum, p) => sum + (Number(p.amount) || Number(monthObj.defaultFee) || 0), 0);
-        const pct = totalMembers > 0 ? Math.round((paidList.length / totalMembers) * 100) : 0;
-
-        document.getElementById('stat-total-members').textContent = totalMembers;
-        document.getElementById('stat-month-fee').textContent = `Mensalidade base: ${formatCurrency(monthObj.defaultFee || 0)}`;
-        document.getElementById('stat-paid-amount').textContent = formatCurrency(paidAmount);
-        document.getElementById('stat-paid-count').textContent = `${paidList.length} ${paidList.length === 1 ? 'sócio quitou' : 'sócios quitaram'}`;
-        document.getElementById('stat-pending-amount').textContent = formatCurrency(pendingAmount);
-        document.getElementById('stat-pending-count').textContent = `${pendingList.length} ${pendingList.length === 1 ? 'sócio pendente' : 'sócios pendentes'}`;
-        document.getElementById('stat-adimplencia-pct').textContent = `${pct}%`;
-        document.getElementById('stat-adimplencia-bar').style.width = `${pct}%`;
-        document.getElementById('stat-month-title-label').textContent = monthObj.fullLabel || monthObj.label;
-
-        renderPaymentsList();
-      }
-
-      window.setStatusFilter = function(filter) {
-        state.statusFilter = filter;
-        ['all', 'paid', 'pending'].forEach(f => {
-          const btn = document.getElementById(`filter-btn-${f}`);
-          if (f === filter) {
-            btn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-cava-gold text-cava-black shadow-2xs transition';
-          } else {
-            btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-neutral-600 hover:text-cava-black transition';
-          }
-        });
-        renderPaymentsList();
-      };
-
-      window.renderPaymentsList = function() {
-        const tbody = document.getElementById('payments-table-body');
-        const mobileCards = document.getElementById('payments-mobile-cards');
-        const emptyFilter = document.getElementById('empty-filter-state');
-        const monthObj = state.data.months.find(m => m.id === state.selectedMonthId);
-        if (!monthObj || !tbody || !mobileCards) return;
-
-        const searchTerm = (document.getElementById('search-member-input')?.value || '').toLowerCase().trim();
-        let payments = Object.values(monthObj.payments || {});
-
-        payments.sort((a, b) => (a.memberName || '').localeCompare(b.memberName || ''));
-
-        payments = payments.filter(p => {
-          const matchesSearch = !searchTerm ||
-            (p.memberName || '').toLowerCase().includes(searchTerm) ||
-            (p.bra || '').toLowerCase().includes(searchTerm);
-          const matchesStatus = state.statusFilter === 'all' || p.status === state.statusFilter;
-          return matchesSearch && matchesStatus;
-        });
-
-        if (payments.length === 0) {
-          tbody.innerHTML = '';
-          mobileCards.innerHTML = '';
-          emptyFilter.classList.remove('hidden');
-          return;
-        }
-
-        emptyFilter.classList.add('hidden');
-        const admin = isAdmin();
-
-        // 1. Cards Mobile (< md)
-        mobileCards.innerHTML = payments.map(p => {
-          const isPaid = p.status === 'paid';
-          const formattedDate = p.paidDate ? formatDateBR(p.paidDate) : '—';
-          const amountVal = Number(p.amount) || Number(monthObj.defaultFee) || 0;
-
-          return `
-            <div class="border ${isPaid ? 'border-emerald-200 bg-emerald-50/20' : 'border-neutral-200 bg-white'} rounded-2xl p-3.5 shadow-2xs space-y-3">
-              <div class="flex items-start justify-between gap-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-9 h-9 rounded-xl font-black text-xs flex items-center justify-center shrink-0 ${
-                    isPaid ? 'bg-emerald-100 text-emerald-700' : 'bg-cava-gold text-cava-black'
-                  }">
-                    ${escapeHtml((p.memberName || '?').charAt(0).toUpperCase())}
-                  </div>
-                  <div class="min-w-0">
-                    <p class="font-bold text-sm text-neutral-800 truncate">${escapeHtml(p.memberName)}</p>
-                    <p class="text-[11px] text-neutral-500">
-                      ${p.bra ? `BRA: <strong>${escapeHtml(p.bra)}</strong>` : 'Sem BRA'}
-                      ${p.phone ? ` • ${escapeHtml(p.phone)}` : ''}
-                    </p>
-                  </div>
-                </div>
-                <span class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold ${
-                  isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
-                }">
-                  <i class="fa-solid ${isPaid ? 'fa-circle-check' : 'fa-clock'}"></i>
-                  ${isPaid ? 'Pago' : 'Pendente'}
-                </span>
-              </div>
-
-              <div class="grid grid-cols-2 gap-2 text-xs bg-neutral-50 p-2.5 rounded-xl border border-neutral-100">
-                <div>
-                  <span class="text-[10px] uppercase font-bold text-neutral-400 block">Valor</span>
-                  <span class="font-extrabold text-neutral-800">${formatCurrency(amountVal)}</span>
-                </div>
-                <div>
-                  <span class="text-[10px] uppercase font-bold text-neutral-400 block">Data Pagto</span>
-                  <span class="font-semibold text-neutral-700">${formattedDate}</span>
-                </div>
-                ${p.obs ? `
-                  <div class="col-span-2 pt-1 border-t border-neutral-200/70">
-                    <span class="text-[10px] uppercase font-bold text-neutral-400 block">Observação</span>
-                    <span class="text-neutral-600">${escapeHtml(p.obs)}</span>
-                  </div>
-                ` : ''}
-              </div>
-
-              ${admin ? `
-                <div class="flex items-center gap-2 pt-0.5">
-                  <button onclick="quickTogglePayment('${p.memberId}')" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${
-                    isPaid 
-                      ? 'bg-cava-goldLight hover:bg-cava-gold text-cava-black border border-cava-gold' 
-                      : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs'
-                  }">
-                    <i class="fa-solid ${isPaid ? 'fa-rotate-left' : 'fa-check'}"></i>
-                    <span>${isPaid ? 'Estornar' : 'Dar Baixa'}</span>
-                  </button>
-                  <button onclick="openEditPaymentModal('${p.memberId}')" class="py-2.5 px-3.5 rounded-xl bg-neutral-100 hover:bg-cava-gold text-cava-black text-xs font-bold transition" title="Editar Pagamento">
-                    <i class="fa-solid fa-pen"></i>
-                  </button>
-                  <button onclick="openEditMemberModal('${p.memberId}')" class="py-2.5 px-3.5 rounded-xl bg-neutral-100 hover:bg-cava-black hover:text-cava-gold text-cava-black text-xs font-bold transition" title="Editar Cadastro do Sócio">
-                    <i class="fa-solid fa-user-gear"></i>
-                  </button>
-                </div>
-              ` : ''}
-            </div>
-          `;
-        }).join('');
-
-        // 2. Tabela Desktop (>= md)
-        tbody.innerHTML = payments.map(p => {
-          const isPaid = p.status === 'paid';
-          const formattedDate = p.paidDate ? formatDateBR(p.paidDate) : '—';
-          const amountVal = Number(p.amount) || Number(monthObj.defaultFee) || 0;
-
-          return `
-            <tr class="hover:bg-neutral-50/90 transition">
-              <td class="py-3.5 px-4">
-                <div class="flex items-center gap-3">
-                  <div class="w-9 h-9 rounded-xl font-black text-xs flex items-center justify-center shrink-0 ${
-                    isPaid ? 'bg-emerald-100 text-emerald-700' : 'bg-cava-gold text-cava-black'
-                  }">
-                    ${escapeHtml((p.memberName || '?').charAt(0).toUpperCase())}
-                  </div>
-                  <div>
-                    <p class="font-bold text-neutral-800 leading-snug">${escapeHtml(p.memberName)}</p>
-                    <p class="text-[11px] text-neutral-400 font-medium">
-                      ${p.bra ? `BRA: ${escapeHtml(p.bra)}` : 'Sem BRA'}
-                      ${p.phone ? ` • ${escapeHtml(p.phone)}` : ''}
-                    </p>
-                  </div>
-                </div>
-              </td>
-              <td class="py-3.5 px-4">
-                ${isPaid 
-                  ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                      <i class="fa-solid fa-circle-check text-emerald-600"></i> Pago
-                     </span>`
-                  : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">
-                      <i class="fa-solid fa-clock text-rose-600"></i> Pendente
-                     </span>`
-                }
-              </td>
-              <td class="py-3.5 px-4 font-bold text-neutral-700">
-                ${formatCurrency(amountVal)}
-              </td>
-              <td class="py-3.5 px-4 text-xs font-medium text-neutral-600">
-                ${formattedDate}
-              </td>
-              <td class="py-3.5 px-4 text-xs text-neutral-500 max-w-[200px] truncate" title="${escapeHtml(p.obs || '')}">
-                ${p.obs ? escapeHtml(p.obs) : '<span class="text-neutral-300">—</span>'}
-              </td>
-              ${admin ? `
-                <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
-                  <button onclick="quickTogglePayment('${p.memberId}')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition shadow-2xs ${
-                    isPaid 
-                      ? 'bg-cava-goldLight hover:bg-cava-gold text-cava-black border border-cava-gold' 
-                      : 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                  }" title="${isPaid ? 'Estornar para Pendente' : 'Dar Baixa (Pago)'}">
-                    <i class="fa-solid ${isPaid ? 'fa-rotate-left' : 'fa-check'} mr-1"></i>
-                    ${isPaid ? 'Estornar' : 'Dar Baixa'}
-                  </button>
-                  <button onclick="openEditPaymentModal('${p.memberId}')" class="p-2 rounded-lg bg-neutral-100 hover:bg-cava-gold text-cava-black transition" title="Editar Pagamento">
-                    <i class="fa-solid fa-pen"></i>
-                  </button>
-                  <button onclick="openEditMemberModal('${p.memberId}')" class="p-2 rounded-lg bg-neutral-100 hover:bg-cava-black hover:text-cava-gold text-cava-black transition" title="Editar Cadastro do Sócio">
-                    <i class="fa-solid fa-user-gear"></i>
-                  </button>
-                </td>
-              ` : ''}
-            </tr>
-          `;
-        }).join('');
-      };
-
-      // =======================================================================
-      // GESTÃO DE SÓCIOS E PAGAMENTOS (EXCLUSIVO ADMIN)
-      // =======================================================================
-      window.openNewMemberModal = function() {
-        if (!isAdmin()) return;
-        document.getElementById('modal-member-title').innerHTML = '<i class="fa-solid fa-user-plus text-cava-gold"></i><span>Cadastrar Novo Sócio</span>';
-        document.getElementById('member-edit-id').value = '';
-        document.getElementById('member-name').value = '';
-        document.getElementById('member-bra').value = '';
-        document.getElementById('member-phone').value = '';
-        document.getElementById('member-fee').value = '100.00';
-        document.getElementById('member-active').value = 'true';
-        openModal('modal-new-member');
-      };
-
-      window.openEditMemberModal = function(memberId) {
-        if (!isAdmin()) return;
-        const member = state.data.members.find(m => m.id === memberId);
-        const monthObj = state.data.months.find(m => m.id === state.selectedMonthId);
-        const payData = monthObj?.payments?.[memberId];
-
-        document.getElementById('modal-member-title').innerHTML = '<i class="fa-solid fa-user-pen text-cava-gold"></i><span>Editar Cadastro do Sócio</span>';
-        document.getElementById('member-edit-id').value = memberId;
-        document.getElementById('member-name').value = member?.name || payData?.memberName || '';
-        document.getElementById('member-bra').value = member?.bra || payData?.bra || '';
-        document.getElementById('member-phone').value = member?.phone || payData?.phone || '';
-        document.getElementById('member-fee').value = member?.fee ?? payData?.amount ?? 100.00;
-        document.getElementById('member-active').value = member?.active === false ? 'false' : 'true';
-        openModal('modal-new-member');
-      };
-
-      window.editMemberFromPaymentModal = function() {
-        const memberId = document.getElementById('edit-pay-member-id').value;
-        closeModal('modal-edit-payment');
-        if (memberId) openEditMemberModal(memberId);
-      };
-
-      window.handleSaveMember = function(e) {
-        e.preventDefault();
-        if (!isAdmin()) return;
-
-        const editId = document.getElementById('member-edit-id').value;
-        const name = document.getElementById('member-name').value.trim();
-        const bra = document.getElementById('member-bra').value.trim();
-        const phone = document.getElementById('member-phone').value.trim();
-        const fee = parseFloat(document.getElementById('member-fee').value) || 0;
-        const active = document.getElementById('member-active').value === 'true';
-        if (!name) return;
-
-        const memberId = editId || ('soc_' + Date.now());
-        const existingIdx = state.data.members.findIndex(m => m.id === memberId);
-
-        if (existingIdx !== -1) {
-          state.data.members[existingIdx] = {
-            ...state.data.members[existingIdx],
-            name,
-            bra,
-            phone,
-            fee,
-            active
-          };
-        } else {
-          state.data.members.push({
-            id: memberId,
-            name,
-            bra,
-            phone,
-            fee,
-            active,
-            createdAt: new Date().toISOString()
-          });
-        }
-
-        // Sincroniza na aba mensal selecionada atualmente
-        if (state.selectedMonthId) {
-          const monthObj = state.data.months.find(m => m.id === state.selectedMonthId);
-          if (monthObj) {
-            if (!monthObj.payments) monthObj.payments = {};
-            if (!active) {
-              if (monthObj.payments[memberId] && monthObj.payments[memberId].status !== 'paid') {
-                delete monthObj.payments[memberId];
-              }
-            } else {
-              const existingPay = monthObj.payments[memberId];
-              monthObj.payments[memberId] = {
-                memberId,
-                memberName: name,
-                bra,
-                phone,
-                status: existingPay ? existingPay.status : 'pending',
-                amount: existingPay && existingPay.status === 'paid' ? existingPay.amount : fee,
-                paidDate: existingPay ? existingPay.paidDate : '',
-                obs: existingPay ? existingPay.obs : ''
-              };
-            }
-          }
-        }
-
-        saveLocalData(true);
-        renderMonthTabs();
-        renderActiveMonthContent();
-        closeModal('modal-new-member');
-        showToast(editId ? `Cadastro de "${name}" atualizado!` : `Sócio "${name}" cadastrado!`, 'success');
-      };
-
-      window.quickTogglePayment = function(memberId) {
-        if (!isAdmin() || !state.selectedMonthId) return;
-        const monthObj = state.data.months.find(m => m.id === state.selectedMonthId);
-        if (!monthObj || !monthObj.payments || !monthObj.payments[memberId]) return;
-
-        const current = monthObj.payments[memberId];
-        const nextStatus = current.status === 'paid' ? 'pending' : 'paid';
-        const todayISO = new Date().toISOString().split('T')[0];
-
-        monthObj.payments[memberId] = {
-          ...current,
-          status: nextStatus,
-          paidDate: nextStatus === 'paid' ? (current.paidDate || todayISO) : '',
-          amount: Number(current.amount) || Number(monthObj.defaultFee) || 0
-        };
-
-        saveLocalData(true);
-        renderMonthTabs();
-        renderActiveMonthContent();
-        showToast(
-          nextStatus === 'paid'
-            ? `Baixa realizada para ${current.memberName}!`
-            : `Pagamento de ${current.memberName} estornado para Pendente.`,
-          'success'
-        );
-      };
-
-      window.openEditPaymentModal = function(memberId) {
-        if (!isAdmin() || !state.selectedMonthId) return;
-        const monthObj = state.data.months.find(m => m.id === state.selectedMonthId);
-        if (!monthObj || !monthObj.payments || !monthObj.payments[memberId]) return;
-
-        const p = monthObj.payments[memberId];
-        document.getElementById('edit-pay-member-id').value = memberId;
-        document.getElementById('edit-pay-member-name').textContent = p.memberName;
-        document.getElementById('edit-pay-status').value = p.status || 'pending';
-        document.getElementById('edit-pay-amount').value = Number(p.amount) || Number(monthObj.defaultFee) || 0;
-        document.getElementById('edit-pay-date').value = p.paidDate || new Date().toISOString().split('T')[0];
-        document.getElementById('edit-pay-obs').value = p.obs || '';
-        openModal('modal-edit-payment');
-      };
-
-      window.handleSavePaymentDetails = function(e) {
-        e.preventDefault();
-        if (!isAdmin() || !state.selectedMonthId) return;
-
-        const memberId = document.getElementById('edit-pay-member-id').value;
-        const status = document.getElementById('edit-pay-status').value;
-        const amount = parseFloat(document.getElementById('edit-pay-amount').value) || 0;
-        const paidDate = status === 'paid' ? document.getElementById('edit-pay-date').value : '';
-        const obs = document.getElementById('edit-pay-obs').value.trim();
-
-        const monthObj = state.data.months.find(m => m.id === state.selectedMonthId);
-        if (!monthObj || !monthObj.payments[memberId]) return;
-
-        monthObj.payments[memberId] = {
-          ...monthObj.payments[memberId],
-          status,
-          amount,
-          paidDate,
-          obs
-        };
-
-        saveLocalData(true);
-        renderMonthTabs();
-        renderActiveMonthContent();
-        closeModal('modal-edit-payment');
-        showToast('Detalhes do pagamento salvos!', 'success');
-      };
-
-      // =======================================================================
-      // UTILITÁRIOS DE UI
-      // =======================================================================
-      window.openModal = function(id) {
+      renderAll();
+    }
+
+    // ================= RENDERIZAÇÃO GERAL =================
+    function isAdmin() {
+      return currentUser && currentUser.role === 'admin';
+    }
+
+    function renderAll() {
+      if (!currentUser) return;
+
+      // Cabeçalho
+      document.getElementById('headerUserName').textContent = currentUser.name;
+      const roleText = isAdmin() ? 'Administrador' : 'Visualizador';
+      document.getElementById('headerUserRole').textContent = roleText;
+      document.getElementById('mobileUserRole').textContent = roleText;
+
+      // Controles exclusivos de Administrador
+      const adminOnlyIds = ['navUsuariosBtn', 'btnConfigPix', 'btnNewMonth', 'btnAddMember', 'thActions', 'btnDeleteMonth'];
+      adminOnlyIds.forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.classList.remove('hidden');
-      };
+        if (!el) return;
+        if (isAdmin()) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
 
-      window.closeModal = function(id) {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('hidden');
-      };
+      const viewerNotice = document.getElementById('viewerNotice');
+      if (isAdmin()) viewerNotice.classList.add('hidden');
+      else viewerNotice.classList.remove('hidden');
 
-      function showConfirm(title, message, onConfirm) {
-        document.getElementById('confirm-title').textContent = title;
-        document.getElementById('confirm-message').textContent = message;
-        const modal = document.getElementById('modal-confirm');
-        const btnCancel = document.getElementById('confirm-btn-cancel');
-        const btnOk = document.getElementById('confirm-btn-ok');
+      renderPixBanner();
+      renderMonthTabs();
+      renderMembersList();
+      if (isAdmin()) renderUsersList();
+    }
 
-        modal.classList.remove('hidden');
+    function switchMainView(view) {
+      const vMens = document.getElementById('viewMensalidades');
+      const vUser = document.getElementById('viewUsuarios');
+      const bMens = document.getElementById('navMensalidadesBtn');
+      const bUser = document.getElementById('navUsuariosBtn');
 
-        const cleanup = () => {
-          modal.classList.add('hidden');
-          btnCancel.onclick = null;
-          btnOk.onclick = null;
-        };
-
-        btnCancel.onclick = cleanup;
-        btnOk.onclick = () => {
-          cleanup();
-          onConfirm();
-        };
-      }
-
-      function showToast(message, type = 'info') {
-        const container = document.getElementById('toast-container');
-        if (!container) return;
-
-        const toast = document.createElement('div');
-        const bgClass = type === 'success'
-          ? 'bg-emerald-600 text-white'
-          : type === 'error'
-            ? 'bg-rose-600 text-white'
-            : 'bg-cava-black text-cava-gold border border-cava-gold';
-        const iconClass = type === 'success'
-          ? 'fa-circle-check'
-          : type === 'error'
-            ? 'fa-circle-exclamation'
-            : 'fa-circle-info';
-
-        toast.className = `${bgClass} px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2.5 animate-fade-in pointer-events-auto max-w-sm`;
-        toast.innerHTML = `<i class="fa-solid ${iconClass} text-base"></i><span>${escapeHtml(message)}</span>`;
-
-        container.appendChild(toast);
-        setTimeout(() => {
-          toast.style.opacity = '0';
-          toast.style.transform = 'translateY(6px)';
-          toast.style.transition = 'all 0.25s ease';
-          setTimeout(() => toast.remove(), 250);
-        }, 3500);
-      }
-
-      function formatCurrency(value) {
-        return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-      }
-
-      function formatDateBR(isoDate) {
-        if (!isoDate || !isoDate.includes('-')) return isoDate;
-        const [y, m, d] = isoDate.split('-');
-        return `${d}/${m}/${y}`;
-      }
-
-      function escapeHtml(str) {
-        if (!str) return '';
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#039;');
-      }
-
-      // Inicializa imediatamente sem depender de requisições externas
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
+      if (view === 'usuarios' && isAdmin()) {
+        vMens.classList.add('hidden');
+        vUser.classList.remove('hidden');
+        bUser.className = 'px-3.5 py-1.5 rounded-lg text-xs font-black uppercase tracking-wide transition bg-[#F8D300] text-[#111111]';
+        bMens.className = 'px-3.5 py-1.5 rounded-lg text-xs font-black uppercase tracking-wide transition text-zinc-300 hover:text-white';
+        renderUsersList();
       } else {
-        init();
+        vUser.classList.add('hidden');
+        vMens.classList.remove('hidden');
+        bMens.className = 'px-3.5 py-1.5 rounded-lg text-xs font-black uppercase tracking-wide transition bg-[#F8D300] text-[#111111]';
+        bUser.className = 'px-3.5 py-1.5 rounded-lg text-xs font-black uppercase tracking-wide transition text-zinc-300 hover:text-white';
       }
-    })();
+    }
+
+    // ================= PIX =================
+    function renderPixBanner() {
+      const keyEl = document.getElementById('pixKeyDisplay');
+      const benEl = document.getElementById('pixBeneficiaryDisplay');
+      const valEl = document.getElementById('pixValueBadge');
+
+      keyEl.textContent = appState.pix.key || 'Chave PIX ainda não cadastrada pelo Administrador';
+      benEl.textContent = appState.pix.beneficiary || '';
+      valEl.textContent = `Mensalidade: ${formatCurrency(appState.pix.defaultFee || 100)}`;
+    }
+
+    async function copyPixKey() {
+      if (!appState.pix.key) {
+        showToast('⚠️ Nenhuma chave PIX cadastrada ainda.');
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(appState.pix.key);
+        showToast('✅ Chave PIX copiada! Cole no app do seu banco.');
+      } catch {
+        const tmp = document.createElement('textarea');
+        tmp.value = appState.pix.key;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        showToast('✅ Chave PIX copiada!');
+      }
+    }
+
+    function openPixModal() {
+      document.getElementById('inputPixKey').value = appState.pix.key || '';
+      document.getElementById('inputPixBeneficiary').value = appState.pix.beneficiary || '';
+      document.getElementById('inputDefaultFee').value = appState.pix.defaultFee || 100;
+      openModal('pixModal');
+    }
+
+    async function handleSavePix(e) {
+      e.preventDefault();
+      appState.pix.key = document.getElementById('inputPixKey').value.trim();
+      appState.pix.beneficiary = document.getElementById('inputPixBeneficiary').value.trim();
+      appState.pix.defaultFee = parseFloat(document.getElementById('inputDefaultFee').value) || 100;
+      closeModal('pixModal');
+      renderPixBanner();
+      await pushStateToCloud();
+      showToast('✅ Dados do PIX atualizados na nuvem!');
+    }
+
+    // ================= ABAS DE MESES =================
+    function renderMonthTabs() {
+      const container = document.getElementById('monthTabsList');
+      container.innerHTML = '';
+
+      if (appState.months.length === 0) {
+        container.innerHTML = '<span class="text-xs text-zinc-500 font-semibold">Nenhum mês aberto ainda.</span>';
+        return;
+      }
+
+      // Ordena cronologicamente
+      appState.months.sort((a, b) => a.id.localeCompare(b.id));
+
+      if (!appState.months.some(m => m.id === activeMonthId)) {
+        activeMonthId = appState.months[appState.months.length - 1].id;
+      }
+
+      appState.months.forEach(m => {
+        const isActive = m.id === activeMonthId;
+        const btn = document.createElement('button');
+        btn.onclick = () => {
+          activeMonthId = m.id;
+          renderMonthTabs();
+          renderMembersList();
+        };
+        btn.className = isActive
+          ? 'px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wide shrink-0 cava-bg-yellow text-[#111111] border-2 border-[#111111] cava-shadow-sm'
+          : 'px-4 py-2 rounded-xl text-xs font-bold shrink-0 bg-zinc-100 text-zinc-700 border-2 border-transparent hover:border-zinc-300';
+        btn.textContent = m.label;
+        container.appendChild(btn);
+      });
+    }
+
+    function openNewMonthModal() {
+      const now = new Date();
+      document.getElementById('newMonthSelect').value = String(now.getMonth() + 1).padStart(2, '0');
+      document.getElementById('newYearInput').value = now.getFullYear();
+      document.getElementById('newMonthDefaultFee').value = appState.pix.defaultFee || 100;
+      openModal('newMonthModal');
+    }
+
+    async function handleCreateMonth(e) {
+      e.preventDefault();
+      const month = document.getElementById('newMonthSelect').value;
+      const year = document.getElementById('newYearInput').value;
+      const defaultFee = parseFloat(document.getElementById('newMonthDefaultFee').value) || 100;
+      const id = `${year}-${month}`;
+
+      if (appState.months.some(m => m.id === id)) {
+        showToast('⚠️ A aba deste mês já existe!');
+        activeMonthId = id;
+        closeModal('newMonthModal');
+        renderMonthTabs();
+        renderMembersList();
+        return;
+      }
+
+      const records = {};
+      appState.members.forEach(mem => {
+        records[mem.id] = {
+          status: 'pending',
+          amount: defaultFee,
+          paidDate: '',
+          note: ''
+        };
+      });
+
+      appState.months.push({
+        id,
+        label: `${MONTH_NAMES[month]}/${year}`,
+        defaultFee,
+        records
+      });
+
+      activeMonthId = id;
+      closeModal('newMonthModal');
+      renderMonthTabs();
+      renderMembersList();
+      await pushStateToCloud();
+      showToast(`✅ Aba ${MONTH_NAMES[month]}/${year} criada!`);
+    }
+
+    async function deleteCurrentMonth() {
+      if (!isAdmin() || !activeMonthId) return;
+      const m = appState.months.find(x => x.id === activeMonthId);
+      if (!m) return;
+      if (!confirm(`Deseja realmente excluir a aba de ${m.label}?`)) return;
+
+      appState.months = appState.months.filter(x => x.id !== activeMonthId);
+      activeMonthId = appState.months.length > 0 ? appState.months[appState.months.length - 1].id : null;
+      renderMonthTabs();
+      renderMembersList();
+      await pushStateToCloud();
+      showToast('🗑️ Aba mensal removida.');
+    }
+
+    // ================= SÓCIOS E PAGAMENTOS =================
+    function setFilter(f) {
+      currentFilter = f;
+      ['all', 'paid', 'pending'].forEach(key => {
+        const btn = document.getElementById('filter' + key.charAt(0).toUpperCase() + key.slice(1));
+        if (key === f) {
+          btn.className = 'px-3 py-2 rounded-xl text-xs font-black border-2 border-[#111111] cava-bg-black text-[#F8D300]';
+        } else {
+          btn.className = 'px-3 py-2 rounded-xl text-xs font-black border-2 border-[#111111] bg-white text-[#111111]';
+        }
+      });
+      renderMembersList();
+    }
+
+    function renderMembersList() {
+      const mobileContainer = document.getElementById('membersMobileList');
+      const desktopTable = document.getElementById('membersDesktopTable');
+      const emptyState = document.getElementById('emptyMembersState');
+      mobileContainer.innerHTML = '';
+      desktopTable.innerHTML = '';
+
+      const monthObj = appState.months.find(m => m.id === activeMonthId);
+      if (!monthObj) {
+        document.getElementById('statTotal').textContent = '0';
+        document.getElementById('statMonthLabel').textContent = 'Sem mês ativo';
+        document.getElementById('statPaidCount').textContent = '0';
+        document.getElementById('statPaidAmount').textContent = 'R$ 0,00';
+        document.getElementById('statPendingCount').textContent = '0';
+        document.getElementById('statPendingAmount').textContent = 'R$ 0,00';
+        document.getElementById('statPercent').textContent = '0%';
+        document.getElementById('statProgressBar').style.width = '0%';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      // Garante que todos os sócios tenham registro no mês
+      appState.members.forEach(mem => {
+        if (!monthObj.records[mem.id]) {
+          monthObj.records[mem.id] = {
+            status: 'pending',
+            amount: monthObj.defaultFee || appState.pix.defaultFee || 100,
+            paidDate: '',
+            note: ''
+          };
+        }
+      });
+
+      // Estatísticas
+      let total = appState.members.length;
+      let paidCount = 0;
+      let paidAmount = 0;
+      let pendingCount = 0;
+      let pendingAmount = 0;
+
+      appState.members.forEach(mem => {
+        const rec = monthObj.records[mem.id];
+        if (rec.status === 'paid') {
+          paidCount++;
+          paidAmount += Number(rec.amount) || 0;
+        } else {
+          pendingCount++;
+          pendingAmount += Number(rec.amount) || 0;
+        }
+      });
+
+      const percent = total > 0 ? Math.round((paidCount / total) * 100) : 0;
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statMonthLabel').textContent = monthObj.label;
+      document.getElementById('statPaidCount').textContent = paidCount;
+      document.getElementById('statPaidAmount').textContent = formatCurrency(paidAmount);
+      document.getElementById('statPendingCount').textContent = pendingCount;
+      document.getElementById('statPendingAmount').textContent = formatCurrency(pendingAmount);
+      document.getElementById('statPercent').textContent = `${percent}%`;
+      document.getElementById('statProgressBar').style.width = `${percent}%`;
+
+      // Filtragem e ordenação alfabética
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = appState.members
+        .filter(mem => {
+          const rec = monthObj.records[mem.id];
+          if (currentFilter !== 'all' && rec.status !== currentFilter) return false;
+          if (query) {
+            const matchName = mem.name.toLowerCase().includes(query);
+            const matchBra = (mem.bra || '').toLowerCase().includes(query);
+            if (!matchName && !matchBra) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => a.name.localeCompare(b.name));
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      filtered.forEach(mem => {
+        const rec = monthObj.records[mem.id];
+        const isPaid = rec.status === 'paid';
+        const formattedDate = rec.paidDate ? rec.paidDate.split('-').reverse().join('/') : '—';
+
+        // Card Mobile
+        const card = document.createElement('div');
+        card.className = `border-2 border-[#111111] rounded-xl p-3.5 ${isPaid ? 'bg-emerald-50/60' : 'bg-white'}`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="font-black text-sm text-[#111111]">${escapeHtml(mem.name)}</h4>
+              <p class="text-xs font-bold text-zinc-500">${mem.bra ? escapeHtml(mem.bra) : 'Sem BRA'} • ${formatCurrency(rec.amount)}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase ${isPaid ? 'bg-emerald-600 text-white' : 'bg-[#F8D300] text-[#111111] border border-[#111111]'}">
+              ${isPaid ? '✅ Pago' : '⏳ Pendente'}
+            </span>
+          </div>
+          ${(rec.paidDate || rec.note) ? `<p class="text-[11px] text-zinc-600 font-medium mt-2">${rec.paidDate ? `Pago em: ${formattedDate}` : ''} ${rec.note ? `• ${escapeHtml(rec.note)}` : ''}</p>` : ''}
+          ${isAdmin() ? `
+            <div class="flex items-center gap-2 mt-3 pt-2.5 border-t border-zinc-200">
+              <button onclick="toggleQuickPayment('${mem.id}')"
+                class="flex-1 py-2 rounded-lg text-xs font-black uppercase ${isPaid ? 'bg-zinc-200 text-zinc-800' : 'cava-bg-black text-[#F8D300]'}">
+                ${isPaid ? 'Estornar' : '✓ Dar Baixa'}
+              </button>
+              <button onclick="openMemberModal('${mem.id}')"
+                class="px-3 py-2 rounded-lg text-xs font-extrabold border border-[#111111] bg-white text-[#111111]">
+                ✏️ Editar
+              </button>
+            </div>
+          ` : ''}
+        `;
+        mobileContainer.appendChild(card);
+
+        // Linha Desktop
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-zinc-50';
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-extrabold text-[#111111]">${escapeHtml(mem.name)}</td>
+          <td class="py-3 px-3 text-xs font-bold text-zinc-600">${mem.bra ? escapeHtml(mem.bra) : '—'}</td>
+          <td class="py-3 px-3 font-bold text-[#111111]">${formatCurrency(rec.amount)}</td>
+          <td class="py-3 px-3">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-black uppercase ${isPaid ? 'bg-emerald-600 text-white' : 'bg-[#F8D300] text-[#111111] border border-[#111111]'}">
+              ${isPaid ? '✅ Pago' : '⏳ Pendente'}
+            </span>
+          </td>
+          <td class="py-3 px-3 text-xs text-zinc-600">
+            <div>${isPaid ? formattedDate : '—'}</div>
+            ${rec.note ? `<div class="text-[11px] text-zinc-500">${escapeHtml(rec.note)}</div>` : ''}
+          </td>
+          ${isAdmin() ? `
+            <td class="py-3 px-3 text-right space-x-1.5 whitespace-nowrap">
+              <button onclick="toggleQuickPayment('${mem.id}')"
+                class="px-3 py-1.5 rounded-lg text-xs font-black uppercase ${isPaid ? 'bg-zinc-200 text-zinc-800 hover:bg-zinc-300' : 'cava-bg-black text-[#F8D300] hover:opacity-90'}">
+                ${isPaid ? 'Estornar' : '✓ Dar Baixa'}
+              </button>
+              <button onclick="openMemberModal('${mem.id}')"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border border-[#111111] bg-white hover:bg-zinc-100">
+                ✏️
+              </button>
+            </td>
+          ` : ''}
+        `;
+        desktopTable.appendChild(tr);
+      });
+    }
+
+    async function toggleQuickPayment(memberId) {
+      if (!isAdmin()) return;
+      const monthObj = appState.months.find(m => m.id === activeMonthId);
+      if (!monthObj) return;
+
+      const rec = monthObj.records[memberId];
+      if (rec.status === 'paid') {
+        rec.status = 'pending';
+        rec.paidDate = '';
+      } else {
+        rec.status = 'paid';
+        rec.paidDate = new Date().toISOString().split('T')[0];
+      }
+
+      renderMembersList();
+      await pushStateToCloud();
+      showToast(rec.status === 'paid' ? '✅ Pagamento confirmado!' : '↩️ Pagamento estornado.');
+    }
+
+    function openMemberModal(memberId = null) {
+      if (!isAdmin()) return;
+      const monthObj = appState.months.find(m => m.id === activeMonthId);
+      const delBtn = document.getElementById('btnDeleteMember');
+
+      if (memberId) {
+        const mem = appState.members.find(m => m.id === memberId);
+        const rec = monthObj?.records[memberId] || { status: 'pending', amount: appState.pix.defaultFee || 100, paidDate: '', note: '' };
+        document.getElementById('memberModalTitle').textContent = 'Editar Sócio / Pagamento';
+        document.getElementById('editMemberId').value = mem.id;
+        document.getElementById('memberName').value = mem.name;
+        document.getElementById('memberBra').value = mem.bra || '';
+        document.getElementById('memberAmount').value = rec.amount;
+        document.getElementById('memberStatus').value = rec.status;
+        document.getElementById('memberPaidDate').value = rec.paidDate || '';
+        document.getElementById('memberNote').value = rec.note || '';
+        delBtn.classList.remove('hidden');
+      } else {
+        document.getElementById('memberModalTitle').textContent = 'Cadastrar Novo Sócio';
+        document.getElementById('editMemberId').value = '';
+        document.getElementById('memberName').value = '';
+        document.getElementById('memberBra').value = '';
+        document.getElementById('memberAmount').value = monthObj?.defaultFee || appState.pix.defaultFee || 100;
+        document.getElementById('memberStatus').value = 'pending';
+        document.getElementById('memberPaidDate').value = '';
+        document.getElementById('memberNote').value = '';
+        delBtn.classList.add('hidden');
+      }
+
+      openModal('memberModal');
+    }
+
+    async function handleSaveMember(e) {
+      e.preventDefault();
+      if (!isAdmin()) return;
+
+      const editId = document.getElementById('editMemberId').value;
+      const name = document.getElementById('memberName').value.trim();
+      const bra = document.getElementById('memberBra').value.trim();
+      const amount = parseFloat(document.getElementById('memberAmount').value) || 0;
+      const status = document.getElementById('memberStatus').value;
+      let paidDate = document.getElementById('memberPaidDate').value;
+      const note = document.getElementById('memberNote').value.trim();
+
+      if (status === 'paid' && !paidDate) {
+        paidDate = new Date().toISOString().split('T')[0];
+      }
+
+      let memberId = editId;
+      if (editId) {
+        const mem = appState.members.find(m => m.id === editId);
+        if (mem) {
+          mem.name = name;
+          mem.bra = bra;
+        }
+      } else {
+        memberId = 'mem_' + Date.now();
+        appState.members.push({ id: memberId, name, bra });
+      }
+
+      // Atualiza no mês atual
+      const monthObj = appState.months.find(m => m.id === activeMonthId);
+      if (monthObj) {
+        monthObj.records[memberId] = { status, amount, paidDate, note };
+      }
+
+      closeModal('memberModal');
+      renderMembersList();
+      await pushStateToCloud();
+      showToast('✅ Sócio salvo e sincronizado!');
+    }
+
+    async function deleteMemberFromModal() {
+      const editId = document.getElementById('editMemberId').value;
+      if (!editId || !isAdmin()) return;
+      if (!confirm('Remover este sócio do cadastro do clube?')) return;
+
+      appState.members = appState.members.filter(m => m.id !== editId);
+      appState.months.forEach(m => {
+        delete m.records[editId];
+      });
+
+      closeModal('memberModal');
+      renderMembersList();
+      await pushStateToCloud();
+      showToast('🗑️ Sócio removido.');
+    }
+
+    // ================= GESTÃO DE USUÁRIOS E ADMINISTRADORES =================
+    function renderUsersList() {
+      const container = document.getElementById('usersListContainer');
+      container.innerHTML = '';
+
+      appState.users.forEach(u => {
+        const isMe = u.id === currentUser.id;
+        const row = document.createElement('div');
+        row.className = 'py-3.5 flex items-center justify-between gap-3';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-black text-sm text-[#111111]">${escapeHtml(u.name)}</span>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded ${u.role === 'admin' ? 'cava-bg-black text-[#F8D300]' : 'bg-zinc-200 text-zinc-800'}">
+                ${u.role === 'admin' ? '🛡️ Administrador' : '👁️ Visualizador'}
+              </span>
+              ${isMe ? '<span class="text-[10px] font-bold text-emerald-700">(Você)</span>' : ''}
+            </div>
+            <p class="text-xs text-zinc-600 font-medium truncate">${escapeHtml(u.email)} • Senha: <span class="font-mono">${escapeHtml(u.password)}</span></p>
+          </div>
+          ${!isMe ? `
+            <button onclick="deleteUser('${u.id}')" class="text-xs font-extrabold text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-lg shrink-0">
+              Remover
+            </button>
+          ` : ''}
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function openUserModal() {
+      document.getElementById('newUserName').value = '';
+      document.getElementById('newUserEmail').value = '';
+      document.getElementById('newUserPassword').value = '';
+      document.getElementById('newUserRole').value = 'viewer';
+      openModal('userModal');
+    }
+
+    async function handleCreateUser(e) {
+      e.preventDefault();
+      if (!isAdmin()) return;
+
+      const name = document.getElementById('newUserName').value.trim();
+      const email = document.getElementById('newUserEmail').value.trim().toLowerCase();
+      const password = document.getElementById('newUserPassword').value;
+      const role = document.getElementById('newUserRole').value;
+
+      if (appState.users.some(u => u.email.toLowerCase() === email)) {
+        showToast('⚠️ Já existe um usuário com este e-mail/login.');
+        return;
+      }
+
+      appState.users.push({
+        id: 'usr_' + Date.now(),
+        name,
+        email,
+        password,
+        role
+      });
+
+      closeModal('userModal');
+      renderUsersList();
+      await pushStateToCloud();
+      showToast('✅ Novo acesso cadastrado na nuvem!');
+    }
+
+    async function deleteUser(userId) {
+      if (!isAdmin() || userId === currentUser.id) return;
+      if (!confirm('Remover o acesso deste usuário?')) return;
+
+      appState.users = appState.users.filter(u => u.id !== userId);
+      renderUsersList();
+      await pushStateToCloud();
+      showToast('🗑️ Acesso removido.');
+    }
+
+    // ================= UTILITÁRIOS =================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function openInstallModal() {
+      openModal('installModal');
+    }
+
+    function formatCurrency(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('hidden');
+      }, 3200);
+    }
   </script>
 </body>
 </html>
