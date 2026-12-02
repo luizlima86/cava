@@ -485,12 +485,12 @@
           </div>
         </div>
         <div>
-          <label class="block text-xs font-extrabold uppercase mb-1">Valor Padrão da Mensalidade (R$)</label>
+          <label class="block text-xs font-extrabold uppercase mb-1">Valor da Mensalidade (Definido no PIX — R$)</label>
           <input type="number" step="0.01" id="newMonthDefaultFee" required
             class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-bold text-sm" />
         </div>
         <p class="text-xs text-zinc-600 bg-zinc-100 p-2.5 rounded-xl">
-          Todos os <strong>sócios ativos</strong> (Administradores e Visualizadores) serão incluídos automaticamente com status <strong>Pendente</strong>.
+          Todos os <strong>sócios ativos</strong> (Administradores e Visualizadores) serão incluídos automaticamente com status <strong>Pendente</strong> no valor cadastrado no PIX.
         </p>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('newMonthModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-600">Cancelar</button>
@@ -557,7 +557,7 @@
   <div id="pixModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
     <div class="bg-white border-2 border-[#111111] rounded-2xl max-w-md w-full p-5 gavre-shadow space-y-4">
       <div class="flex items-center justify-between border-b pb-3">
-        <h3 class="font-black text-base text-[#111111]">Configurar PIX do Grupo (GAVRe)</h3>
+        <h3 class="font-black text-base text-[#111111]">Configurar PIX e Valor da Mensalidade</h3>
         <button onclick="closeModal('pixModal')" class="text-zinc-500 font-black text-lg">✕</button>
       </div>
       <form onsubmit="handleSavePix(event)" class="space-y-3.5">
@@ -572,8 +572,8 @@
             class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-extrabold uppercase mb-1">Valor Mensalidade Padrão (R$)</label>
-          <input type="number" step="0.01" id="inputDefaultFee" required
+          <label class="block text-xs font-extrabold uppercase mb-1">Valor da Mensalidade (R$)</label>
+          <input type="number" step="0.01" id="inputDefaultFee" required placeholder="Ex: 50.00"
             class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-bold text-sm" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
@@ -715,8 +715,8 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlxZHV6a2l5YmNsZ3NycXBubGFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMDI1ODAsImV4cCI6MjExMTc3ODU4MH0._FZo-QziwtSgy2exol9P6phE7YuG5vB_9k-7oejwDis';
     const TABLE_NAME = 'cava_kv';
     const STATE_ROW_ID = 'cava_main_state';
-    const LOCAL_BACKUP_KEY = 'gavre_app_state_v3';
-    const SESSION_KEY = 'gavre_logged_user_v3';
+    const LOCAL_BACKUP_KEY = 'gavre_app_state_v4';
+    const SESSION_KEY = 'gavre_logged_user_v4';
 
     const MONTH_NAMES = {
       '01': 'Janeiro', '02': 'Fevereiro', '03': 'Março', '04': 'Abril',
@@ -731,7 +731,7 @@
       pix: {
         key: '',
         beneficiary: 'Grupo de Aeromodelismo de Volta Redonda - GAVRe',
-        defaultFee: 100
+        defaultFee: 0
       }
     };
 
@@ -740,6 +740,11 @@
     let currentFilter = 'all';
     let pollingInterval = null;
     let isForcedFirstLoginPassword = false;
+
+    function getPixMonthlyFee() {
+      const parsed = Number(appState?.pix?.defaultFee);
+      return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+    }
 
     function sbHeaders() {
       return {
@@ -760,15 +765,13 @@
 
       appState.users.forEach(u => {
         const prev = existingMembersById.get(u.id);
-        const memberId = u.id;
         syncedMembers.push({
-          id: memberId,
+          id: u.id,
           name: u.name,
           bra: u.bra !== undefined ? u.bra : (prev?.bra || '')
         });
       });
 
-      // Preserva eventuais sócios legados que não correspondam a um usuário existente
       appState.members.forEach(m => {
         if (!appState.users.some(u => u.id === m.id)) {
           syncedMembers.push(m);
@@ -781,11 +784,12 @@
     function ensureMonthRecords(monthObj, onlyActiveForNewEntries = false) {
       if (!monthObj) return;
       if (!monthObj.records) monthObj.records = {};
+      const fee = getPixMonthlyFee();
+      monthObj.defaultFee = fee;
 
       appState.users.forEach(u => {
         const active = isMemberActive(u);
         if (monthObj.records[u.id]) {
-          // Se o sócio foi desativado e ainda não pagou no mês, remove da cobrança do mês
           if (!active && monthObj.records[u.id].status !== 'paid') {
             delete monthObj.records[u.id];
           }
@@ -793,7 +797,7 @@
           if (!onlyActiveForNewEntries || active) {
             monthObj.records[u.id] = {
               status: 'pending',
-              amount: Number(monthObj.defaultFee ?? appState.pix.defaultFee ?? 100),
+              amount: fee,
               paidDate: '',
               note: ''
             };
@@ -814,6 +818,7 @@
 
       const members = Array.isArray(raw.members) ? raw.members : [];
       const months = Array.isArray(raw.months) ? raw.months : [];
+      const pixFee = Number.isFinite(Number(raw.pix?.defaultFee)) ? Number(raw.pix.defaultFee) : 0;
 
       const normalized = {
         users,
@@ -822,11 +827,10 @@
         pix: {
           key: raw.pix?.key || '',
           beneficiary: raw.pix?.beneficiary || 'Grupo de Aeromodelismo de Volta Redonda - GAVRe',
-          defaultFee: Number(raw.pix?.defaultFee) || 100
+          defaultFee: pixFee
         }
       };
 
-      // Migra sócios antigos que não tinham conta de usuário ainda, se houver
       normalized.members.forEach(m => {
         if (!normalized.users.some(u => u.id === m.id)) {
           const slugBase = (m.name || 'socio')
@@ -875,7 +879,7 @@
           setSyncStatus(true);
           return true;
         }
-        const cached = localStorage.getItem(LOCAL_BACKUP_KEY) || localStorage.getItem('gavre_app_state_v2');
+        const cached = localStorage.getItem(LOCAL_BACKUP_KEY) || localStorage.getItem('gavre_app_state_v3') || localStorage.getItem('gavre_app_state_v2');
         if (cached) {
           appState = normalizeState(JSON.parse(cached));
           if (appState.users.length > 0) {
@@ -887,7 +891,7 @@
       } catch (err) {
         console.error('Erro ao ler Supabase:', err);
         setSyncStatus(false);
-        const cached = localStorage.getItem(LOCAL_BACKUP_KEY) || localStorage.getItem('gavre_app_state_v2');
+        const cached = localStorage.getItem(LOCAL_BACKUP_KEY) || localStorage.getItem('gavre_app_state_v3') || localStorage.getItem('gavre_app_state_v2');
         if (cached) appState = normalizeState(JSON.parse(cached));
         return false;
       }
@@ -928,7 +932,7 @@
       await fetchStateFromCloud();
       document.getElementById('loadingCloudBox').classList.add('hidden');
 
-      const savedSession = localStorage.getItem(SESSION_KEY) || localStorage.getItem('gavre_logged_user_v2');
+      const savedSession = localStorage.getItem(SESSION_KEY) || localStorage.getItem('gavre_logged_user_v3') || localStorage.getItem('gavre_logged_user_v2');
       if (savedSession) {
         const parsed = JSON.parse(savedSession);
         const validUser = appState.users.find(u => u.id === parsed.id);
@@ -996,13 +1000,14 @@
       appState.users.push(adminUser);
       syncMembersWithUsers();
 
+      const fee = getPixMonthlyFee();
       const now = new Date();
       const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
       const mLabel = `${MONTH_NAMES[String(now.getMonth() + 1).padStart(2, '0')]}/${now.getFullYear()}`;
       const newMonth = {
         id: ym,
         label: mLabel,
-        defaultFee: appState.pix.defaultFee || 100,
+        defaultFee: fee,
         records: {}
       };
       ensureMonthRecords(newMonth, true);
@@ -1052,6 +1057,7 @@
       currentUser = null;
       isForcedFirstLoginPassword = false;
       localStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem('gavre_logged_user_v3');
       localStorage.removeItem('gavre_logged_user_v2');
       if (pollingInterval) clearInterval(pollingInterval);
       closeModal('changePasswordModal');
@@ -1202,7 +1208,7 @@
       showToast('✅ Senha atualizada com sucesso!');
     }
 
-    // ================= PIX =================
+    // ================= PIX E VALOR DA MENSALIDADE =================
     function renderPixBanner() {
       const keyEl = document.getElementById('pixKeyDisplay');
       const benEl = document.getElementById('pixBeneficiaryDisplay');
@@ -1210,7 +1216,7 @@
 
       keyEl.textContent = appState.pix.key || 'Chave PIX ainda não cadastrada pelo Administrador';
       benEl.textContent = appState.pix.beneficiary || '';
-      valEl.textContent = `Mensalidade: ${formatCurrency(appState.pix.defaultFee || 100)}`;
+      valEl.textContent = `Mensalidade: ${formatCurrency(getPixMonthlyFee())}`;
     }
 
     async function copyPixKey() {
@@ -1235,19 +1241,38 @@
     function openPixModal() {
       document.getElementById('inputPixKey').value = appState.pix.key || '';
       document.getElementById('inputPixBeneficiary').value = appState.pix.beneficiary || '';
-      document.getElementById('inputDefaultFee').value = appState.pix.defaultFee || 100;
+      document.getElementById('inputDefaultFee').value = getPixMonthlyFee();
       openModal('pixModal');
     }
 
     async function handleSavePix(e) {
       e.preventDefault();
+      const previousFee = getPixMonthlyFee();
+      const newFee = parseFloat(document.getElementById('inputDefaultFee').value);
+      const validFee = Number.isFinite(newFee) && newFee >= 0 ? newFee : 0;
+
       appState.pix.key = document.getElementById('inputPixKey').value.trim();
       appState.pix.beneficiary = document.getElementById('inputPixBeneficiary').value.trim();
-      appState.pix.defaultFee = parseFloat(document.getElementById('inputDefaultFee').value) || 100;
+      appState.pix.defaultFee = validFee;
+
+      // Atualiza o valor padrão dos meses e dos lançamentos pendentes que ainda usavam o valor anterior
+      appState.months.forEach(m => {
+        const oldMonthFee = Number.isFinite(Number(m.defaultFee)) ? Number(m.defaultFee) : previousFee;
+        m.defaultFee = validFee;
+        if (!m.records) m.records = {};
+        Object.keys(m.records).forEach(uid => {
+          const rec = m.records[uid];
+          if (rec && rec.status !== 'paid' && (Number(rec.amount) === oldMonthFee || Number(rec.amount) === previousFee)) {
+            rec.amount = validFee;
+          }
+        });
+      });
+
       closeModal('pixModal');
       renderPixBanner();
+      renderMembersList();
       await pushStateToCloud();
-      showToast('✅ Dados do PIX atualizados na nuvem!');
+      showToast('✅ PIX e valor da mensalidade atualizados!');
     }
 
     // ================= ABAS DE MESES =================
@@ -1286,7 +1311,7 @@
       const now = new Date();
       document.getElementById('newMonthSelect').value = String(now.getMonth() + 1).padStart(2, '0');
       document.getElementById('newYearInput').value = now.getFullYear();
-      document.getElementById('newMonthDefaultFee').value = appState.pix.defaultFee || 100;
+      document.getElementById('newMonthDefaultFee').value = getPixMonthlyFee();
       openModal('newMonthModal');
     }
 
@@ -1294,7 +1319,10 @@
       e.preventDefault();
       const month = document.getElementById('newMonthSelect').value;
       const year = document.getElementById('newYearInput').value;
-      const defaultFee = parseFloat(document.getElementById('newMonthDefaultFee').value) || 100;
+      const parsedFee = parseFloat(document.getElementById('newMonthDefaultFee').value);
+      const fee = Number.isFinite(parsedFee) && parsedFee >= 0 ? parsedFee : getPixMonthlyFee();
+      appState.pix.defaultFee = fee;
+
       const id = `${year}-${month}`;
 
       if (appState.months.some(m => m.id === id)) {
@@ -1312,7 +1340,7 @@
         .forEach(u => {
           records[u.id] = {
             status: 'pending',
-            amount: defaultFee,
+            amount: fee,
             paidDate: '',
             note: ''
           };
@@ -1321,16 +1349,17 @@
       appState.months.push({
         id,
         label: `${MONTH_NAMES[month]}/${year}`,
-        defaultFee,
+        defaultFee: fee,
         records
       });
 
       activeMonthId = id;
       closeModal('newMonthModal');
+      renderPixBanner();
       renderMonthTabs();
       renderMembersList();
       await pushStateToCloud();
-      showToast(`✅ Aba ${MONTH_NAMES[month]}/${year} criada com os sócios ativos!`);
+      showToast(`✅ Aba ${MONTH_NAMES[month]}/${year} criada com o valor do PIX!`);
     }
 
     async function deleteCurrentMonth() {
@@ -1373,9 +1402,9 @@
         document.getElementById('statTotal').textContent = '0';
         document.getElementById('statMonthLabel').textContent = 'Sem mês ativo';
         document.getElementById('statPaidCount').textContent = '0';
-        document.getElementById('statPaidAmount').textContent = 'R$ 0,00';
+        document.getElementById('statPaidAmount').textContent = formatCurrency(0);
         document.getElementById('statPendingCount').textContent = '0';
-        document.getElementById('statPendingAmount').textContent = 'R$ 0,00';
+        document.getElementById('statPendingAmount').textContent = formatCurrency(0);
         document.getElementById('statPercent').textContent = '0%';
         document.getElementById('statProgressBar').style.width = '0%';
         emptyState.classList.remove('hidden');
@@ -1532,7 +1561,7 @@
 
       const rec = monthObj.records[memberId] || {
         status: 'pending',
-        amount: monthObj.defaultFee || appState.pix.defaultFee || 100,
+        amount: getPixMonthlyFee(),
         paidDate: '',
         note: ''
       };
@@ -1663,13 +1692,13 @@
 
       syncMembersWithUsers();
 
-      // Inclui automaticamente nas abas de meses já abertos como Pendente
+      const fee = getPixMonthlyFee();
       appState.months.forEach(m => {
         if (!m.records) m.records = {};
         if (!m.records[newUserId]) {
           m.records[newUserId] = {
             status: 'pending',
-            amount: Number(m.defaultFee ?? appState.pix.defaultFee ?? 100),
+            amount: fee,
             paidDate: '',
             note: ''
           };
@@ -1680,7 +1709,7 @@
       renderUsersList();
       renderMembersList();
       await pushStateToCloud();
-      showToast('✅ Sócio cadastrado e incluído automaticamente nas mensalidades!');
+      showToast('✅ Sócio cadastrado e incluído automaticamente no valor do PIX!');
     }
 
     async function toggleUserActive(userId) {
@@ -1692,20 +1721,19 @@
       target.isActive = nextActive;
 
       if (nextActive) {
-        // Ao reativar, garante presença nos meses abertos como Pendente caso ainda não exista
+        const fee = getPixMonthlyFee();
         appState.months.forEach(m => {
           if (!m.records) m.records = {};
           if (!m.records[userId]) {
             m.records[userId] = {
               status: 'pending',
-              amount: Number(m.defaultFee ?? appState.pix.defaultFee ?? 100),
+              amount: fee,
               paidDate: '',
               note: ''
             };
           }
         });
       } else {
-        // Ao desativar, remove pendências em aberto dos meses para não entrar nos próximos meses nem inflar pendentes
         appState.months.forEach(m => {
           if (m.records && m.records[userId] && m.records[userId].status !== 'paid') {
             delete m.records[userId];
