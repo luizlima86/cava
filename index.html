@@ -399,6 +399,11 @@
                 class="px-3 py-2 rounded-xl text-xs font-black border-2 border-[#111111] bg-white text-[#111111]">
                 ⏳ Pendentes
               </button>
+              <button onclick="exportPaymentControlImage()" title="Baixar imagem PNG do controle de pagamento"
+                class="px-3.5 py-2 rounded-xl text-xs font-black border-2 border-[#111111] gavre-bg-yellow text-[#111111] hover:opacity-90 active:translate-y-0.5 flex items-center gap-1.5">
+                <span>🖼️</span>
+                <span>Exportar Imagem</span>
+              </button>
             </div>
           </div>
 
@@ -759,8 +764,8 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlxZHV6a2l5YmNsZ3NycXBubGFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMDI1ODAsImV4cCI6MjExMTc3ODU4MH0._FZo-QziwtSgy2exol9P6phE7YuG5vB_9k-7oejwDis';
     const TABLE_NAME = 'cava_kv';
     const STATE_ROW_ID = 'cava_main_state';
-    const LOCAL_BACKUP_KEY = 'gavre_app_state_v6';
-    const SESSION_KEY = 'gavre_logged_user_v6';
+    const LOCAL_BACKUP_KEY = 'gavre_app_state_v7';
+    const SESSION_KEY = 'gavre_logged_user_v7';
 
     const MONTH_NAMES = {
       '01': 'Janeiro', '02': 'Fevereiro', '03': 'Março', '04': 'Abril',
@@ -914,7 +919,7 @@
     }
 
     function clearLegacyLocalCaches() {
-      ['gavre_app_state_v2', 'gavre_app_state_v3', 'gavre_app_state_v4', 'gavre_app_state_v5'].forEach(k => {
+      ['gavre_app_state_v2', 'gavre_app_state_v3', 'gavre_app_state_v4', 'gavre_app_state_v5', 'gavre_app_state_v6'].forEach(k => {
         try { localStorage.removeItem(k); } catch {}
       });
     }
@@ -1018,7 +1023,7 @@
       await fetchStateFromCloud();
       document.getElementById('loadingCloudBox').classList.add('hidden');
 
-      const savedSession = localStorage.getItem(SESSION_KEY) || localStorage.getItem('gavre_logged_user_v5') || localStorage.getItem('gavre_logged_user_v4') || localStorage.getItem('gavre_logged_user_v3') || localStorage.getItem('gavre_logged_user_v2');
+      const savedSession = localStorage.getItem(SESSION_KEY) || localStorage.getItem('gavre_logged_user_v6') || localStorage.getItem('gavre_logged_user_v5') || localStorage.getItem('gavre_logged_user_v4') || localStorage.getItem('gavre_logged_user_v3') || localStorage.getItem('gavre_logged_user_v2');
       if (savedSession) {
         const parsed = JSON.parse(savedSession);
         const validUser = appState.users.find(u => u.id === parsed.id);
@@ -1146,7 +1151,7 @@
       currentUser = null;
       isForcedFirstLoginPassword = false;
       localStorage.removeItem(SESSION_KEY);
-      ['gavre_logged_user_v5', 'gavre_logged_user_v4', 'gavre_logged_user_v3', 'gavre_logged_user_v2'].forEach(k => {
+      ['gavre_logged_user_v6', 'gavre_logged_user_v5', 'gavre_logged_user_v4', 'gavre_logged_user_v3', 'gavre_logged_user_v2'].forEach(k => {
         try { localStorage.removeItem(k); } catch {}
       });
       if (pollingInterval) clearInterval(pollingInterval);
@@ -1478,6 +1483,30 @@
       renderMembersList();
     }
 
+    function getFilteredMonthEntries(monthObj) {
+      ensureMonthRecords(monthObj, true);
+      const entries = appState.users
+        .filter(u => monthObj.records[u.id] !== undefined)
+        .map(u => ({
+          user: u,
+          rec: monthObj.records[u.id]
+        }));
+
+      const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      return entries
+        .filter(({ user, rec }) => {
+          if (currentFilter !== 'all' && rec.status !== currentFilter) return false;
+          if (query) {
+            const matchName = (user.name || '').toLowerCase().includes(query);
+            const matchBra = (user.bra || '').toLowerCase().includes(query);
+            const matchEmail = (user.email || '').toLowerCase().includes(query);
+            if (!matchName && !matchBra && !matchEmail) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => a.user.name.localeCompare(b.user.name));
+    }
+
     function renderMembersList() {
       const mobileContainer = document.getElementById('membersMobileList');
       const desktopTable = document.getElementById('membersDesktopTable');
@@ -1534,19 +1563,7 @@
       document.getElementById('statPercent').textContent = `${percent}%`;
       document.getElementById('statProgressBar').style.width = `${percent}%`;
 
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filtered = monthEntries
-        .filter(({ user, rec }) => {
-          if (currentFilter !== 'all' && rec.status !== currentFilter) return false;
-          if (query) {
-            const matchName = (user.name || '').toLowerCase().includes(query);
-            const matchBra = (user.bra || '').toLowerCase().includes(query);
-            const matchEmail = (user.email || '').toLowerCase().includes(query);
-            if (!matchName && !matchBra && !matchEmail) return false;
-          }
-          return true;
-        })
-        .sort((a, b) => a.user.name.localeCompare(b.user.name));
+      const filtered = getFilteredMonthEntries(monthObj);
 
       if (filtered.length === 0) {
         emptyState.classList.remove('hidden');
@@ -1620,6 +1637,227 @@
         `;
         desktopTable.appendChild(tr);
       });
+    }
+
+    // ================= EXPORTAR IMAGEM DO CONTROLE DE PAGAMENTO =================
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function exportPaymentControlImage() {
+      const monthObj = appState.months.find(m => m.id === activeMonthId);
+      if (!monthObj) {
+        showToast('⚠️ Selecione ou abra um mês para exportar a imagem.');
+        return;
+      }
+
+      const rows = getFilteredMonthEntries(monthObj);
+      let paidCount = 0;
+      let paidAmount = 0;
+      let pendingCount = 0;
+      let pendingAmount = 0;
+
+      rows.forEach(({ rec }) => {
+        if (rec.status === 'paid') {
+          paidCount++;
+          paidAmount += Number(rec.amount) || 0;
+        } else {
+          pendingCount++;
+          pendingAmount += Number(rec.amount) || 0;
+        }
+      });
+
+      const width = 960;
+      const rowHeight = 58;
+      const headerBlockH = 290;
+      const footerBlockH = 74;
+      const listAreaH = Math.max(120, rows.length * rowHeight + 24);
+      const totalHeight = headerBlockH + listAreaH + footerBlockH;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = totalHeight;
+      const ctx = canvas.getContext('2d');
+
+      // Fundo geral
+      ctx.fillStyle = '#F4F4F5';
+      ctx.fillRect(0, 0, width, totalHeight);
+
+      // Faixa superior preta + amarela GAVRe
+      ctx.fillStyle = '#111111';
+      ctx.fillRect(0, 0, width, 112);
+      ctx.fillStyle = '#F8D300';
+      ctx.fillRect(0, 112, width, 8);
+
+      // Emblema circular GAVRe no canvas
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(72, 56, 34, 0, Math.PI * 2);
+      ctx.fillStyle = '#F8D300';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.stroke();
+
+      ctx.fillStyle = '#111111';
+      ctx.font = '900 13px Inter, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('GAVRe', 72, 57);
+      ctx.restore();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#F8D300';
+      ctx.font = '900 24px Inter, Arial, sans-serif';
+      ctx.fillText(`CONTROLE DE MENSALIDADES • ${monthObj.label.toUpperCase()}`, 122, 46);
+
+      ctx.fillStyle = '#E4E4E7';
+      ctx.font = '600 14px Inter, Arial, sans-serif';
+      ctx.fillText('Grupo de Aeromodelismo de Volta Redonda - RJ', 122, 74);
+
+      const filterLabel = currentFilter === 'paid' ? 'Pagos' : currentFilter === 'pending' ? 'Pendentes' : 'Todos';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 12px Inter, Arial, sans-serif';
+      ctx.fillText(`Mensalidade PIX: ${formatCurrency(getPixMonthlyFee())}  •  Filtro: ${filterLabel}`, 122, 96);
+
+      // Cartões de resumo
+      const cardY = 138;
+      const cardW = 286;
+      const cardH = 82;
+      const gap = 21;
+
+      const cards = [
+        { x: 32, bg: '#FFFFFF', title: 'TOTAL EXIBIDO', main: `${rows.length} sócio(s)`, sub: monthObj.label, color: '#111111' },
+        { x: 32 + cardW + gap, bg: '#ECFDF5', title: 'PAGOS / ARRECADADO', main: `${paidCount} pago(s)`, sub: formatCurrency(paidAmount), color: '#047857' },
+        { x: 32 + (cardW + gap) * 2, bg: '#FFFBEB', title: 'PENDENTES / A RECEBER', main: `${pendingCount} pendente(s)`, sub: formatCurrency(pendingAmount), color: '#B45309' }
+      ];
+
+      cards.forEach(c => {
+        roundRectPath(ctx, c.x, cardY, cardW, cardH, 14);
+        ctx.fillStyle = c.bg;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#111111';
+        ctx.stroke();
+
+        ctx.fillStyle = '#52525B';
+        ctx.font = '800 11px Inter, Arial, sans-serif';
+        ctx.fillText(c.title, c.x + 16, cardY + 23);
+
+        ctx.fillStyle = c.color;
+        ctx.font = '900 20px Inter, Arial, sans-serif';
+        ctx.fillText(c.main, c.x + 16, cardY + 49);
+
+        ctx.fillStyle = '#27272A';
+        ctx.font = '700 12px Inter, Arial, sans-serif';
+        ctx.fillText(c.sub, c.x + 16, cardY + 70);
+      });
+
+      // Faixa PIX resumida
+      const pixY = 234;
+      roundRectPath(ctx, 32, pixY, width - 64, 42, 10);
+      ctx.fillStyle = '#F8D300';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#111111';
+      ctx.stroke();
+
+      ctx.fillStyle = '#111111';
+      ctx.font = '800 13px Inter, Arial, sans-serif';
+      const pixText = appState.pix.key
+        ? `PIX: ${appState.pix.key}${appState.pix.beneficiary ? ` (${appState.pix.beneficiary})` : ''}`
+        : 'PIX: não cadastrado';
+      ctx.fillText(pixText, 48, pixY + 26);
+
+      // Container da tabela de sócios
+      const tableX = 32;
+      const tableY = headerBlockH;
+      const tableW = width - 64;
+      roundRectPath(ctx, tableX, tableY, tableW, listAreaH, 16);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#111111';
+      ctx.stroke();
+
+      if (rows.length === 0) {
+        ctx.fillStyle = '#71717A';
+        ctx.font = '700 15px Inter, Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Nenhum lançamento encontrado para este filtro.', width / 2, tableY + listAreaH / 2 + 5);
+        ctx.textAlign = 'left';
+      } else {
+        rows.forEach(({ user, rec }, idx) => {
+          const yTop = tableY + 12 + idx * rowHeight;
+          const isPaid = rec.status === 'paid';
+          const dateStr = rec.paidDate ? rec.paidDate.split('-').reverse().join('/') : '';
+
+          if (idx > 0) {
+            ctx.beginPath();
+            ctx.moveTo(tableX + 18, yTop - 4);
+            ctx.lineTo(tableX + tableW - 18, yTop - 4);
+            ctx.strokeStyle = '#E4E4E7';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+
+          // Nome e BRA
+          ctx.fillStyle = '#111111';
+          ctx.font = '800 15px Inter, Arial, sans-serif';
+          ctx.fillText(user.name || 'Sócio', tableX + 22, yTop + 22);
+
+          const subInfo = [user.bra, rec.note].filter(Boolean).join(' • ');
+          ctx.fillStyle = '#71717A';
+          ctx.font = '600 12px Inter, Arial, sans-serif';
+          ctx.fillText(subInfo || (isPaid && dateStr ? `Pago em ${dateStr}` : 'Mensalidade'), tableX + 22, yTop + 40);
+
+          // Valor
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#111111';
+          ctx.font = '800 15px Inter, Arial, sans-serif';
+          ctx.fillText(formatCurrency(rec.amount), tableX + tableW - 165, yTop + 28);
+
+          // Badge de status
+          const badgeW = 128;
+          const badgeH = 30;
+          const badgeX = tableX + tableW - badgeW - 20;
+          const badgeY = yTop + 11;
+          roundRectPath(ctx, badgeX, badgeY, badgeW, badgeH, 8);
+          ctx.fillStyle = isPaid ? '#059669' : '#F8D300';
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#111111';
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = isPaid ? '#FFFFFF' : '#111111';
+          ctx.font = '900 12px Inter, Arial, sans-serif';
+          ctx.fillText(isPaid ? '✅ PAGO' : '⏳ PENDENTE', badgeX + badgeW / 2, badgeY + 19);
+          ctx.textAlign = 'left';
+        });
+      }
+
+      // Rodapé com data/hora de emissão
+      const nowStr = new Date().toLocaleString('pt-BR');
+      ctx.fillStyle = '#52525B';
+      ctx.font = '700 12px Inter, Arial, sans-serif';
+      ctx.fillText(`Gerado em ${nowStr} • GAVRe Controle de Mensalidades`, 32, totalHeight - 28);
+
+      const safeSlug = String(monthObj.label || 'mes').replace(/[^a-zA-Z0-9_-]+/g, '-');
+      const link = document.createElement('a');
+      link.download = `GAVRe-Mensalidades-${safeSlug}.png`;
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('🖼️ Imagem do controle de pagamento exportada!');
     }
 
     async function toggleQuickPayment(memberId) {
