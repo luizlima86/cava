@@ -281,7 +281,7 @@
             </button>
             <button id="navUsuariosBtn" onclick="switchMainView('usuarios')"
               class="hidden px-3.5 py-1.5 rounded-lg text-xs font-black uppercase tracking-wide transition text-zinc-300 hover:text-white">
-              👥 Administradores e Usuários
+              👥 Sócios e Usuários
             </button>
           </div>
 
@@ -344,7 +344,7 @@
         <!-- RESUMO FINANCEIRO DO MÊS SELECIONADO -->
         <section id="monthSummarySection" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div class="bg-white border-2 border-[#111111] rounded-2xl p-3.5 gavre-shadow-sm">
-            <span class="text-[11px] font-extrabold uppercase text-zinc-500">Total de Sócios</span>
+            <span class="text-[11px] font-extrabold uppercase text-zinc-500">Sócios no Mês</span>
             <p id="statTotal" class="text-2xl font-black text-[#111111] mt-1">0</p>
             <span id="statMonthLabel" class="text-[11px] font-bold text-zinc-600">—</span>
           </div>
@@ -376,12 +376,12 @@
           </div>
         </section>
 
-        <!-- FILTROS, BUSCA E ADICIONAR SÓCIO -->
+        <!-- FILTROS E BUSCA -->
         <section class="bg-white border-2 border-[#111111] rounded-2xl p-4 gavre-shadow-sm space-y-3">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div class="relative flex-1">
               <input type="text" id="searchInput" oninput="renderMembersList()"
-                placeholder="Buscar sócio por nome, apelido ou BRA..."
+                placeholder="Buscar sócio por nome, BRA ou e-mail..."
                 class="w-full pl-9 pr-4 py-2.5 rounded-xl border-2 border-[#111111] text-sm font-semibold focus:outline-none focus:bg-[#FFFDF0]" />
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 text-sm">🔍</span>
             </div>
@@ -399,17 +399,12 @@
                 class="px-3 py-2 rounded-xl text-xs font-black border-2 border-[#111111] bg-white text-[#111111]">
                 ⏳ Pendentes
               </button>
-
-              <button id="btnAddMember" onclick="openMemberModal()"
-                class="hidden gavre-bg-yellow text-[#111111] border-2 border-[#111111] px-3.5 py-2 rounded-xl text-xs font-black uppercase gavre-shadow-sm active:translate-y-0.5 ml-auto sm:ml-2">
-                + Novo Sócio
-              </button>
             </div>
           </div>
 
           <div id="viewerNotice" class="hidden bg-zinc-100 border border-zinc-300 rounded-xl px-3 py-2 text-xs font-semibold text-zinc-700 flex items-center gap-2">
             <span>👁️</span>
-            <span>Você está conectado como <strong>Visualizador (Somente Leitura)</strong>. Apenas Administradores podem dar baixa ou cadastrar sócios.</span>
+            <span>Você está conectado como <strong>Visualizador (Somente Leitura)</strong>. Apenas Administradores podem dar baixa ou editar lançamentos.</span>
           </div>
 
           <div id="membersMobileList" class="grid grid-cols-1 gap-3 md:hidden"></div>
@@ -419,7 +414,7 @@
               <thead>
                 <tr class="border-b-2 border-[#111111] text-[11px] font-black uppercase text-zinc-600">
                   <th class="py-3 px-3">Sócio / Piloto</th>
-                  <th class="py-3 px-3">BRA / Registro</th>
+                  <th class="py-3 px-3">Perfil / BRA</th>
                   <th class="py-3 px-3">Valor</th>
                   <th class="py-3 px-3">Status</th>
                   <th class="py-3 px-3">Data / Obs.</th>
@@ -436,17 +431,17 @@
         </section>
       </div>
 
-      <!-- ================= ABA 2: ADMINISTRADORES E USUÁRIOS (SOMENTE ADMIN) ================= -->
+      <!-- ================= ABA 2: SÓCIOS E USUÁRIOS (SOMENTE ADMIN) ================= -->
       <div id="viewUsuarios" class="hidden space-y-5">
         <section class="bg-white border-2 border-[#111111] rounded-2xl p-4 sm:p-6 gavre-shadow">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b-2 border-[#111111]">
             <div>
-              <h2 class="text-lg font-black text-[#111111]">Controle de Acesso ao Sistema</h2>
-              <p class="text-xs text-zinc-600 font-medium">Cadastre Administradores e Visualizadores. Novos usuários cadastram a senha definitiva no primeiro login.</p>
+              <h2 class="text-lg font-black text-[#111111]">Sócios e Usuários do Sistema</h2>
+              <p class="text-xs text-zinc-600 font-medium">Todos os usuários são sócios pagadores. Sócios ativos entram automaticamente nos meses abertos e nos novos meses.</p>
             </div>
             <button onclick="openUserModal()"
               class="gavre-bg-black text-[#F8D300] font-black text-xs uppercase tracking-wider px-4 py-3 rounded-xl active:translate-y-0.5 shrink-0">
-              + Cadastrar Usuário / Admin
+              + Cadastrar Sócio / Usuário
             </button>
           </div>
 
@@ -495,7 +490,7 @@
             class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-bold text-sm" />
         </div>
         <p class="text-xs text-zinc-600 bg-zinc-100 p-2.5 rounded-xl">
-          Todos os sócios já cadastrados no grupo serão importados automaticamente para este novo mês com status <strong>Pendente</strong>.
+          Todos os <strong>sócios ativos</strong> (Administradores e Visualizadores) serão incluídos automaticamente com status <strong>Pendente</strong>.
         </p>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('newMonthModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-600">Cancelar</button>
@@ -505,23 +500,23 @@
     </div>
   </div>
 
-  <!-- ================= MODAL: CADASTRAR / EDITAR SÓCIO E PAGAMENTO ================= -->
+  <!-- ================= MODAL: EDITAR LANÇAMENTO DO SÓCIO NO MÊS ================= -->
   <div id="memberModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
     <div class="bg-white border-2 border-[#111111] rounded-2xl max-w-md w-full p-5 gavre-shadow space-y-4">
       <div class="flex items-center justify-between border-b pb-3">
-        <h3 id="memberModalTitle" class="font-black text-base text-[#111111]">Cadastrar Sócio</h3>
+        <h3 id="memberModalTitle" class="font-black text-base text-[#111111]">Editar Pagamento do Sócio</h3>
         <button onclick="closeModal('memberModal')" class="text-zinc-500 font-black text-lg">✕</button>
       </div>
       <form onsubmit="handleSaveMember(event)" class="space-y-3.5">
         <input type="hidden" id="editMemberId" />
         <div>
-          <label class="block text-xs font-extrabold uppercase mb-1">Nome do Sócio / Piloto</label>
-          <input type="text" id="memberName" required placeholder="Nome completo ou apelido"
-            class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
+          <label class="block text-xs font-extrabold uppercase mb-1">Sócio / Piloto</label>
+          <input type="text" id="memberName" readonly
+            class="w-full px-3 py-2.5 rounded-xl border-2 border-zinc-300 bg-zinc-100 font-bold text-sm text-zinc-700" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-extrabold uppercase mb-1">BRA / Telefone</label>
+            <label class="block text-xs font-extrabold uppercase mb-1">BRA (Opcional)</label>
             <input type="text" id="memberBra" placeholder="Ex: BRA-1234"
               class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
           </div>
@@ -550,14 +545,9 @@
           <input type="text" id="memberNote" placeholder="Ex: Pago via PIX, Isento, Acordo..."
             class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
         </div>
-        <div class="flex items-center justify-between pt-2">
-          <button type="button" id="btnDeleteMember" onclick="deleteMemberFromModal()" class="hidden text-xs font-extrabold text-red-600 hover:underline">
-            🗑️ Excluir Sócio
-          </button>
-          <div class="flex items-center gap-2 ml-auto">
-            <button type="button" onclick="closeModal('memberModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-600">Cancelar</button>
-            <button type="submit" class="gavre-bg-black text-[#F8D300] px-5 py-2.5 rounded-xl text-xs font-black uppercase">Salvar</button>
-          </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('memberModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-600">Cancelar</button>
+          <button type="submit" class="gavre-bg-black text-[#F8D300] px-5 py-2.5 rounded-xl text-xs font-black uppercase">Salvar</button>
         </div>
       </form>
     </div>
@@ -594,16 +584,16 @@
     </div>
   </div>
 
-  <!-- ================= MODAL: CADASTRAR USUÁRIO / ADMINISTRADOR ================= -->
+  <!-- ================= MODAL: CADASTRAR SÓCIO / USUÁRIO ================= -->
   <div id="userModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
     <div class="bg-white border-2 border-[#111111] rounded-2xl max-w-md w-full p-5 gavre-shadow space-y-4">
       <div class="flex items-center justify-between border-b pb-3">
-        <h3 class="font-black text-base text-[#111111]">Novo Usuário do Sistema</h3>
+        <h3 class="font-black text-base text-[#111111]">Novo Sócio / Usuário do Sistema</h3>
         <button onclick="closeModal('userModal')" class="text-zinc-500 font-black text-lg">✕</button>
       </div>
       <form onsubmit="handleCreateUser(event)" class="space-y-3.5">
         <div>
-          <label class="block text-xs font-extrabold uppercase mb-1">Nome</label>
+          <label class="block text-xs font-extrabold uppercase mb-1">Nome Completo do Sócio</label>
           <input type="text" id="newUserName" required placeholder="Ex: João Mendes"
             class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
         </div>
@@ -613,21 +603,26 @@
             class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
         </div>
         <div>
+          <label class="block text-xs font-extrabold uppercase mb-1">BRA (Opcional)</label>
+          <input type="text" id="newUserBra" placeholder="Ex: BRA-5678"
+            class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
+        </div>
+        <div>
           <label class="block text-xs font-extrabold uppercase mb-1">Senha Inicial / Temporária</label>
           <input type="password" id="newUserPassword" required minlength="4" placeholder="Senha para primeiro login"
             class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
-          <p class="text-[11px] text-zinc-600 mt-1">Ao entrar pela primeira vez, o usuário será solicitado a cadastrar sua senha nova.</p>
+          <p class="text-[11px] text-zinc-600 mt-1">Ao entrar pela primeira vez, o usuário cadastrará uma senha nova.</p>
         </div>
         <div>
-          <label class="block text-xs font-extrabold uppercase mb-1">Nível de Permissão</label>
+          <label class="block text-xs font-extrabold uppercase mb-1">Nível de Permissão (Ambos são Sócios Pagadores)</label>
           <select id="newUserRole" class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-bold text-sm">
-            <option value="viewer">👁️ Visualizador (Apenas consulta pagamentos e copia PIX)</option>
-            <option value="admin">🛡️ Administrador (Pode cadastrar, dar baixa e gerenciar)</option>
+            <option value="viewer">👁️ Visualizador (Sócio pagador • Consulta e copia PIX)</option>
+            <option value="admin">🛡️ Administrador (Sócio pagador • Gerencia mensalidades e usuários)</option>
           </select>
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('userModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-600">Cancelar</button>
-          <button type="submit" class="gavre-bg-black text-[#F8D300] px-5 py-2.5 rounded-xl text-xs font-black uppercase">Cadastrar Acesso</button>
+          <button type="submit" class="gavre-bg-black text-[#F8D300] px-5 py-2.5 rounded-xl text-xs font-black uppercase">Cadastrar Sócio</button>
         </div>
       </form>
     </div>
@@ -720,8 +715,8 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlxZHV6a2l5YmNsZ3NycXBubGFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMDI1ODAsImV4cCI6MjExMTc3ODU4MH0._FZo-QziwtSgy2exol9P6phE7YuG5vB_9k-7oejwDis';
     const TABLE_NAME = 'cava_kv';
     const STATE_ROW_ID = 'cava_main_state';
-    const LOCAL_BACKUP_KEY = 'gavre_app_state_v2';
-    const SESSION_KEY = 'gavre_logged_user_v2';
+    const LOCAL_BACKUP_KEY = 'gavre_app_state_v3';
+    const SESSION_KEY = 'gavre_logged_user_v3';
 
     const MONTH_NAMES = {
       '01': 'Janeiro', '02': 'Fevereiro', '03': 'Março', '04': 'Abril',
@@ -755,6 +750,117 @@
       };
     }
 
+    function isMemberActive(userObj) {
+      return userObj && userObj.isActive !== false;
+    }
+
+    function syncMembersWithUsers() {
+      const existingMembersById = new Map((appState.members || []).map(m => [m.id, m]));
+      const syncedMembers = [];
+
+      appState.users.forEach(u => {
+        const prev = existingMembersById.get(u.id);
+        const memberId = u.id;
+        syncedMembers.push({
+          id: memberId,
+          name: u.name,
+          bra: u.bra !== undefined ? u.bra : (prev?.bra || '')
+        });
+      });
+
+      // Preserva eventuais sócios legados que não correspondam a um usuário existente
+      appState.members.forEach(m => {
+        if (!appState.users.some(u => u.id === m.id)) {
+          syncedMembers.push(m);
+        }
+      });
+
+      appState.members = syncedMembers;
+    }
+
+    function ensureMonthRecords(monthObj, onlyActiveForNewEntries = false) {
+      if (!monthObj) return;
+      if (!monthObj.records) monthObj.records = {};
+
+      appState.users.forEach(u => {
+        const active = isMemberActive(u);
+        if (monthObj.records[u.id]) {
+          // Se o sócio foi desativado e ainda não pagou no mês, remove da cobrança do mês
+          if (!active && monthObj.records[u.id].status !== 'paid') {
+            delete monthObj.records[u.id];
+          }
+        } else {
+          if (!onlyActiveForNewEntries || active) {
+            monthObj.records[u.id] = {
+              status: 'pending',
+              amount: Number(monthObj.defaultFee ?? appState.pix.defaultFee ?? 100),
+              paidDate: '',
+              note: ''
+            };
+          }
+        }
+      });
+    }
+
+    function normalizeState(raw) {
+      const users = Array.isArray(raw.users)
+        ? raw.users.map(u => ({
+            ...u,
+            bra: u.bra || '',
+            isActive: u.isActive !== false,
+            mustChangePassword: Boolean(u.mustChangePassword)
+          }))
+        : [];
+
+      const members = Array.isArray(raw.members) ? raw.members : [];
+      const months = Array.isArray(raw.months) ? raw.months : [];
+
+      const normalized = {
+        users,
+        members,
+        months,
+        pix: {
+          key: raw.pix?.key || '',
+          beneficiary: raw.pix?.beneficiary || 'Grupo de Aeromodelismo de Volta Redonda - GAVRe',
+          defaultFee: Number(raw.pix?.defaultFee) || 100
+        }
+      };
+
+      // Migra sócios antigos que não tinham conta de usuário ainda, se houver
+      normalized.members.forEach(m => {
+        if (!normalized.users.some(u => u.id === m.id)) {
+          const slugBase = (m.name || 'socio')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9]/g, '');
+          normalized.users.push({
+            id: m.id,
+            name: m.name,
+            email: `${slugBase || m.id}@gavre.local`,
+            bra: m.bra || '',
+            password: 'gavre',
+            role: 'viewer',
+            isActive: true,
+            mustChangePassword: true
+          });
+        } else {
+          const linkedUser = normalized.users.find(u => u.id === m.id);
+          if (linkedUser && !linkedUser.bra && m.bra) {
+            linkedUser.bra = m.bra;
+          }
+        }
+      });
+
+      const oldAppState = appState;
+      appState = normalized;
+      syncMembersWithUsers();
+      appState.months.forEach(m => ensureMonthRecords(m, false));
+      const result = appState;
+      appState = oldAppState;
+      return result;
+    }
+
     async function fetchStateFromCloud() {
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${STATE_ROW_ID}&select=payload`, {
@@ -769,7 +875,7 @@
           setSyncStatus(true);
           return true;
         }
-        const cached = localStorage.getItem(LOCAL_BACKUP_KEY);
+        const cached = localStorage.getItem(LOCAL_BACKUP_KEY) || localStorage.getItem('gavre_app_state_v2');
         if (cached) {
           appState = normalizeState(JSON.parse(cached));
           if (appState.users.length > 0) {
@@ -781,13 +887,14 @@
       } catch (err) {
         console.error('Erro ao ler Supabase:', err);
         setSyncStatus(false);
-        const cached = localStorage.getItem(LOCAL_BACKUP_KEY);
+        const cached = localStorage.getItem(LOCAL_BACKUP_KEY) || localStorage.getItem('gavre_app_state_v2');
         if (cached) appState = normalizeState(JSON.parse(cached));
         return false;
       }
     }
 
     async function pushStateToCloud() {
+      syncMembersWithUsers();
       localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(appState));
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, {
@@ -809,24 +916,6 @@
       }
     }
 
-    function normalizeState(raw) {
-      return {
-        users: Array.isArray(raw.users)
-          ? raw.users.map(u => ({
-              ...u,
-              mustChangePassword: Boolean(u.mustChangePassword)
-            }))
-          : [],
-        members: Array.isArray(raw.members) ? raw.members : [],
-        months: Array.isArray(raw.months) ? raw.months : [],
-        pix: {
-          key: raw.pix?.key || '',
-          beneficiary: raw.pix?.beneficiary || 'Grupo de Aeromodelismo de Volta Redonda - GAVRe',
-          defaultFee: Number(raw.pix?.defaultFee) || 100
-        }
-      };
-    }
-
     function setSyncStatus(online) {
       const dot = document.getElementById('syncIndicator');
       if (!dot) return;
@@ -839,11 +928,11 @@
       await fetchStateFromCloud();
       document.getElementById('loadingCloudBox').classList.add('hidden');
 
-      const savedSession = localStorage.getItem(SESSION_KEY);
+      const savedSession = localStorage.getItem(SESSION_KEY) || localStorage.getItem('gavre_logged_user_v2');
       if (savedSession) {
         const parsed = JSON.parse(savedSession);
         const validUser = appState.users.find(u => u.id === parsed.id);
-        if (validUser) {
+        if (validUser && isMemberActive(validUser)) {
           currentUser = validUser;
           enterApp();
           startAutoSync();
@@ -866,7 +955,7 @@
         await fetchStateFromCloud();
         if (JSON.stringify(appState) !== before) {
           const updatedMe = appState.users.find(u => u.id === currentUser.id);
-          if (!updatedMe) {
+          if (!updatedMe || !isMemberActive(updatedMe)) {
             logout();
             return;
           }
@@ -897,22 +986,27 @@
         id: 'usr_' + Date.now(),
         name,
         email,
+        bra: '',
         password,
         role: 'admin',
+        isActive: true,
         mustChangePassword: false
       };
 
       appState.users.push(adminUser);
+      syncMembersWithUsers();
 
       const now = new Date();
       const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
       const mLabel = `${MONTH_NAMES[String(now.getMonth() + 1).padStart(2, '0')]}/${now.getFullYear()}`;
-      appState.months.push({
+      const newMonth = {
         id: ym,
         label: mLabel,
         defaultFee: appState.pix.defaultFee || 100,
         records: {}
-      });
+      };
+      ensureMonthRecords(newMonth, true);
+      appState.months.push(newMonth);
 
       await pushStateToCloud();
       currentUser = adminUser;
@@ -937,6 +1031,12 @@
         return;
       }
 
+      if (!isMemberActive(found)) {
+        errBox.textContent = 'Seu cadastro de sócio/usuário está desativado. Procure um Administrador.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
       errBox.classList.add('hidden');
       currentUser = found;
       localStorage.setItem(SESSION_KEY, JSON.stringify(found));
@@ -952,6 +1052,7 @@
       currentUser = null;
       isForcedFirstLoginPassword = false;
       localStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem('gavre_logged_user_v2');
       if (pollingInterval) clearInterval(pollingInterval);
       closeModal('changePasswordModal');
       document.getElementById('appScreen').classList.add('hidden');
@@ -982,12 +1083,13 @@
     function renderAll() {
       if (!currentUser) return;
 
+      syncMembersWithUsers();
       document.getElementById('headerUserName').textContent = currentUser.name;
       const roleText = isAdmin() ? 'Administrador' : 'Visualizador';
       document.getElementById('headerUserRole').textContent = roleText;
       document.getElementById('mobileUserRole').textContent = roleText;
 
-      const adminOnlyIds = ['navUsuariosBtn', 'btnConfigPix', 'btnNewMonth', 'btnAddMember', 'thActions', 'btnDeleteMonth'];
+      const adminOnlyIds = ['navUsuariosBtn', 'btnConfigPix', 'btnNewMonth', 'thActions', 'btnDeleteMonth'];
       adminOnlyIds.forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -1205,14 +1307,16 @@
       }
 
       const records = {};
-      appState.members.forEach(mem => {
-        records[mem.id] = {
-          status: 'pending',
-          amount: defaultFee,
-          paidDate: '',
-          note: ''
-        };
-      });
+      appState.users
+        .filter(u => isMemberActive(u))
+        .forEach(u => {
+          records[u.id] = {
+            status: 'pending',
+            amount: defaultFee,
+            paidDate: '',
+            note: ''
+          };
+        });
 
       appState.months.push({
         id,
@@ -1226,7 +1330,7 @@
       renderMonthTabs();
       renderMembersList();
       await pushStateToCloud();
-      showToast(`✅ Aba ${MONTH_NAMES[month]}/${year} criada!`);
+      showToast(`✅ Aba ${MONTH_NAMES[month]}/${year} criada com os sócios ativos!`);
     }
 
     async function deleteCurrentMonth() {
@@ -1278,25 +1382,22 @@
         return;
       }
 
-      appState.members.forEach(mem => {
-        if (!monthObj.records[mem.id]) {
-          monthObj.records[mem.id] = {
-            status: 'pending',
-            amount: monthObj.defaultFee || appState.pix.defaultFee || 100,
-            paidDate: '',
-            note: ''
-          };
-        }
-      });
+      ensureMonthRecords(monthObj, true);
 
-      let total = appState.members.length;
+      const monthEntries = appState.users
+        .filter(u => monthObj.records[u.id] !== undefined)
+        .map(u => ({
+          user: u,
+          rec: monthObj.records[u.id]
+        }));
+
+      let total = monthEntries.length;
       let paidCount = 0;
       let paidAmount = 0;
       let pendingCount = 0;
       let pendingAmount = 0;
 
-      appState.members.forEach(mem => {
-        const rec = monthObj.records[mem.id];
+      monthEntries.forEach(({ rec }) => {
         if (rec.status === 'paid') {
           paidCount++;
           paidAmount += Number(rec.amount) || 0;
@@ -1317,18 +1418,18 @@
       document.getElementById('statProgressBar').style.width = `${percent}%`;
 
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filtered = appState.members
-        .filter(mem => {
-          const rec = monthObj.records[mem.id];
+      const filtered = monthEntries
+        .filter(({ user, rec }) => {
           if (currentFilter !== 'all' && rec.status !== currentFilter) return false;
           if (query) {
-            const matchName = mem.name.toLowerCase().includes(query);
-            const matchBra = (mem.bra || '').toLowerCase().includes(query);
-            if (!matchName && !matchBra) return false;
+            const matchName = (user.name || '').toLowerCase().includes(query);
+            const matchBra = (user.bra || '').toLowerCase().includes(query);
+            const matchEmail = (user.email || '').toLowerCase().includes(query);
+            if (!matchName && !matchBra && !matchEmail) return false;
           }
           return true;
         })
-        .sort((a, b) => a.name.localeCompare(b.name));
+        .sort((a, b) => a.user.name.localeCompare(b.user.name));
 
       if (filtered.length === 0) {
         emptyState.classList.remove('hidden');
@@ -1336,18 +1437,21 @@
       }
       emptyState.classList.add('hidden');
 
-      filtered.forEach(mem => {
-        const rec = monthObj.records[mem.id];
+      filtered.forEach(({ user, rec }) => {
         const isPaid = rec.status === 'paid';
         const formattedDate = rec.paidDate ? rec.paidDate.split('-').reverse().join('/') : '—';
+        const roleTag = user.role === 'admin' ? 'Admin' : 'Visualizador';
+        const metaParts = [roleTag];
+        if (user.bra) metaParts.push(user.bra);
+        if (!isMemberActive(user)) metaParts.push('Inativo');
 
         const card = document.createElement('div');
         card.className = `border-2 border-[#111111] rounded-xl p-3.5 ${isPaid ? 'bg-emerald-50/60' : 'bg-white'}`;
         card.innerHTML = `
           <div class="flex items-start justify-between gap-2">
             <div>
-              <h4 class="font-black text-sm text-[#111111]">${escapeHtml(mem.name)}</h4>
-              <p class="text-xs font-bold text-zinc-500">${mem.bra ? escapeHtml(mem.bra) : 'Sem BRA'} • ${formatCurrency(rec.amount)}</p>
+              <h4 class="font-black text-sm text-[#111111]">${escapeHtml(user.name)}</h4>
+              <p class="text-xs font-bold text-zinc-500">${escapeHtml(metaParts.join(' • '))} • ${formatCurrency(rec.amount)}</p>
             </div>
             <span class="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase ${isPaid ? 'bg-emerald-600 text-white' : 'bg-[#F8D300] text-[#111111] border border-[#111111]'}">
               ${isPaid ? '✅ Pago' : '⏳ Pendente'}
@@ -1356,11 +1460,11 @@
           ${(rec.paidDate || rec.note) ? `<p class="text-[11px] text-zinc-600 font-medium mt-2">${rec.paidDate ? `Pago em: ${formattedDate}` : ''} ${rec.note ? `• ${escapeHtml(rec.note)}` : ''}</p>` : ''}
           ${isAdmin() ? `
             <div class="flex items-center gap-2 mt-3 pt-2.5 border-t border-zinc-200">
-              <button onclick="toggleQuickPayment('${mem.id}')"
+              <button onclick="toggleQuickPayment('${user.id}')"
                 class="flex-1 py-2 rounded-lg text-xs font-black uppercase ${isPaid ? 'bg-zinc-200 text-zinc-800' : 'gavre-bg-black text-[#F8D300]'}">
                 ${isPaid ? 'Estornar' : '✓ Dar Baixa'}
               </button>
-              <button onclick="openMemberModal('${mem.id}')"
+              <button onclick="openMemberModal('${user.id}')"
                 class="px-3 py-2 rounded-lg text-xs font-extrabold border border-[#111111] bg-white text-[#111111]">
                 ✏️ Editar
               </button>
@@ -1372,8 +1476,8 @@
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-zinc-50';
         tr.innerHTML = `
-          <td class="py-3 px-3 font-extrabold text-[#111111]">${escapeHtml(mem.name)}</td>
-          <td class="py-3 px-3 text-xs font-bold text-zinc-600">${mem.bra ? escapeHtml(mem.bra) : '—'}</td>
+          <td class="py-3 px-3 font-extrabold text-[#111111]">${escapeHtml(user.name)}</td>
+          <td class="py-3 px-3 text-xs font-bold text-zinc-600">${escapeHtml(metaParts.join(' • '))}</td>
           <td class="py-3 px-3 font-bold text-[#111111]">${formatCurrency(rec.amount)}</td>
           <td class="py-3 px-3">
             <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-black uppercase ${isPaid ? 'bg-emerald-600 text-white' : 'bg-[#F8D300] text-[#111111] border border-[#111111]'}">
@@ -1386,11 +1490,11 @@
           </td>
           ${isAdmin() ? `
             <td class="py-3 px-3 text-right space-x-1.5 whitespace-nowrap">
-              <button onclick="toggleQuickPayment('${mem.id}')"
+              <button onclick="toggleQuickPayment('${user.id}')"
                 class="px-3 py-1.5 rounded-lg text-xs font-black uppercase ${isPaid ? 'bg-zinc-200 text-zinc-800 hover:bg-zinc-300' : 'gavre-bg-black text-[#F8D300] hover:opacity-90'}">
                 ${isPaid ? 'Estornar' : '✓ Dar Baixa'}
               </button>
-              <button onclick="openMemberModal('${mem.id}')"
+              <button onclick="openMemberModal('${user.id}')"
                 class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border border-[#111111] bg-white hover:bg-zinc-100">
                 ✏️
               </button>
@@ -1404,7 +1508,7 @@
     async function toggleQuickPayment(memberId) {
       if (!isAdmin()) return;
       const monthObj = appState.months.find(m => m.id === activeMonthId);
-      if (!monthObj) return;
+      if (!monthObj || !monthObj.records[memberId]) return;
 
       const rec = monthObj.records[memberId];
       if (rec.status === 'paid') {
@@ -1420,34 +1524,27 @@
       showToast(rec.status === 'paid' ? '✅ Pagamento confirmado!' : '↩️ Pagamento estornado.');
     }
 
-    function openMemberModal(memberId = null) {
+    function openMemberModal(memberId) {
       if (!isAdmin()) return;
+      const user = appState.users.find(u => u.id === memberId);
       const monthObj = appState.months.find(m => m.id === activeMonthId);
-      const delBtn = document.getElementById('btnDeleteMember');
+      if (!user || !monthObj) return;
 
-      if (memberId) {
-        const mem = appState.members.find(m => m.id === memberId);
-        const rec = monthObj?.records[memberId] || { status: 'pending', amount: appState.pix.defaultFee || 100, paidDate: '', note: '' };
-        document.getElementById('memberModalTitle').textContent = 'Editar Sócio / Pagamento';
-        document.getElementById('editMemberId').value = mem.id;
-        document.getElementById('memberName').value = mem.name;
-        document.getElementById('memberBra').value = mem.bra || '';
-        document.getElementById('memberAmount').value = rec.amount;
-        document.getElementById('memberStatus').value = rec.status;
-        document.getElementById('memberPaidDate').value = rec.paidDate || '';
-        document.getElementById('memberNote').value = rec.note || '';
-        delBtn.classList.remove('hidden');
-      } else {
-        document.getElementById('memberModalTitle').textContent = 'Cadastrar Novo Sócio';
-        document.getElementById('editMemberId').value = '';
-        document.getElementById('memberName').value = '';
-        document.getElementById('memberBra').value = '';
-        document.getElementById('memberAmount').value = monthObj?.defaultFee || appState.pix.defaultFee || 100;
-        document.getElementById('memberStatus').value = 'pending';
-        document.getElementById('memberPaidDate').value = '';
-        document.getElementById('memberNote').value = '';
-        delBtn.classList.add('hidden');
-      }
+      const rec = monthObj.records[memberId] || {
+        status: 'pending',
+        amount: monthObj.defaultFee || appState.pix.defaultFee || 100,
+        paidDate: '',
+        note: ''
+      };
+
+      document.getElementById('memberModalTitle').textContent = 'Editar Pagamento do Sócio';
+      document.getElementById('editMemberId').value = user.id;
+      document.getElementById('memberName').value = user.name;
+      document.getElementById('memberBra').value = user.bra || '';
+      document.getElementById('memberAmount').value = rec.amount;
+      document.getElementById('memberStatus').value = rec.status;
+      document.getElementById('memberPaidDate').value = rec.paidDate || '';
+      document.getElementById('memberNote').value = rec.note || '';
 
       openModal('memberModal');
     }
@@ -1456,8 +1553,7 @@
       e.preventDefault();
       if (!isAdmin()) return;
 
-      const editId = document.getElementById('editMemberId').value;
-      const name = document.getElementById('memberName').value.trim();
+      const memberId = document.getElementById('editMemberId').value;
       const bra = document.getElementById('memberBra').value.trim();
       const amount = parseFloat(document.getElementById('memberAmount').value) || 0;
       const status = document.getElementById('memberStatus').value;
@@ -1468,17 +1564,11 @@
         paidDate = new Date().toISOString().split('T')[0];
       }
 
-      let memberId = editId;
-      if (editId) {
-        const mem = appState.members.find(m => m.id === editId);
-        if (mem) {
-          mem.name = name;
-          mem.bra = bra;
-        }
-      } else {
-        memberId = 'mem_' + Date.now();
-        appState.members.push({ id: memberId, name, bra });
+      const user = appState.users.find(u => u.id === memberId);
+      if (user) {
+        user.bra = bra;
       }
+      syncMembersWithUsers();
 
       const monthObj = appState.months.find(m => m.id === activeMonthId);
       if (monthObj) {
@@ -1487,35 +1577,21 @@
 
       closeModal('memberModal');
       renderMembersList();
+      if (isAdmin()) renderUsersList();
       await pushStateToCloud();
-      showToast('✅ Sócio salvo e sincronizado!');
+      showToast('✅ Lançamento atualizado e sincronizado!');
     }
 
-    async function deleteMemberFromModal() {
-      const editId = document.getElementById('editMemberId').value;
-      if (!editId || !isAdmin()) return;
-      if (!confirm('Remover este sócio do cadastro do grupo?')) return;
-
-      appState.members = appState.members.filter(m => m.id !== editId);
-      appState.months.forEach(m => {
-        delete m.records[editId];
-      });
-
-      closeModal('memberModal');
-      renderMembersList();
-      await pushStateToCloud();
-      showToast('🗑️ Sócio removido.');
-    }
-
-    // ================= GESTÃO DE USUÁRIOS E ADMINISTRADORES =================
+    // ================= GESTÃO DE SÓCIOS / USUÁRIOS E ATIVAÇÃO =================
     function renderUsersList() {
       const container = document.getElementById('usersListContainer');
       container.innerHTML = '';
 
       appState.users.forEach(u => {
         const isMe = u.id === currentUser.id;
+        const active = isMemberActive(u);
         const row = document.createElement('div');
-        row.className = 'py-3.5 flex items-center justify-between gap-3';
+        row.className = `py-3.5 flex items-center justify-between gap-3 ${active ? '' : 'opacity-65'}`;
         row.innerHTML = `
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
@@ -1523,18 +1599,27 @@
               <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded ${u.role === 'admin' ? 'gavre-bg-black text-[#F8D300]' : 'bg-zinc-200 text-zinc-800'}">
                 ${u.role === 'admin' ? '🛡️ Administrador' : '👁️ Visualizador'}
               </span>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded ${active ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-red-100 text-red-800 border border-red-300'}">
+                ${active ? '● Ativo' : '○ Desativado'}
+              </span>
               ${u.mustChangePassword
                 ? '<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">⏳ Aguardando 1º login</span>'
                 : '<span class="text-[10px] font-bold text-emerald-700">• Senha cadastrada</span>'}
               ${isMe ? '<span class="text-[10px] font-bold text-zinc-500">(Você)</span>' : ''}
             </div>
-            <p class="text-xs text-zinc-600 font-medium truncate">${escapeHtml(u.email)} • Senha: <span class="font-mono font-bold text-zinc-500">••••••••</span></p>
+            <p class="text-xs text-zinc-600 font-medium truncate">${escapeHtml(u.email)}${u.bra ? ` • ${escapeHtml(u.bra)}` : ''} • Senha: <span class="font-mono font-bold text-zinc-500">••••••••</span></p>
           </div>
-          ${!isMe ? `
-            <button onclick="deleteUser('${u.id}')" class="text-xs font-extrabold text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-lg shrink-0">
-              Remover
-            </button>
-          ` : ''}
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${!isMe ? `
+              <button onclick="toggleUserActive('${u.id}')"
+                class="px-3 py-1.5 rounded-lg text-xs font-black uppercase border border-[#111111] ${active ? 'bg-amber-100 text-amber-900 hover:bg-amber-200' : 'bg-emerald-600 text-white hover:bg-emerald-700'}">
+                ${active ? 'Desativar' : 'Ativar'}
+              </button>
+              <button onclick="deleteUser('${u.id}')" class="text-xs font-extrabold text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-lg">
+                Remover
+              </button>
+            ` : ''}
+          </div>
         `;
         container.appendChild(row);
       });
@@ -1543,6 +1628,7 @@
     function openUserModal() {
       document.getElementById('newUserName').value = '';
       document.getElementById('newUserEmail').value = '';
+      document.getElementById('newUserBra').value = '';
       document.getElementById('newUserPassword').value = '';
       document.getElementById('newUserRole').value = 'viewer';
       openModal('userModal');
@@ -1554,6 +1640,7 @@
 
       const name = document.getElementById('newUserName').value.trim();
       const email = document.getElementById('newUserEmail').value.trim().toLowerCase();
+      const bra = document.getElementById('newUserBra').value.trim();
       const password = document.getElementById('newUserPassword').value;
       const role = document.getElementById('newUserRole').value;
 
@@ -1562,29 +1649,90 @@
         return;
       }
 
+      const newUserId = 'usr_' + Date.now();
       appState.users.push({
-        id: 'usr_' + Date.now(),
+        id: newUserId,
         name,
         email,
+        bra,
         password,
         role,
+        isActive: true,
         mustChangePassword: true
+      });
+
+      syncMembersWithUsers();
+
+      // Inclui automaticamente nas abas de meses já abertos como Pendente
+      appState.months.forEach(m => {
+        if (!m.records) m.records = {};
+        if (!m.records[newUserId]) {
+          m.records[newUserId] = {
+            status: 'pending',
+            amount: Number(m.defaultFee ?? appState.pix.defaultFee ?? 100),
+            paidDate: '',
+            note: ''
+          };
+        }
       });
 
       closeModal('userModal');
       renderUsersList();
+      renderMembersList();
       await pushStateToCloud();
-      showToast('✅ Usuário cadastrado! Ele definirá a senha nova no 1º login.');
+      showToast('✅ Sócio cadastrado e incluído automaticamente nas mensalidades!');
+    }
+
+    async function toggleUserActive(userId) {
+      if (!isAdmin() || userId === currentUser.id) return;
+      const target = appState.users.find(u => u.id === userId);
+      if (!target) return;
+
+      const nextActive = !isMemberActive(target);
+      target.isActive = nextActive;
+
+      if (nextActive) {
+        // Ao reativar, garante presença nos meses abertos como Pendente caso ainda não exista
+        appState.months.forEach(m => {
+          if (!m.records) m.records = {};
+          if (!m.records[userId]) {
+            m.records[userId] = {
+              status: 'pending',
+              amount: Number(m.defaultFee ?? appState.pix.defaultFee ?? 100),
+              paidDate: '',
+              note: ''
+            };
+          }
+        });
+      } else {
+        // Ao desativar, remove pendências em aberto dos meses para não entrar nos próximos meses nem inflar pendentes
+        appState.months.forEach(m => {
+          if (m.records && m.records[userId] && m.records[userId].status !== 'paid') {
+            delete m.records[userId];
+          }
+        });
+      }
+
+      renderUsersList();
+      renderMembersList();
+      await pushStateToCloud();
+      showToast(nextActive ? '✅ Sócio ativado!' : '⏸️ Sócio desativado.');
     }
 
     async function deleteUser(userId) {
       if (!isAdmin() || userId === currentUser.id) return;
-      if (!confirm('Remover o acesso deste usuário?')) return;
+      if (!confirm('Remover o acesso e o cadastro deste sócio?')) return;
 
       appState.users = appState.users.filter(u => u.id !== userId);
+      syncMembersWithUsers();
+      appState.months.forEach(m => {
+        if (m.records) delete m.records[userId];
+      });
+
       renderUsersList();
+      renderMembersList();
       await pushStateToCloud();
-      showToast('🗑️ Acesso removido.');
+      showToast('🗑️ Sócio removido.');
     }
 
     // ================= UTILITÁRIOS =================
