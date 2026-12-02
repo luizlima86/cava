@@ -715,8 +715,8 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlxZHV6a2l5YmNsZ3NycXBubGFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMDI1ODAsImV4cCI6MjExMTc3ODU4MH0._FZo-QziwtSgy2exol9P6phE7YuG5vB_9k-7oejwDis';
     const TABLE_NAME = 'cava_kv';
     const STATE_ROW_ID = 'cava_main_state';
-    const LOCAL_BACKUP_KEY = 'gavre_app_state_v4';
-    const SESSION_KEY = 'gavre_logged_user_v4';
+    const LOCAL_BACKUP_KEY = 'gavre_app_state_v5';
+    const SESSION_KEY = 'gavre_logged_user_v5';
 
     const MONTH_NAMES = {
       '01': 'Janeiro', '02': 'Fevereiro', '03': 'Março', '04': 'Abril',
@@ -732,7 +732,8 @@
         key: '',
         beneficiary: 'Grupo de Aeromodelismo de Volta Redonda - GAVRe',
         defaultFee: 0
-      }
+      },
+      updatedAt: 0
     };
 
     let currentUser = null;
@@ -740,18 +741,20 @@
     let currentFilter = 'all';
     let pollingInterval = null;
     let isForcedFirstLoginPassword = false;
+    let isSavingToCloud = false;
+    let lastLocalMutationAt = 0;
 
     function getPixMonthlyFee() {
       const parsed = Number(appState?.pix?.defaultFee);
       return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
     }
 
-    function sbHeaders() {
+    function sbHeaders(extra = {}) {
       return {
         'apikey': SUPABASE_ANON_KEY,
         'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
         'Content-Type': 'application/json',
-        'Prefer': 'resolution=merge-duplicates,return=representation'
+        ...extra
       };
     }
 
@@ -772,12 +775,6 @@
         });
       });
 
-      appState.members.forEach(m => {
-        if (!appState.users.some(u => u.id === m.id)) {
-          syncedMembers.push(m);
-        }
-      });
-
       appState.members = syncedMembers;
     }
 
@@ -786,6 +783,13 @@
       if (!monthObj.records) monthObj.records = {};
       const fee = getPixMonthlyFee();
       monthObj.defaultFee = fee;
+
+      const validUserIds = new Set(appState.users.map(u => u.id));
+      Object.keys(monthObj.records).forEach(uid => {
+        if (!validUserIds.has(uid)) {
+          delete monthObj.records[uid];
+        }
+      });
 
       appState.users.forEach(u => {
         const active = isMemberActive(u);
@@ -816,45 +820,20 @@
           }))
         : [];
 
-      const members = Array.isArray(raw.members) ? raw.members : [];
       const months = Array.isArray(raw.months) ? raw.months : [];
       const pixFee = Number.isFinite(Number(raw.pix?.defaultFee)) ? Number(raw.pix.defaultFee) : 0;
 
       const normalized = {
         users,
-        members,
+        members: [],
         months,
         pix: {
           key: raw.pix?.key || '',
           beneficiary: raw.pix?.beneficiary || 'Grupo de Aeromodelismo de Volta Redonda - GAVRe',
           defaultFee: pixFee
-        }
+        },
+        updatedAt: Number(raw.updatedAt) || 0
       };
-
-      normalized.members.forEach(m => {
-        if (!normalized.users.some(u => u.id === m.id)) {
-          const slugBase = (m.name || 'socio')
-            .toLowerCase()
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .replace(/[^a-z0-9]/g, '');
-          normalized.users.push({
-            id: m.id,
-            name: m.name,
-            email: `${slugBase || m.id}@gavre.local`,
-            bra: m.bra || '',
-            password: 'gavre',
-            role: 'viewer',
-            isActive: true,
-            mustChangePassword: true
-          });
-        } else {
-          const linkedUser = normalized.users.find(u => u.id === m.id);
-          if (linkedUser && !linkedUser.bra && m.bra) {
-            linkedUser.bra = m.bra;
-          }
-        }
-      });
 
       const oldAppState = appState;
       appState = normalized;
@@ -865,21 +844,37 @@
       return result;
     }
 
+    function clearLegacyLocalCaches() {
+      ['gavre_app_state_v2', 'gavre_app_state_v3', 'gavre_app_state_v4'].forEach(k => {
+        try { localStorage.removeItem(k); } catch {}
+      });
+    }
+
     async function fetchStateFromCloud() {
+      if (isSavingToCloud) return false;
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${STATE_ROW_ID}&select=payload`, {
           method: 'GET',
+          cache: 'no-store',
           headers: sbHeaders()
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const rows = await res.json();
+
+        if (isSavingToCloud) return false;
+
         if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
-          appState = normalizeState(rows[0].payload);
-          localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(appState));
+          const remoteState = normalizeState(rows[0].payload);
+          if (remoteState.updatedAt >= lastLocalMutationAt || appState.users.length === 0) {
+            appState = remoteState;
+            localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(appState));
+          }
+          clearLegacyLocalCaches();
           setSyncStatus(true);
           return true;
         }
-        const cached = localStorage.getItem(LOCAL_BACKUP_KEY) || localStorage.getItem('gavre_app_state_v3') || localStorage.getItem('gavre_app_state_v2');
+
+        const cached = localStorage.getItem(LOCAL_BACKUP_KEY);
         if (cached) {
           appState = normalizeState(JSON.parse(cached));
           if (appState.users.length > 0) {
@@ -891,32 +886,56 @@
       } catch (err) {
         console.error('Erro ao ler Supabase:', err);
         setSyncStatus(false);
-        const cached = localStorage.getItem(LOCAL_BACKUP_KEY) || localStorage.getItem('gavre_app_state_v3') || localStorage.getItem('gavre_app_state_v2');
-        if (cached) appState = normalizeState(JSON.parse(cached));
+        const cached = localStorage.getItem(LOCAL_BACKUP_KEY);
+        if (cached && appState.users.length === 0) {
+          appState = normalizeState(JSON.parse(cached));
+        }
         return false;
       }
     }
 
     async function pushStateToCloud() {
+      isSavingToCloud = true;
       syncMembersWithUsers();
+      const nowTs = Date.now();
+      appState.updatedAt = nowTs;
+      lastLocalMutationAt = nowTs;
+      clearLegacyLocalCaches();
       localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(appState));
+
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, {
-          method: 'POST',
-          headers: sbHeaders(),
-          body: JSON.stringify({
-            id: STATE_ROW_ID,
-            payload: appState
-          })
+        // Primeiro tenta atualizar diretamente a linha existente (PATCH)
+        const patchRes = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${STATE_ROW_ID}`, {
+          method: 'PATCH',
+          headers: sbHeaders({ 'Prefer': 'return=representation' }),
+          body: JSON.stringify({ payload: appState })
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        if (!patchRes.ok) throw new Error(`PATCH HTTP ${patchRes.status}`);
+        const updatedRows = await patchRes.json();
+
+        // Se a linha ainda não existia na tabela, insere com POST
+        if (!Array.isArray(updatedRows) || updatedRows.length === 0) {
+          const postRes = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, {
+            method: 'POST',
+            headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=representation' }),
+            body: JSON.stringify({
+              id: STATE_ROW_ID,
+              payload: appState
+            })
+          });
+          if (!postRes.ok) throw new Error(`POST HTTP ${postRes.status}`);
+        }
+
         setSyncStatus(true);
         return true;
       } catch (err) {
         console.error('Erro ao salvar no Supabase:', err);
         setSyncStatus(false);
-        showToast('⚠️ Salvo localmente, mas houve falha ao enviar para a nuvem.');
+        showToast('⚠️ Falha ao gravar na nuvem. Verifique sua conexão e clique em Atualizar.');
         return false;
+      } finally {
+        isSavingToCloud = false;
       }
     }
 
@@ -932,12 +951,13 @@
       await fetchStateFromCloud();
       document.getElementById('loadingCloudBox').classList.add('hidden');
 
-      const savedSession = localStorage.getItem(SESSION_KEY) || localStorage.getItem('gavre_logged_user_v3') || localStorage.getItem('gavre_logged_user_v2');
+      const savedSession = localStorage.getItem(SESSION_KEY) || localStorage.getItem('gavre_logged_user_v4') || localStorage.getItem('gavre_logged_user_v3') || localStorage.getItem('gavre_logged_user_v2');
       if (savedSession) {
         const parsed = JSON.parse(savedSession);
         const validUser = appState.users.find(u => u.id === parsed.id);
         if (validUser && isMemberActive(validUser)) {
           currentUser = validUser;
+          localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
           enterApp();
           startAutoSync();
           return;
@@ -954,9 +974,10 @@
     function startAutoSync() {
       if (pollingInterval) clearInterval(pollingInterval);
       pollingInterval = setInterval(async () => {
-        if (!currentUser) return;
+        if (!currentUser || isSavingToCloud) return;
         const before = JSON.stringify(appState);
         await fetchStateFromCloud();
+        if (isSavingToCloud) return;
         if (JSON.stringify(appState) !== before) {
           const updatedMe = appState.users.find(u => u.id === currentUser.id);
           if (!updatedMe || !isMemberActive(updatedMe)) {
@@ -974,6 +995,7 @@
     }
 
     async function manualSync() {
+      if (isSavingToCloud) return;
       showToast('🔄 Sincronizando com a nuvem...');
       await fetchStateFromCloud();
       renderAll();
@@ -1057,8 +1079,9 @@
       currentUser = null;
       isForcedFirstLoginPassword = false;
       localStorage.removeItem(SESSION_KEY);
-      localStorage.removeItem('gavre_logged_user_v3');
-      localStorage.removeItem('gavre_logged_user_v2');
+      ['gavre_logged_user_v4', 'gavre_logged_user_v3', 'gavre_logged_user_v2'].forEach(k => {
+        try { localStorage.removeItem(k); } catch {}
+      });
       if (pollingInterval) clearInterval(pollingInterval);
       closeModal('changePasswordModal');
       document.getElementById('appScreen').classList.add('hidden');
@@ -1166,7 +1189,6 @@
       const newPass = document.getElementById('newPasswordInput').value;
       const confirmPass = document.getElementById('confirmPasswordInput').value;
 
-      await fetchStateFromCloud();
       const userIndex = appState.users.findIndex(u => u.id === currentUser.id);
       if (userIndex === -1) {
         errBox.textContent = 'Usuário não encontrado.';
@@ -1255,7 +1277,6 @@
       appState.pix.beneficiary = document.getElementById('inputPixBeneficiary').value.trim();
       appState.pix.defaultFee = validFee;
 
-      // Atualiza o valor padrão dos meses e dos lançamentos pendentes que ainda usavam o valor anterior
       appState.months.forEach(m => {
         const oldMonthFee = Number.isFinite(Number(m.defaultFee)) ? Number(m.defaultFee) : previousFee;
         m.defaultFee = validFee;
@@ -1749,18 +1770,22 @@
 
     async function deleteUser(userId) {
       if (!isAdmin() || userId === currentUser.id) return;
-      if (!confirm('Remover o acesso e o cadastro deste sócio?')) return;
+      if (!confirm('Remover permanentemente o acesso e o cadastro deste sócio?')) return;
 
-      appState.users = appState.users.filter(u => u.id !== userId);
+      appState.users = appState.users.filter(u => String(u.id) !== String(userId));
       syncMembersWithUsers();
       appState.months.forEach(m => {
-        if (m.records) delete m.records[userId];
+        if (m.records) {
+          delete m.records[userId];
+        }
       });
 
       renderUsersList();
       renderMembersList();
-      await pushStateToCloud();
-      showToast('🗑️ Sócio removido.');
+      const saved = await pushStateToCloud();
+      if (saved) {
+        showToast('🗑️ Sócio removido definitivamente.');
+      }
     }
 
     // ================= UTILITÁRIOS =================
