@@ -437,12 +437,18 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b-2 border-[#111111]">
             <div>
               <h2 class="text-lg font-black text-[#111111]">Sócios e Usuários do Sistema</h2>
-              <p class="text-xs text-zinc-600 font-medium">Todos os usuários são sócios pagadores. Sócios ativos entram automaticamente nos meses abertos e nos novos meses.</p>
+              <p class="text-xs text-zinc-600 font-medium">A senha temporária é gerada automaticamente com a parte do e-mail antes do <strong>@</strong> e enviada ao novo usuário.</p>
             </div>
-            <button onclick="openUserModal()"
-              class="gavre-bg-black text-[#F8D300] font-black text-xs uppercase tracking-wider px-4 py-3 rounded-xl active:translate-y-0.5 shrink-0">
-              + Cadastrar Sócio / Usuário
-            </button>
+            <div class="flex items-center gap-2 shrink-0 flex-wrap">
+              <button onclick="openEmailConfigModal()"
+                class="bg-white text-[#111111] border-2 border-[#111111] font-extrabold text-xs px-3.5 py-3 rounded-xl hover:bg-zinc-100">
+                ✉️ Config. E-mail
+              </button>
+              <button onclick="openUserModal()"
+                class="gavre-bg-black text-[#F8D300] font-black text-xs uppercase tracking-wider px-4 py-3 rounded-xl active:translate-y-0.5">
+                + Cadastrar Sócio / Usuário
+              </button>
+            </div>
           </div>
 
           <div id="usersListContainer" class="divide-y divide-zinc-200 mt-2"></div>
@@ -598,8 +604,8 @@
             class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-extrabold uppercase mb-1">E-mail ou Login</label>
-          <input type="text" id="newUserEmail" required placeholder="joao@email.com"
+          <label class="block text-xs font-extrabold uppercase mb-1">E-mail do Usuário</label>
+          <input type="email" id="newUserEmail" required oninput="updateTempPasswordPreview()" placeholder="joao@email.com"
             class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
         </div>
         <div>
@@ -607,11 +613,10 @@
           <input type="text" id="newUserBra" placeholder="Ex: BRA-5678"
             class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
         </div>
-        <div>
-          <label class="block text-xs font-extrabold uppercase mb-1">Senha Inicial / Temporária</label>
-          <input type="password" id="newUserPassword" required minlength="4" placeholder="Senha para primeiro login"
-            class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
-          <p class="text-[11px] text-zinc-600 mt-1">Ao entrar pela primeira vez, o usuário cadastrará uma senha nova.</p>
+        <div class="bg-[#FFF9D2] border-2 border-[#111111] rounded-xl p-3">
+          <span class="block text-[11px] font-black uppercase text-[#111111]">Senha Temporária Automática (antes do @)</span>
+          <p id="tempPasswordPreview" class="font-mono font-black text-sm text-[#111111] mt-0.5">—</p>
+          <p class="text-[11px] text-zinc-700 mt-1">Será enviada por e-mail junto com o link do app e solicitada troca no 1º acesso.</p>
         </div>
         <div>
           <label class="block text-xs font-extrabold uppercase mb-1">Nível de Permissão (Ambos são Sócios Pagadores)</label>
@@ -622,7 +627,46 @@
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('userModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-600">Cancelar</button>
-          <button type="submit" class="gavre-bg-black text-[#F8D300] px-5 py-2.5 rounded-xl text-xs font-black uppercase">Cadastrar Sócio</button>
+          <button type="submit" class="gavre-bg-black text-[#F8D300] px-5 py-2.5 rounded-xl text-xs font-black uppercase">Cadastrar e Enviar E-mail</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CONFIGURAR DISPARO DE E-MAIL (EMAILJS) ================= -->
+  <div id="emailConfigModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white border-2 border-[#111111] rounded-2xl max-w-md w-full p-5 gavre-shadow space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="font-black text-base text-[#111111]">✉️ Configurar Envio de E-mail (EmailJS)</h3>
+        <button onclick="closeModal('emailConfigModal')" class="text-zinc-500 font-black text-lg">✕</button>
+      </div>
+      <form onsubmit="handleSaveEmailConfig(event)" class="space-y-3">
+        <p class="text-xs text-zinc-600 bg-zinc-100 p-2.5 rounded-xl">
+          Use as variáveis <code class="font-mono font-bold">{{to_email}}</code>, <code class="font-mono font-bold">{{to_name}}</code>, <code class="font-mono font-bold">{{app_url}}</code>, <code class="font-mono font-bold">{{username}}</code> e <code class="font-mono font-bold">{{temp_password}}</code> no seu template do EmailJS.
+        </p>
+        <div>
+          <label class="block text-xs font-extrabold uppercase mb-1">Link do Aplicativo</label>
+          <input type="url" id="inputEmailAppUrl" placeholder="https://seuusuario.github.io/gavre/"
+            class="w-full px-3 py-2 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase mb-1">Service ID</label>
+          <input type="text" id="inputEmailServiceId" placeholder="service_xxxxxxx"
+            class="w-full px-3 py-2 rounded-xl border-2 border-[#111111] font-mono text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase mb-1">Template ID</label>
+          <input type="text" id="inputEmailTemplateId" placeholder="template_xxxxxxx"
+            class="w-full px-3 py-2 rounded-xl border-2 border-[#111111] font-mono text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase mb-1">Public Key</label>
+          <input type="text" id="inputEmailPublicKey" placeholder="xxxxxxxxxxxxxxx"
+            class="w-full px-3 py-2 rounded-xl border-2 border-[#111111] font-mono text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('emailConfigModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-600">Cancelar</button>
+          <button type="submit" class="gavre-bg-black text-[#F8D300] px-5 py-2.5 rounded-xl text-xs font-black uppercase">Salvar Config.</button>
         </div>
       </form>
     </div>
@@ -715,8 +759,8 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlxZHV6a2l5YmNsZ3NycXBubGFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMDI1ODAsImV4cCI6MjExMTc3ODU4MH0._FZo-QziwtSgy2exol9P6phE7YuG5vB_9k-7oejwDis';
     const TABLE_NAME = 'cava_kv';
     const STATE_ROW_ID = 'cava_main_state';
-    const LOCAL_BACKUP_KEY = 'gavre_app_state_v5';
-    const SESSION_KEY = 'gavre_logged_user_v5';
+    const LOCAL_BACKUP_KEY = 'gavre_app_state_v6';
+    const SESSION_KEY = 'gavre_logged_user_v6';
 
     const MONTH_NAMES = {
       '01': 'Janeiro', '02': 'Fevereiro', '03': 'Março', '04': 'Abril',
@@ -733,6 +777,12 @@
         beneficiary: 'Grupo de Aeromodelismo de Volta Redonda - GAVRe',
         defaultFee: 0
       },
+      emailConfig: {
+        appUrl: '',
+        serviceId: '',
+        templateId: '',
+        publicKey: ''
+      },
       updatedAt: 0
     };
 
@@ -747,6 +797,19 @@
     function getPixMonthlyFee() {
       const parsed = Number(appState?.pix?.defaultFee);
       return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+    }
+
+    function getTempPasswordFromEmail(emailStr) {
+      const clean = String(emailStr || '').trim().toLowerCase();
+      if (!clean) return '';
+      const atIdx = clean.indexOf('@');
+      return atIdx > 0 ? clean.slice(0, atIdx) : clean;
+    }
+
+    function getAppShareUrl() {
+      const configured = (appState?.emailConfig?.appUrl || '').trim();
+      if (configured) return configured;
+      return window.location.href.split('#')[0];
     }
 
     function sbHeaders(extra = {}) {
@@ -832,6 +895,12 @@
           beneficiary: raw.pix?.beneficiary || 'Grupo de Aeromodelismo de Volta Redonda - GAVRe',
           defaultFee: pixFee
         },
+        emailConfig: {
+          appUrl: raw.emailConfig?.appUrl || '',
+          serviceId: raw.emailConfig?.serviceId || '',
+          templateId: raw.emailConfig?.templateId || '',
+          publicKey: raw.emailConfig?.publicKey || ''
+        },
         updatedAt: Number(raw.updatedAt) || 0
       };
 
@@ -845,7 +914,7 @@
     }
 
     function clearLegacyLocalCaches() {
-      ['gavre_app_state_v2', 'gavre_app_state_v3', 'gavre_app_state_v4'].forEach(k => {
+      ['gavre_app_state_v2', 'gavre_app_state_v3', 'gavre_app_state_v4', 'gavre_app_state_v5'].forEach(k => {
         try { localStorage.removeItem(k); } catch {}
       });
     }
@@ -904,7 +973,6 @@
       localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(appState));
 
       try {
-        // Primeiro tenta atualizar diretamente a linha existente (PATCH)
         const patchRes = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${STATE_ROW_ID}`, {
           method: 'PATCH',
           headers: sbHeaders({ 'Prefer': 'return=representation' }),
@@ -914,7 +982,6 @@
         if (!patchRes.ok) throw new Error(`PATCH HTTP ${patchRes.status}`);
         const updatedRows = await patchRes.json();
 
-        // Se a linha ainda não existia na tabela, insere com POST
         if (!Array.isArray(updatedRows) || updatedRows.length === 0) {
           const postRes = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, {
             method: 'POST',
@@ -951,7 +1018,7 @@
       await fetchStateFromCloud();
       document.getElementById('loadingCloudBox').classList.add('hidden');
 
-      const savedSession = localStorage.getItem(SESSION_KEY) || localStorage.getItem('gavre_logged_user_v4') || localStorage.getItem('gavre_logged_user_v3') || localStorage.getItem('gavre_logged_user_v2');
+      const savedSession = localStorage.getItem(SESSION_KEY) || localStorage.getItem('gavre_logged_user_v5') || localStorage.getItem('gavre_logged_user_v4') || localStorage.getItem('gavre_logged_user_v3') || localStorage.getItem('gavre_logged_user_v2');
       if (savedSession) {
         const parsed = JSON.parse(savedSession);
         const validUser = appState.users.find(u => u.id === parsed.id);
@@ -1079,7 +1146,7 @@
       currentUser = null;
       isForcedFirstLoginPassword = false;
       localStorage.removeItem(SESSION_KEY);
-      ['gavre_logged_user_v4', 'gavre_logged_user_v3', 'gavre_logged_user_v2'].forEach(k => {
+      ['gavre_logged_user_v5', 'gavre_logged_user_v4', 'gavre_logged_user_v3', 'gavre_logged_user_v2'].forEach(k => {
         try { localStorage.removeItem(k); } catch {}
       });
       if (pollingInterval) clearInterval(pollingInterval);
@@ -1632,7 +1699,77 @@
       showToast('✅ Lançamento atualizado e sincronizado!');
     }
 
-    // ================= GESTÃO DE SÓCIOS / USUÁRIOS E ATIVAÇÃO =================
+    // ================= GESTÃO DE SÓCIOS / USUÁRIOS E E-MAIL =================
+    function updateTempPasswordPreview() {
+      const emailVal = document.getElementById('newUserEmail').value;
+      const tempPass = getTempPasswordFromEmail(emailVal);
+      document.getElementById('tempPasswordPreview').textContent = tempPass || '—';
+    }
+
+    function openEmailConfigModal() {
+      document.getElementById('inputEmailAppUrl').value = appState.emailConfig?.appUrl || window.location.href.split('#')[0];
+      document.getElementById('inputEmailServiceId').value = appState.emailConfig?.serviceId || '';
+      document.getElementById('inputEmailTemplateId').value = appState.emailConfig?.templateId || '';
+      document.getElementById('inputEmailPublicKey').value = appState.emailConfig?.publicKey || '';
+      openModal('emailConfigModal');
+    }
+
+    async function handleSaveEmailConfig(e) {
+      e.preventDefault();
+      appState.emailConfig = {
+        appUrl: document.getElementById('inputEmailAppUrl').value.trim(),
+        serviceId: document.getElementById('inputEmailServiceId').value.trim(),
+        templateId: document.getElementById('inputEmailTemplateId').value.trim(),
+        publicKey: document.getElementById('inputEmailPublicKey').value.trim()
+      };
+      closeModal('emailConfigModal');
+      await pushStateToCloud();
+      showToast('✅ Configuração de e-mail salva na nuvem!');
+    }
+
+    async function sendWelcomeEmailToUser({ toName, toEmail, tempPassword }) {
+      const appUrl = getAppShareUrl();
+      const cfg = appState.emailConfig || {};
+
+      if (cfg.serviceId && cfg.templateId && cfg.publicKey) {
+        try {
+          const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              service_id: cfg.serviceId,
+              template_id: cfg.templateId,
+              user_id: cfg.publicKey,
+              template_params: {
+                to_name: toName,
+                to_email: toEmail,
+                app_url: appUrl,
+                username: toEmail,
+                temp_password: tempPassword
+              }
+            })
+          });
+          if (res.ok) {
+            return { sent: true, mode: 'emailjs' };
+          }
+        } catch (err) {
+          console.error('Erro ao enviar via EmailJS:', err);
+        }
+      }
+
+      const subject = encodeURIComponent('Acesso ao Sistema GAVRe • Mensalidades');
+      const body = encodeURIComponent(
+        `Olá ${toName},\n\n` +
+        `Seu acesso ao sistema de mensalidades do GAVRe foi criado.\n\n` +
+        `Link do app: ${appUrl}\n` +
+        `Usuário: ${toEmail}\n` +
+        `Senha temporária: ${tempPassword}\n\n` +
+        `No seu primeiro acesso, será solicitado cadastrar uma nova senha.`
+      );
+      window.open(`mailto:${encodeURIComponent(toEmail)}?subject=${subject}&body=${body}`, '_blank');
+      return { sent: false, mode: 'mailto' };
+    }
+
     function renderUsersList() {
       const container = document.getElementById('usersListContainer');
       container.innerHTML = '';
@@ -1679,8 +1816,8 @@
       document.getElementById('newUserName').value = '';
       document.getElementById('newUserEmail').value = '';
       document.getElementById('newUserBra').value = '';
-      document.getElementById('newUserPassword').value = '';
       document.getElementById('newUserRole').value = 'viewer';
+      document.getElementById('tempPasswordPreview').textContent = '—';
       openModal('userModal');
     }
 
@@ -1691,8 +1828,13 @@
       const name = document.getElementById('newUserName').value.trim();
       const email = document.getElementById('newUserEmail').value.trim().toLowerCase();
       const bra = document.getElementById('newUserBra').value.trim();
-      const password = document.getElementById('newUserPassword').value;
       const role = document.getElementById('newUserRole').value;
+      const password = getTempPasswordFromEmail(email);
+
+      if (!password) {
+        showToast('⚠️ Informe um e-mail válido.');
+        return;
+      }
 
       if (appState.users.some(u => u.email.toLowerCase() === email)) {
         showToast('⚠️ Já existe um usuário com este e-mail/login.');
@@ -1730,7 +1872,18 @@
       renderUsersList();
       renderMembersList();
       await pushStateToCloud();
-      showToast('✅ Sócio cadastrado e incluído automaticamente no valor do PIX!');
+
+      const mailStatus = await sendWelcomeEmailToUser({
+        toName: name,
+        toEmail: email,
+        tempPassword: password
+      });
+
+      if (mailStatus.sent) {
+        showToast(`✅ Sócio cadastrado e e-mail enviado para ${email}!`);
+      } else {
+        showToast(`✅ Sócio cadastrado (senha: ${password}). Abrindo e-mail — configure EmailJS para envio automático.`);
+      }
     }
 
     async function toggleUserActive(userId) {
@@ -1825,7 +1978,7 @@
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         t.classList.add('hidden');
-      }, 3200);
+      }, 3600);
     }
   </script>
 </body>
