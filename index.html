@@ -144,32 +144,71 @@
           <p class="text-sm font-bold text-[#111111]">Sincronizando base de dados do GAVRe...</p>
         </div>
 
-        <!-- Formulário de Login Padrão -->
-        <form id="loginForm" onsubmit="handleLogin(event)" class="hidden space-y-4">
-          <div class="text-center mb-2">
+        <!-- Container de Login (Sócio Visualizador sem senha OU Administrador com senha) -->
+        <div id="loginForm" class="hidden space-y-4">
+          <div class="text-center mb-1">
             <h1 class="text-xl font-black text-[#111111]">Acesso ao Sistema</h1>
-            <p class="text-xs text-zinc-600 font-medium">Entre com seu usuário cadastrado (Administrador ou Visualizador)</p>
+            <p class="text-xs text-zinc-600 font-medium">Escolha o tipo de acesso abaixo</p>
           </div>
 
-          <div>
-            <label class="block text-xs font-extrabold uppercase tracking-wider text-[#111111] mb-1">E-mail ou Usuário</label>
-            <input type="text" id="loginEmail" required placeholder="seuemail@exemplo.com"
-              class="w-full px-3.5 py-3 rounded-xl border-2 border-[#111111] font-semibold text-sm focus:outline-none focus:bg-[#FFFDF0]" />
+          <!-- Abas de Tipo de Acesso -->
+          <div class="grid grid-cols-2 gap-1.5 bg-zinc-100 p-1 rounded-xl border-2 border-[#111111]">
+            <button type="button" id="tabLoginViewer" onclick="switchLoginMode('viewer')"
+              class="py-2 px-2 rounded-lg text-xs font-black uppercase transition gavre-bg-black text-[#F8D300]">
+              👁️ Sócio (Sem Senha)
+            </button>
+            <button type="button" id="tabLoginAdmin" onclick="switchLoginMode('admin')"
+              class="py-2 px-2 rounded-lg text-xs font-black uppercase transition text-zinc-700 hover:text-[#111111]">
+              🛡️ Administrador
+            </button>
           </div>
 
-          <div>
-            <label class="block text-xs font-extrabold uppercase tracking-wider text-[#111111] mb-1">Senha</label>
-            <input type="password" id="loginPassword" required placeholder="••••••••"
-              class="w-full px-3.5 py-3 rounded-xl border-2 border-[#111111] font-semibold text-sm focus:outline-none focus:bg-[#FFFDF0]" />
-          </div>
+          <!-- Formulário 1: Acesso Rápido de Sócio Visualizador (Somente Nome, sem senha) -->
+          <form id="viewerLoginForm" onsubmit="handleViewerLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-[#111111] mb-1">Selecione ou digite seu Nome</label>
+              <select id="viewerSelectDropdown" onchange="onViewerDropdownChange()"
+                class="w-full px-3.5 py-3 rounded-xl border-2 border-[#111111] font-bold text-sm bg-white focus:outline-none focus:bg-[#FFFDF0]">
+                <option value="">-- Selecione seu nome na lista --</option>
+              </select>
+            </div>
 
-          <div id="loginError" class="hidden bg-red-50 border border-red-400 text-red-700 text-xs font-bold p-3 rounded-xl"></div>
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-[#111111] mb-1">Ou digite seu Nome Completo</label>
+              <input type="text" id="viewerLoginNameInput" placeholder="Ex: João Mendes"
+                class="w-full px-3.5 py-3 rounded-xl border-2 border-[#111111] font-semibold text-sm focus:outline-none focus:bg-[#FFFDF0]" />
+            </div>
 
-          <button type="submit"
-            class="w-full gavre-bg-black text-[#F8D300] font-black text-sm uppercase tracking-wider py-3.5 rounded-xl hover:opacity-95 active:translate-y-0.5 transition">
-            Entrar no Painel GAVRe
-          </button>
-        </form>
+            <div id="viewerLoginError" class="hidden bg-red-50 border border-red-400 text-red-700 text-xs font-bold p-3 rounded-xl"></div>
+
+            <button type="submit"
+              class="w-full gavre-bg-black text-[#F8D300] font-black text-sm uppercase tracking-wider py-3.5 rounded-xl hover:opacity-95 active:translate-y-0.5 transition">
+              Entrar para Visualizar Pagamentos
+            </button>
+          </form>
+
+          <!-- Formulário 2: Acesso de Administrador (E-mail e Senha) -->
+          <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" class="hidden space-y-4">
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-[#111111] mb-1">E-mail do Administrador</label>
+              <input type="text" id="loginEmail" required placeholder="seuemail@exemplo.com"
+                class="w-full px-3.5 py-3 rounded-xl border-2 border-[#111111] font-semibold text-sm focus:outline-none focus:bg-[#FFFDF0]" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-[#111111] mb-1">Senha</label>
+              <input type="password" id="loginPassword" required placeholder="••••••••"
+                class="w-full px-3.5 py-3 rounded-xl border-2 border-[#111111] font-semibold text-sm focus:outline-none focus:bg-[#FFFDF0]" />
+            </div>
+
+            <div id="loginError" class="hidden bg-red-50 border border-red-400 text-red-700 text-xs font-bold p-3 rounded-xl"></div>
+
+            <button type="submit"
+              class="w-full gavre-bg-black text-[#F8D300] font-black text-sm uppercase tracking-wider py-3.5 rounded-xl hover:opacity-95 active:translate-y-0.5 transition">
+              Entrar como Administrador
+            </button>
+          </form>
+        </div>
 
         <!-- Formulário de Primeiro Administrador -->
         <form id="setupAdminForm" onsubmit="handleInitialAdmin(event)" class="hidden space-y-4">
@@ -247,8 +286,8 @@
             <span class="hidden sm:inline">Atualizar</span>
           </button>
 
-          <button onclick="openChangePasswordModal(false)" title="Alterar minha senha"
-            class="bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-600 px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1">
+          <button id="btnHeaderChangePassword" onclick="openChangePasswordModal(false)" title="Alterar minha senha"
+            class="hidden bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-600 px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1">
             <span>🔑</span>
             <span class="hidden md:inline">Alterar Senha</span>
           </button>
@@ -330,12 +369,18 @@
 
         <!-- BARRA DE ABAS DOS MESES -->
         <section class="bg-white border-2 border-[#111111] rounded-2xl p-3 gavre-shadow-sm">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
             <span class="text-xs font-black uppercase tracking-wider text-zinc-600">Competência Mensal (Abas)</span>
-            <button id="btnNewMonth" onclick="openNewMonthModal()"
-              class="hidden gavre-bg-black text-[#F8D300] text-xs font-black uppercase px-3 py-1.5 rounded-xl hover:opacity-90 active:translate-y-0.5">
-              + Abrir Novo Mês
-            </button>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button id="btnAddSocioQuick" onclick="openUserModal('viewer')"
+                class="hidden bg-white text-[#111111] border-2 border-[#111111] text-xs font-black uppercase px-3 py-1.5 rounded-xl hover:bg-zinc-100 active:translate-y-0.5">
+                + Adicionar Sócio
+              </button>
+              <button id="btnNewMonth" onclick="openNewMonthModal()"
+                class="hidden gavre-bg-black text-[#F8D300] text-xs font-black uppercase px-3 py-1.5 rounded-xl hover:opacity-90 active:translate-y-0.5">
+                + Abrir Novo Mês
+              </button>
+            </div>
           </div>
 
           <div id="monthTabsList" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
@@ -442,14 +487,14 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b-2 border-[#111111]">
             <div>
               <h2 class="text-lg font-black text-[#111111]">Sócios e Usuários do Sistema</h2>
-              <p class="text-xs text-zinc-600 font-medium">A senha temporária é gerada automaticamente com a parte do e-mail antes do <strong>@</strong> e enviada ao novo usuário.</p>
+              <p class="text-xs text-zinc-600 font-medium"><strong>Visualizadores:</strong> cadastro somente com nome (sem senha). <strong>Administradores:</strong> e-mail e senha temporária (parte antes do @).</p>
             </div>
             <div class="flex items-center gap-2 shrink-0 flex-wrap">
               <button onclick="openEmailConfigModal()"
                 class="bg-white text-[#111111] border-2 border-[#111111] font-extrabold text-xs px-3.5 py-3 rounded-xl hover:bg-zinc-100">
                 ✉️ Config. E-mail
               </button>
-              <button onclick="openUserModal()"
+              <button onclick="openUserModal('viewer')"
                 class="gavre-bg-black text-[#F8D300] font-black text-xs uppercase tracking-wider px-4 py-3 rounded-xl active:translate-y-0.5">
                 + Cadastrar Sócio / Usuário
               </button>
@@ -599,40 +644,53 @@
   <div id="userModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
     <div class="bg-white border-2 border-[#111111] rounded-2xl max-w-md w-full p-5 gavre-shadow space-y-4">
       <div class="flex items-center justify-between border-b pb-3">
-        <h3 class="font-black text-base text-[#111111]">Novo Sócio / Usuário do Sistema</h3>
+        <h3 id="userModalTitle" class="font-black text-base text-[#111111]">Novo Sócio / Usuário</h3>
         <button onclick="closeModal('userModal')" class="text-zinc-500 font-black text-lg">✕</button>
       </div>
       <form onsubmit="handleCreateUser(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-extrabold uppercase mb-1">Nível de Permissão (Ambos são Sócios Pagadores)</label>
+          <select id="newUserRole" onchange="onNewUserRoleChange()" class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-bold text-sm">
+            <option value="viewer">👁️ Visualizador (Sócio pagador • Somente nome, sem senha)</option>
+            <option value="admin">🛡️ Administrador (Sócio pagador • Gerencia mensalidades e usuários)</option>
+          </select>
+        </div>
+
         <div>
           <label class="block text-xs font-extrabold uppercase mb-1">Nome Completo do Sócio</label>
           <input type="text" id="newUserName" required placeholder="Ex: João Mendes"
             class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
         </div>
-        <div>
-          <label class="block text-xs font-extrabold uppercase mb-1">E-mail do Usuário</label>
-          <input type="email" id="newUserEmail" required oninput="updateTempPasswordPreview()" placeholder="joao@email.com"
-            class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
-        </div>
+
         <div>
           <label class="block text-xs font-extrabold uppercase mb-1">BRA (Opcional)</label>
           <input type="text" id="newUserBra" placeholder="Ex: BRA-5678"
             class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
         </div>
-        <div class="bg-[#FFF9D2] border-2 border-[#111111] rounded-xl p-3">
-          <span class="block text-[11px] font-black uppercase text-[#111111]">Senha Temporária Automática (antes do @)</span>
-          <p id="tempPasswordPreview" class="font-mono font-black text-sm text-[#111111] mt-0.5">—</p>
-          <p class="text-[11px] text-zinc-700 mt-1">Será enviada por e-mail junto com o link do app e solicitada troca no 1º acesso.</p>
+
+        <!-- Aviso para Visualizador (sem senha) -->
+        <div id="viewerRoleInfoBox" class="bg-zinc-100 border-2 border-[#111111] rounded-xl p-3 text-xs text-zinc-800">
+          <strong>Acesso simplificado:</strong> o sócio visualizador entrará apenas informando o <strong>nome</strong>, sem precisar de e-mail ou senha, apenas para consultar os pagamentos e copiar o PIX.
         </div>
-        <div>
-          <label class="block text-xs font-extrabold uppercase mb-1">Nível de Permissão (Ambos são Sócios Pagadores)</label>
-          <select id="newUserRole" class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-bold text-sm">
-            <option value="viewer">👁️ Visualizador (Sócio pagador • Consulta e copia PIX)</option>
-            <option value="admin">🛡️ Administrador (Sócio pagador • Gerencia mensalidades e usuários)</option>
-          </select>
+
+        <!-- Campos exclusivos para Administrador -->
+        <div id="adminFieldsGroup" class="hidden space-y-3.5">
+          <div>
+            <label class="block text-xs font-extrabold uppercase mb-1">E-mail do Administrador</label>
+            <input type="email" id="newUserEmail" oninput="updateTempPasswordPreview()" placeholder="admin@email.com"
+              class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111111] font-semibold text-sm" />
+          </div>
+
+          <div class="bg-[#FFF9D2] border-2 border-[#111111] rounded-xl p-3">
+            <span class="block text-[11px] font-black uppercase text-[#111111]">Senha Temporária Automática (antes do @)</span>
+            <p id="tempPasswordPreview" class="font-mono font-black text-sm text-[#111111] mt-0.5">—</p>
+            <p class="text-[11px] text-zinc-700 mt-1">Será enviada por e-mail junto com o link do app e solicitada troca no 1º acesso.</p>
+          </div>
         </div>
+
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('userModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-600">Cancelar</button>
-          <button type="submit" class="gavre-bg-black text-[#F8D300] px-5 py-2.5 rounded-xl text-xs font-black uppercase">Cadastrar e Enviar E-mail</button>
+          <button type="submit" id="btnSubmitCreateUser" class="gavre-bg-black text-[#F8D300] px-5 py-2.5 rounded-xl text-xs font-black uppercase">Adicionar Sócio</button>
         </div>
       </form>
     </div>
@@ -764,8 +822,8 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlxZHV6a2l5YmNsZ3NycXBubGFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMDI1ODAsImV4cCI6MjExMTc3ODU4MH0._FZo-QziwtSgy2exol9P6phE7YuG5vB_9k-7oejwDis';
     const TABLE_NAME = 'cava_kv';
     const STATE_ROW_ID = 'cava_main_state';
-    const LOCAL_BACKUP_KEY = 'gavre_app_state_v7';
-    const SESSION_KEY = 'gavre_logged_user_v7';
+    const LOCAL_BACKUP_KEY = 'gavre_app_state_v8';
+    const SESSION_KEY = 'gavre_logged_user_v8';
 
     const MONTH_NAMES = {
       '01': 'Janeiro', '02': 'Fevereiro', '03': 'Março', '04': 'Abril',
@@ -830,6 +888,14 @@
       return userObj && userObj.isActive !== false;
     }
 
+    function normalizeText(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim()
+        .toLowerCase();
+    }
+
     function syncMembersWithUsers() {
       const existingMembersById = new Map((appState.members || []).map(m => [m.id, m]));
       const syncedMembers = [];
@@ -880,12 +946,18 @@
 
     function normalizeState(raw) {
       const users = Array.isArray(raw.users)
-        ? raw.users.map(u => ({
-            ...u,
-            bra: u.bra || '',
-            isActive: u.isActive !== false,
-            mustChangePassword: Boolean(u.mustChangePassword)
-          }))
+        ? raw.users.map(u => {
+            const role = u.role === 'admin' ? 'admin' : 'viewer';
+            return {
+              ...u,
+              role,
+              email: role === 'admin' ? (u.email || '') : '',
+              password: role === 'admin' ? (u.password || '') : '',
+              bra: u.bra || '',
+              isActive: u.isActive !== false,
+              mustChangePassword: role === 'admin' ? Boolean(u.mustChangePassword) : false
+            };
+          })
         : [];
 
       const months = Array.isArray(raw.months) ? raw.months : [];
@@ -919,7 +991,7 @@
     }
 
     function clearLegacyLocalCaches() {
-      ['gavre_app_state_v2', 'gavre_app_state_v3', 'gavre_app_state_v4', 'gavre_app_state_v5', 'gavre_app_state_v6'].forEach(k => {
+      ['gavre_app_state_v2', 'gavre_app_state_v3', 'gavre_app_state_v4', 'gavre_app_state_v5', 'gavre_app_state_v6', 'gavre_app_state_v7'].forEach(k => {
         try { localStorage.removeItem(k); } catch {}
       });
     }
@@ -1019,11 +1091,59 @@
         : 'w-2.5 h-2.5 rounded-full bg-red-500 shrink-0';
     }
 
+    function populateViewerLoginSelect() {
+      const sel = document.getElementById('viewerSelectDropdown');
+      if (!sel) return;
+      const viewers = appState.users
+        .filter(u => u.role === 'viewer' && isMemberActive(u))
+        .sort((a, b) => a.name.localeCompare(b.name));
+
+      sel.innerHTML = '<option value="">-- Selecione seu nome na lista --</option>';
+      viewers.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.id;
+        opt.textContent = v.bra ? `${v.name} (${v.bra})` : v.name;
+        sel.appendChild(opt);
+      });
+    }
+
+    function onViewerDropdownChange() {
+      const sel = document.getElementById('viewerSelectDropdown');
+      const input = document.getElementById('viewerLoginNameInput');
+      const found = appState.users.find(u => u.id === sel.value);
+      if (found) {
+        input.value = found.name;
+      }
+    }
+
+    function switchLoginMode(mode) {
+      const tabViewer = document.getElementById('tabLoginViewer');
+      const tabAdmin = document.getElementById('tabLoginAdmin');
+      const formViewer = document.getElementById('viewerLoginForm');
+      const formAdmin = document.getElementById('adminLoginForm');
+
+      document.getElementById('viewerLoginError').classList.add('hidden');
+      document.getElementById('loginError').classList.add('hidden');
+
+      if (mode === 'admin') {
+        tabAdmin.className = 'py-2 px-2 rounded-lg text-xs font-black uppercase transition gavre-bg-black text-[#F8D300]';
+        tabViewer.className = 'py-2 px-2 rounded-lg text-xs font-black uppercase transition text-zinc-700 hover:text-[#111111]';
+        formViewer.classList.add('hidden');
+        formAdmin.classList.remove('hidden');
+      } else {
+        tabViewer.className = 'py-2 px-2 rounded-lg text-xs font-black uppercase transition gavre-bg-black text-[#F8D300]';
+        tabAdmin.className = 'py-2 px-2 rounded-lg text-xs font-black uppercase transition text-zinc-700 hover:text-[#111111]';
+        formAdmin.classList.add('hidden');
+        formViewer.classList.remove('hidden');
+        populateViewerLoginSelect();
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', async () => {
       await fetchStateFromCloud();
       document.getElementById('loadingCloudBox').classList.add('hidden');
 
-      const savedSession = localStorage.getItem(SESSION_KEY) || localStorage.getItem('gavre_logged_user_v6') || localStorage.getItem('gavre_logged_user_v5') || localStorage.getItem('gavre_logged_user_v4') || localStorage.getItem('gavre_logged_user_v3') || localStorage.getItem('gavre_logged_user_v2');
+      const savedSession = localStorage.getItem(SESSION_KEY) || localStorage.getItem('gavre_logged_user_v7') || localStorage.getItem('gavre_logged_user_v6') || localStorage.getItem('gavre_logged_user_v5') || localStorage.getItem('gavre_logged_user_v4') || localStorage.getItem('gavre_logged_user_v3') || localStorage.getItem('gavre_logged_user_v2');
       if (savedSession) {
         const parsed = JSON.parse(savedSession);
         const validUser = appState.users.find(u => u.id === parsed.id);
@@ -1036,10 +1156,13 @@
         }
       }
 
-      if (appState.users.length === 0) {
+      const hasAdmin = appState.users.some(u => u.role === 'admin');
+      if (!hasAdmin) {
         document.getElementById('setupAdminForm').classList.remove('hidden');
       } else {
         document.getElementById('loginForm').classList.remove('hidden');
+        populateViewerLoginSelect();
+        switchLoginMode('viewer');
       }
     });
 
@@ -1059,7 +1182,7 @@
           currentUser = updatedMe;
           localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
           renderAll();
-          if (currentUser.mustChangePassword) {
+          if (currentUser.role === 'admin' && currentUser.mustChangePassword) {
             openChangePasswordModal(true);
           }
         }
@@ -1115,7 +1238,44 @@
       showToast('🎉 Administrador criado e sincronizado na nuvem!');
     }
 
-    async function handleLogin(e) {
+    async function handleViewerLogin(e) {
+      e.preventDefault();
+      const selectedId = document.getElementById('viewerSelectDropdown').value;
+      const typedName = document.getElementById('viewerLoginNameInput').value.trim();
+      const errBox = document.getElementById('viewerLoginError');
+
+      await fetchStateFromCloud();
+      populateViewerLoginSelect();
+
+      let found = null;
+      if (selectedId) {
+        found = appState.users.find(u => u.id === selectedId && u.role === 'viewer');
+      }
+      if (!found && typedName) {
+        const normTyped = normalizeText(typedName);
+        found = appState.users.find(u => u.role === 'viewer' && normalizeText(u.name) === normTyped);
+      }
+
+      if (!found) {
+        errBox.textContent = 'Sócio visualizador não encontrado. Verifique seu nome ou peça ao Administrador para cadastrá-lo.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!isMemberActive(found)) {
+        errBox.textContent = 'Seu cadastro de sócio está desativado. Procure um Administrador.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      currentUser = found;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(found));
+      enterApp();
+      startAutoSync();
+    }
+
+    async function handleAdminLogin(e) {
       e.preventDefault();
       const email = document.getElementById('loginEmail').value.trim().toLowerCase();
       const password = document.getElementById('loginPassword').value;
@@ -1123,15 +1283,15 @@
 
       await fetchStateFromCloud();
 
-      const found = appState.users.find(u => u.email.toLowerCase() === email && u.password === password);
+      const found = appState.users.find(u => u.role === 'admin' && (u.email || '').toLowerCase() === email && u.password === password);
       if (!found) {
-        errBox.textContent = 'E-mail/usuário ou senha incorretos.';
+        errBox.textContent = 'E-mail ou senha de administrador incorretos.';
         errBox.classList.remove('hidden');
         return;
       }
 
       if (!isMemberActive(found)) {
-        errBox.textContent = 'Seu cadastro de sócio/usuário está desativado. Procure um Administrador.';
+        errBox.textContent = 'Seu cadastro está desativado. Procure outro Administrador.';
         errBox.classList.remove('hidden');
         return;
       }
@@ -1151,7 +1311,7 @@
       currentUser = null;
       isForcedFirstLoginPassword = false;
       localStorage.removeItem(SESSION_KEY);
-      ['gavre_logged_user_v6', 'gavre_logged_user_v5', 'gavre_logged_user_v4', 'gavre_logged_user_v3', 'gavre_logged_user_v2'].forEach(k => {
+      ['gavre_logged_user_v7', 'gavre_logged_user_v6', 'gavre_logged_user_v5', 'gavre_logged_user_v4', 'gavre_logged_user_v3', 'gavre_logged_user_v2'].forEach(k => {
         try { localStorage.removeItem(k); } catch {}
       });
       if (pollingInterval) clearInterval(pollingInterval);
@@ -1161,6 +1321,9 @@
       document.getElementById('loginForm').classList.remove('hidden');
       document.getElementById('setupAdminForm').classList.add('hidden');
       document.getElementById('loginPassword').value = '';
+      document.getElementById('viewerLoginNameInput').value = '';
+      populateViewerLoginSelect();
+      switchLoginMode('viewer');
     }
 
     function enterApp() {
@@ -1172,7 +1335,7 @@
       }
       renderAll();
 
-      if (currentUser && currentUser.mustChangePassword) {
+      if (currentUser && currentUser.role === 'admin' && currentUser.mustChangePassword) {
         openChangePasswordModal(true);
       }
     }
@@ -1190,7 +1353,7 @@
       document.getElementById('headerUserRole').textContent = roleText;
       document.getElementById('mobileUserRole').textContent = roleText;
 
-      const adminOnlyIds = ['navUsuariosBtn', 'btnConfigPix', 'btnNewMonth', 'thActions', 'btnDeleteMonth'];
+      const adminOnlyIds = ['navUsuariosBtn', 'btnConfigPix', 'btnNewMonth', 'btnAddSocioQuick', 'thActions', 'btnDeleteMonth', 'btnHeaderChangePassword'];
       adminOnlyIds.forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -1228,8 +1391,9 @@
       }
     }
 
-    // ================= TROCA DE SENHA (PRIMEIRO ACESSO E VOLUNTÁRIA) =================
+    // ================= TROCA DE SENHA (SOMENTE ADMINISTRADOR) =================
     function openChangePasswordModal(forceFirstLogin = false) {
+      if (!isAdmin()) return;
       isForcedFirstLoginPassword = forceFirstLogin;
 
       document.getElementById('passwordModalTitle').textContent = forceFirstLogin
@@ -1254,7 +1418,7 @@
 
     async function handleChangePassword(e) {
       e.preventDefault();
-      if (!currentUser) return;
+      if (!isAdmin()) return;
 
       const errBox = document.getElementById('passwordError');
       const curPass = document.getElementById('currentPasswordInput').value;
@@ -1686,17 +1850,14 @@
       canvas.height = totalHeight;
       const ctx = canvas.getContext('2d');
 
-      // Fundo geral
       ctx.fillStyle = '#F4F4F5';
       ctx.fillRect(0, 0, width, totalHeight);
 
-      // Faixa superior preta + amarela GAVRe
       ctx.fillStyle = '#111111';
       ctx.fillRect(0, 0, width, 112);
       ctx.fillStyle = '#F8D300';
       ctx.fillRect(0, 112, width, 8);
 
-      // Emblema circular GAVRe no canvas
       ctx.save();
       ctx.beginPath();
       ctx.arc(72, 56, 34, 0, Math.PI * 2);
@@ -1727,7 +1888,6 @@
       ctx.font = '700 12px Inter, Arial, sans-serif';
       ctx.fillText(`Mensalidade PIX: ${formatCurrency(getPixMonthlyFee())}  •  Filtro: ${filterLabel}`, 122, 96);
 
-      // Cartões de resumo
       const cardY = 138;
       const cardW = 286;
       const cardH = 82;
@@ -1760,7 +1920,6 @@
         ctx.fillText(c.sub, c.x + 16, cardY + 70);
       });
 
-      // Faixa PIX resumida
       const pixY = 234;
       roundRectPath(ctx, 32, pixY, width - 64, 42, 10);
       ctx.fillStyle = '#F8D300';
@@ -1776,7 +1935,6 @@
         : 'PIX: não cadastrado';
       ctx.fillText(pixText, 48, pixY + 26);
 
-      // Container da tabela de sócios
       const tableX = 32;
       const tableY = headerBlockH;
       const tableW = width - 64;
@@ -1808,7 +1966,6 @@
             ctx.stroke();
           }
 
-          // Nome e BRA
           ctx.fillStyle = '#111111';
           ctx.font = '800 15px Inter, Arial, sans-serif';
           ctx.fillText(user.name || 'Sócio', tableX + 22, yTop + 22);
@@ -1818,13 +1975,11 @@
           ctx.font = '600 12px Inter, Arial, sans-serif';
           ctx.fillText(subInfo || (isPaid && dateStr ? `Pago em ${dateStr}` : 'Mensalidade'), tableX + 22, yTop + 40);
 
-          // Valor
           ctx.textAlign = 'right';
           ctx.fillStyle = '#111111';
           ctx.font = '800 15px Inter, Arial, sans-serif';
           ctx.fillText(formatCurrency(rec.amount), tableX + tableW - 165, yTop + 28);
 
-          // Badge de status
           const badgeW = 128;
           const badgeH = 30;
           const badgeX = tableX + tableW - badgeW - 20;
@@ -1844,7 +1999,6 @@
         });
       }
 
-      // Rodapé com data/hora de emissão
       const nowStr = new Date().toLocaleString('pt-BR');
       ctx.fillStyle = '#52525B';
       ctx.font = '700 12px Inter, Arial, sans-serif';
@@ -1944,6 +2098,30 @@
       document.getElementById('tempPasswordPreview').textContent = tempPass || '—';
     }
 
+    function onNewUserRoleChange() {
+      const role = document.getElementById('newUserRole').value;
+      const adminGroup = document.getElementById('adminFieldsGroup');
+      const viewerInfo = document.getElementById('viewerRoleInfoBox');
+      const emailInput = document.getElementById('newUserEmail');
+      const submitBtn = document.getElementById('btnSubmitCreateUser');
+      const titleEl = document.getElementById('userModalTitle');
+
+      if (role === 'admin') {
+        adminGroup.classList.remove('hidden');
+        viewerInfo.classList.add('hidden');
+        emailInput.required = true;
+        submitBtn.textContent = 'Cadastrar e Enviar E-mail';
+        titleEl.textContent = 'Novo Administrador';
+      } else {
+        adminGroup.classList.add('hidden');
+        viewerInfo.classList.remove('hidden');
+        emailInput.required = false;
+        emailInput.value = '';
+        submitBtn.textContent = 'Adicionar Sócio';
+        titleEl.textContent = 'Adicionar Sócio (Visualizador)';
+      }
+    }
+
     function openEmailConfigModal() {
       document.getElementById('inputEmailAppUrl').value = appState.emailConfig?.appUrl || window.location.href.split('#')[0];
       document.getElementById('inputEmailServiceId').value = appState.emailConfig?.serviceId || '';
@@ -1995,10 +2173,10 @@
         }
       }
 
-      const subject = encodeURIComponent('Acesso ao Sistema GAVRe • Mensalidades');
+      const subject = encodeURIComponent('Acesso de Administrador ao Sistema GAVRe • Mensalidades');
       const body = encodeURIComponent(
         `Olá ${toName},\n\n` +
-        `Seu acesso ao sistema de mensalidades do GAVRe foi criado.\n\n` +
+        `Seu acesso de Administrador ao sistema de mensalidades do GAVRe foi criado.\n\n` +
         `Link do app: ${appUrl}\n` +
         `Usuário: ${toEmail}\n` +
         `Senha temporária: ${tempPassword}\n\n` +
@@ -2015,24 +2193,32 @@
       appState.users.forEach(u => {
         const isMe = u.id === currentUser.id;
         const active = isMemberActive(u);
+        const isUserAdmin = u.role === 'admin';
         const row = document.createElement('div');
         row.className = `py-3.5 flex items-center justify-between gap-3 ${active ? '' : 'opacity-65'}`;
+
+        const subDetails = isUserAdmin
+          ? `${escapeHtml(u.email)}${u.bra ? ` • ${escapeHtml(u.bra)}` : ''} • Senha: <span class="font-mono font-bold text-zinc-500">••••••••</span>`
+          : `${u.bra ? `${escapeHtml(u.bra)} • ` : ''}Acesso somente com nome (sem senha)`;
+
         row.innerHTML = `
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="font-black text-sm text-[#111111]">${escapeHtml(u.name)}</span>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded ${u.role === 'admin' ? 'gavre-bg-black text-[#F8D300]' : 'bg-zinc-200 text-zinc-800'}">
-                ${u.role === 'admin' ? '🛡️ Administrador' : '👁️ Visualizador'}
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded ${isUserAdmin ? 'gavre-bg-black text-[#F8D300]' : 'bg-zinc-200 text-zinc-800'}">
+                ${isUserAdmin ? '🛡️ Administrador' : '👁️ Visualizador'}
               </span>
               <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded ${active ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-red-100 text-red-800 border border-red-300'}">
                 ${active ? '● Ativo' : '○ Desativado'}
               </span>
-              ${u.mustChangePassword
-                ? '<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">⏳ Aguardando 1º login</span>'
-                : '<span class="text-[10px] font-bold text-emerald-700">• Senha cadastrada</span>'}
+              ${isUserAdmin
+                ? (u.mustChangePassword
+                    ? '<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">⏳ Aguardando 1º login</span>'
+                    : '<span class="text-[10px] font-bold text-emerald-700">• Senha cadastrada</span>')
+                : '<span class="text-[10px] font-bold text-zinc-500">• Sem senha</span>'}
               ${isMe ? '<span class="text-[10px] font-bold text-zinc-500">(Você)</span>' : ''}
             </div>
-            <p class="text-xs text-zinc-600 font-medium truncate">${escapeHtml(u.email)}${u.bra ? ` • ${escapeHtml(u.bra)}` : ''} • Senha: <span class="font-mono font-bold text-zinc-500">••••••••</span></p>
+            <p class="text-xs text-zinc-600 font-medium truncate">${subDetails}</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             ${!isMe ? `
@@ -2050,12 +2236,13 @@
       });
     }
 
-    function openUserModal() {
+    function openUserModal(defaultRole = 'viewer') {
       document.getElementById('newUserName').value = '';
       document.getElementById('newUserEmail').value = '';
       document.getElementById('newUserBra').value = '';
-      document.getElementById('newUserRole').value = 'viewer';
+      document.getElementById('newUserRole').value = defaultRole;
       document.getElementById('tempPasswordPreview').textContent = '—';
+      onNewUserRoleChange();
       openModal('userModal');
     }
 
@@ -2064,18 +2251,67 @@
       if (!isAdmin()) return;
 
       const name = document.getElementById('newUserName').value.trim();
-      const email = document.getElementById('newUserEmail').value.trim().toLowerCase();
       const bra = document.getElementById('newUserBra').value.trim();
       const role = document.getElementById('newUserRole').value;
-      const password = getTempPasswordFromEmail(email);
 
-      if (!password) {
-        showToast('⚠️ Informe um e-mail válido.');
+      if (!name) {
+        showToast('⚠️ Informe o nome do sócio.');
         return;
       }
 
-      if (appState.users.some(u => u.email.toLowerCase() === email)) {
-        showToast('⚠️ Já existe um usuário com este e-mail/login.');
+      if (role === 'viewer') {
+        const normNewName = normalizeText(name);
+        if (appState.users.some(u => u.role === 'viewer' && normalizeText(u.name) === normNewName)) {
+          showToast('⚠️ Já existe um sócio visualizador cadastrado com este nome.');
+          return;
+        }
+
+        const newUserId = 'usr_' + Date.now();
+        appState.users.push({
+          id: newUserId,
+          name,
+          email: '',
+          bra,
+          password: '',
+          role: 'viewer',
+          isActive: true,
+          mustChangePassword: false
+        });
+
+        syncMembersWithUsers();
+
+        const fee = getPixMonthlyFee();
+        appState.months.forEach(m => {
+          if (!m.records) m.records = {};
+          if (!m.records[newUserId]) {
+            m.records[newUserId] = {
+              status: 'pending',
+              amount: fee,
+              paidDate: '',
+              note: ''
+            };
+          }
+        });
+
+        closeModal('userModal');
+        renderUsersList();
+        renderMembersList();
+        await pushStateToCloud();
+        showToast(`✅ Sócio "${name}" adicionado! Acesso liberado apenas pelo nome.`);
+        return;
+      }
+
+      // Fluxo de Administrador (mantido integralmente)
+      const email = document.getElementById('newUserEmail').value.trim().toLowerCase();
+      const password = getTempPasswordFromEmail(email);
+
+      if (!password) {
+        showToast('⚠️ Informe um e-mail válido para o Administrador.');
+        return;
+      }
+
+      if (appState.users.some(u => u.role === 'admin' && (u.email || '').toLowerCase() === email)) {
+        showToast('⚠️ Já existe um administrador com este e-mail.');
         return;
       }
 
@@ -2086,7 +2322,7 @@
         email,
         bra,
         password,
-        role,
+        role: 'admin',
         isActive: true,
         mustChangePassword: true
       });
@@ -2118,9 +2354,9 @@
       });
 
       if (mailStatus.sent) {
-        showToast(`✅ Sócio cadastrado e e-mail enviado para ${email}!`);
+        showToast(`✅ Administrador cadastrado e e-mail enviado para ${email}!`);
       } else {
-        showToast(`✅ Sócio cadastrado (senha: ${password}). Abrindo e-mail — configure EmailJS para envio automático.`);
+        showToast(`✅ Administrador cadastrado (senha: ${password}). Abrindo e-mail — configure EmailJS para envio automático.`);
       }
     }
 
